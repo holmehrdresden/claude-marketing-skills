@@ -18,7 +18,7 @@ Principle: **Higgsfield delivers photos, mockups and textures. All text, numbers
 
 ## 2. Typesetting with the templates
 
-1. Create a job: `bash scripts/setup.sh <job> <skill-dir>` (copies `base.css`, installs fonts via npm: Inter, Anton, IBM Plex Mono, Manrope).
+1. Create a job: `bash scripts/setup.sh <job> <skill-dir>` (copies `base.css`, installs fonts via npm: Inter, Anton, IBM Plex Mono, Manrope, Caveat, DM Serif Display).
 2. Copy the matching template(s) from `assets/templates/` into the job, put images into `<job>/img/`.
 3. Set the brand in `base.css`: `--accent`, `--ink`, `--text`, optional `--brand-font` (more fonts via `npm i @fontsource/<name>`). Replace the `.hm` wordmark with the brand name or use `<img class="brand-logo" src="img/logo.png">`.
 4. Replace the copy. For formats without a template, write new HTML in the same style (1080×1350, absolute positioning; headline 90–160 px, body 34–48 px).
@@ -26,15 +26,44 @@ Principle: **Higgsfield delivers photos, mockups and textures. All text, numbers
 
 If Playwright is installed globally: `NODE_PATH=$(npm root -g) node scripts/render.js <job>`.
 
-| Template | Format | Images needed in img/ |
+| Template | Format | Image in img/ |
 | --- | --- | --- |
-| warning.html | Warning (example: bakery, German) | `bakery.png`: product cut-out, transparent |
-| chat-dialog.html | Chat dialog (example: recruiting electricians, German) | `van.png`: photo for the image bubble |
-| split-comparison.html | Split comparison (example: coffee subscription) | `shelf.png` (dull), `beans.png` (bright) |
-| myth-vs-fact.html | Myth vs fact (example: physiotherapy) | `physio.png`: blurred workplace background |
-| dont-buy-this.html | Don't buy this (example: mattress shop) | `mattress.png`: product cut-out, transparent |
+| advertorial-article.html | News-style article | `van.png`: photo of the scene (vehicle, workplace) |
+| audience-question.html | Audience question | `physio.png`: blurred workplace/room photo |
+| breaking-drop.html | Breaking / drop | `bakery.png`: product cut-out, transparent |
+| bundle.html | Bundle offer | `beans.png`: product/lifestyle photo, square |
+| chat-dialog.html | Chat dialog | `van.png`: photo of the scene (vehicle, workplace) |
+| coming-soon.html | Coming soon (blurred teaser) | `bakery.png`: product cut-out, transparent |
+| coupon.html | Coupon / code | `bakery.png`: product cut-out, transparent |
+| dont-be-an-idiot.html | "Don't be an idiot" | `beans.png`: product/lifestyle photo, square |
+| dont-buy-this.html | Don't buy this | `mattress.png`: product cut-out, transparent |
+| email-screenshot.html | Email screenshot + caption | `beans.png`: product/lifestyle photo, square |
+| handwritten-flaw.html | Honest flaw, handwritten | `bakery.png`: product cut-out, transparent |
+| lets-talk-numbers.html | Let's talk numbers | `mattress.png`: product cut-out, transparent |
+| myth-vs-fact.html | Myth vs fact | `physio.png`: blurred workplace/room photo |
+| not-for-everyone.html | Not for everyone | `physio.png`: blurred workplace/room photo |
+| notes-app.html | Notes app | none (pure type) |
+| playlist.html | Playlist | `bakery.png`: product cut-out, transparent |
+| problem-solution.html | Problem → solution | `mattress.png`: product cut-out, transparent |
+| push-notification.html | Push notification | `lock.png`: phone mockup with empty lock screen, transparent |
+| quiz.html | Quiz "Guess who I am?" | none (pure type) |
+| receipt.html | Receipt | `receipt.png`: blank receipt flat lay on coloured surface |
+| search-bar.html | Search bar | `mattress.png`: product cut-out, transparent |
+| split-comparison.html | Split comparison | `shelf.png` (dull) + `beans.png` (bright) |
+| stat-headline.html | Stat headline | `beans.png`: product/lifestyle photo, square |
+| story-wanted.html | Story "WANTED" | none (pure type) |
+| tap-your-goal.html | Tap your goal | none (pure type) |
+| text-on-texture.html | Text on texture | `beans.png`: product/lifestyle photo, square |
+| tier-list.html | Tier list | none (pure type) |
+| venn.html | Venn (2 circles) | `bakery.png`: product cut-out, transparent |
+| warning.html | Warning | `bakery.png`: product cut-out, transparent |
+| x-but-for-y.html | "Like X, but for Y" | none (pure type) |
+| x-signs.html | "X signs you …" | `beans.png`: product/lifestyle photo, square |
+| zero-stars.html | Zero stars | none (pure type) |
 
-The template copy belongs to fictional example brands; replace it for every brand. `warning.html` also keeps the CSS for a push-notification stack (`.notes`, `.n`) to reuse for the push-notification format.
+Previews of all 32: `examples/formats/<template>.jpg`. Pick the format first in `format-library.md`, then open the template.
+
+The template copy belongs to fictional example brands (Klarsteuer, Studio Mira, Nordnest, Pawly, Backstube Korn, Roastly, Corelab Physio, Voltwerk); replace it for every brand. Images are swapped by keeping the file name or editing the `src`. Fonts available in every job: Inter, Anton, IBM Plex Mono, Manrope, Caveat (handwriting), DM Serif Display (`font-family:Serif`).
 
 ## 3. If the shell cannot download Higgsfield images
 

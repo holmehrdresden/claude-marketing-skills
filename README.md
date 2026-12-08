@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="assets/hero.jpg" alt="Claude Marketing Skills – S-tier Instagram and Facebook ads with Claude and Higgsfield" width="100%">
+<img src="assets/hero.jpg" alt="Claude Marketing Skills – open-source Claude skills for Instagram ad creatives and Google Ads campaigns" width="100%">
 
 # Claude Marketing Skills
 
-**Turn Claude into your ad studio.** Open-source Agent Skills that create scroll-stopping Instagram & Facebook ads and complete Google Ads campaigns for any business — built on formats and settings that are working right now.
+**Your marketing team, as Claude skills.** Open-source Agent Skills that create scroll-stopping Instagram & Facebook ads and complete Google Ads campaigns for any business — built on formats and settings that are working right now.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-B2C246.svg?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-0A141E?style=flat-square)](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)](#installation)
 [![Made by holmehr](https://img.shields.io/badge/made%20by-holmehr.-B2C246?style=flat-square)](https://holmehr.de/?utm_source=github&utm_medium=readme&utm_campaign=claude-marketing-skills)
 
-[Examples](#what-it-creates) · [Google Ads](#google-ads-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#50-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
+[Examples](#what-it-creates) · [Templates](#32-ready-ad-templates) · [Google Ads](#google-ads-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#53-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
 
 </div>
 
@@ -25,7 +25,7 @@ What actually stops the scroll on Instagram in 2026 are ads that **don't look li
 
 | Without this skill | With `ad-creative-generator` |
 | --- | --- |
-| "Make me an Instagram ad" → stock-looking graphic | 6–8 concepts from 50+ proven formats, mapped to TOFU / MOFU / BOFU |
+| "Make me an Instagram ad" → stock-looking graphic | 6–8 concepts from 53 proven formats and 32 ready templates, mapped to TOFU / MOFU / BOFU |
 | AI image with broken text and wrong umlauts | AI image from Higgsfield + text typeset in HTML, pixel-exact |
 | Same template for every brand | Detects the industry, adopts brand colours, logo and font |
 | One ad, take it or leave it | Proposes, builds, reviews itself, iterates until you're happy |
@@ -46,13 +46,26 @@ Five industries, five formats, one skill. All brands are fictional examples — 
 </tr>
 </table>
 
+## 32 ready ad templates
+
+Every template is a 1080×1350 HTML file with a fictional example brand. Claude swaps in your brand colours, logo, copy and Higgsfield images, then renders it. The other 21 of the 53 formats are described in the [format library](skills/ad-creative-generator/references/format-library.md) and built on demand.
+
+<table>
+<tr><td align="center"><img src="skills/ad-creative-generator/examples/formats/warning.jpg" width="130" alt="Warning Instagram ad template for Claude"><br><sub><b>Warning</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/breaking-drop.jpg" width="130" alt="Breaking / drop Instagram ad template for Claude"><br><sub><b>Breaking / drop</b><br>BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/coming-soon.jpg" width="130" alt="Coming soon Instagram ad template for Claude"><br><sub><b>Coming soon</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/zero-stars.jpg" width="130" alt="Zero stars Instagram ad template for Claude"><br><sub><b>Zero stars</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/handwritten-flaw.jpg" width="130" alt="Honest flaw Instagram ad template for Claude"><br><sub><b>Honest flaw</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/text-on-texture.jpg" width="130" alt="Text on texture Instagram ad template for Claude"><br><sub><b>Text on texture</b><br>TOFU</sub></td></tr>
+<tr><td align="center"><img src="skills/ad-creative-generator/examples/formats/notes-app.jpg" width="130" alt="Notes app Instagram ad template for Claude"><br><sub><b>Notes app</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/chat-dialog.jpg" width="130" alt="Chat dialog Instagram ad template for Claude"><br><sub><b>Chat dialog</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/push-notification.jpg" width="130" alt="Push notification Instagram ad template for Claude"><br><sub><b>Push notification</b><br>BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/search-bar.jpg" width="130" alt="Search bar Instagram ad template for Claude"><br><sub><b>Search bar</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/email-screenshot.jpg" width="130" alt="Email screenshot Instagram ad template for Claude"><br><sub><b>Email screenshot</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/playlist.jpg" width="130" alt="Playlist Instagram ad template for Claude"><br><sub><b>Playlist</b><br>TOFU</sub></td></tr>
+<tr><td align="center"><img src="skills/ad-creative-generator/examples/formats/split-comparison.jpg" width="130" alt="Split comparison Instagram ad template for Claude"><br><sub><b>Split comparison</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/myth-vs-fact.jpg" width="130" alt="Myth vs fact Instagram ad template for Claude"><br><sub><b>Myth vs fact</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/lets-talk-numbers.jpg" width="130" alt="Let's talk numbers Instagram ad template for Claude"><br><sub><b>Let's talk numbers</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/stat-headline.jpg" width="130" alt="Stat headline Instagram ad template for Claude"><br><sub><b>Stat headline</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/venn.jpg" width="130" alt="Venn Instagram ad template for Claude"><br><sub><b>Venn</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/problem-solution.jpg" width="130" alt="Problem → solution Instagram ad template for Claude"><br><sub><b>Problem → solution</b><br>MOFU</sub></td></tr>
+<tr><td align="center"><img src="skills/ad-creative-generator/examples/formats/x-signs.jpg" width="130" alt="X signs you… Instagram ad template for Claude"><br><sub><b>X signs you…</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/not-for-everyone.jpg" width="130" alt="Not for everyone Instagram ad template for Claude"><br><sub><b>Not for everyone</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/audience-question.jpg" width="130" alt="Audience question Instagram ad template for Claude"><br><sub><b>Audience question</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/advertorial-article.jpg" width="130" alt="News article Instagram ad template for Claude"><br><sub><b>News article</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/x-but-for-y.jpg" width="130" alt="Like X, but for Y Instagram ad template for Claude"><br><sub><b>Like X, but for Y</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/receipt.jpg" width="130" alt="Receipt Instagram ad template for Claude"><br><sub><b>Receipt</b><br>BOFU</sub></td></tr>
+<tr><td align="center"><img src="skills/ad-creative-generator/examples/formats/quiz.jpg" width="130" alt="Quiz Instagram ad template for Claude"><br><sub><b>Quiz</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/tier-list.jpg" width="130" alt="Tier list Instagram ad template for Claude"><br><sub><b>Tier list</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/tap-your-goal.jpg" width="130" alt="Tap your goal Instagram ad template for Claude"><br><sub><b>Tap your goal</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/story-wanted.jpg" width="130" alt="Story "WANTED" Instagram ad template for Claude"><br><sub><b>Story "WANTED"</b><br>BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/dont-buy-this.jpg" width="130" alt="Don't buy this Instagram ad template for Claude"><br><sub><b>Don't buy this</b><br>BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/dont-be-an-idiot.jpg" width="130" alt="Don't be an idiot Instagram ad template for Claude"><br><sub><b>Don't be an idiot</b><br>BOFU</sub></td></tr>
+<tr><td align="center"><img src="skills/ad-creative-generator/examples/formats/bundle.jpg" width="130" alt="Bundle Instagram ad template for Claude"><br><sub><b>Bundle</b><br>BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/coupon.jpg" width="130" alt="Coupon Instagram ad template for Claude"><br><sub><b>Coupon</b><br>BOFU</sub></td></tr>
+</table>
+
 ## Skills
 
 | Skill | Status | What it does |
 | --- | --- | --- |
-| [`ad-creative-generator`](skills/ad-creative-generator) | ✅ available | Instagram & Facebook ad creatives (4:5 feed, 9:16 stories/reels) for any brand. Picks formats per industry and funnel stage, generates images with Higgsfield, writes human-sounding copy, renders, reviews, iterates. |
-| `landing-page` | 🔜 next | Landing pages that turn ad clicks into inquiries. |
+| [`ad-creative-generator`](skills/ad-creative-generator) | ✅ available | Instagram & Facebook ad creatives (4:5 feed, 9:16 stories/reels) for any brand. 53 formats, 32 ready templates. Picks formats per industry and funnel stage, generates images with Higgsfield, writes human-sounding copy, renders, reviews, iterates. |
 | [`google-ads`](skills/google-ads) | ✅ available | Complete Google Ads campaigns for SMBs: keyword research and keyword map, structure, settings, responsive search ads, assets, conversion tracking incl. EU consent mode, Google Ads Editor export and a 30-day optimisation plan. Based on fresh research (Dec 2026). |
+| `landing-page` | 🔜 next | Landing pages that turn ad clicks into inquiries. |
 | `website` | 🔜 planned | Small-business websites that rank and convert. |
 | `copywriting` | 🔜 planned | Sales copy for pages, ads and emails, without the AI sound. |
 
@@ -78,7 +91,7 @@ Set up Google Ads for my plumbing business in Dresden, 30 € a day, we want eme
 ```
  1. Brand & industry      website, logo, colours, font  ──►  industry detected
  2. Brief                 goal · offer · funnel stages · real proof available?
- 3. Concepts              6–8 ideas from 50+ formats  ──►  you pick
+ 3. Concepts              6–8 ideas from 53 formats / 32 templates  ──►  you pick
  4. Build                 human-sounding copy  +  Higgsfield images  +  HTML typesetting  ──►  render 1080×1350
  5. Review & iterate      self-check (hook, readability, honesty)  ──►  your feedback  ──►  repeat
 ```
@@ -129,7 +142,7 @@ Erstelle mir Instagram-Werbung für meine Physiotherapie-Praxis – Ziel: mehr N
 
 Claude reads your brand, asks up to four quick questions (goal, offer, funnel stages, real proof), proposes concepts and builds the ads.
 
-## 50+ ad formats inside
+## 53 ad formats inside
 
 Grouped in [`format-library.md`](skills/ad-creative-generator/references/format-library.md), each with layout, why it works, how to adapt it for services and which image to generate:
 
@@ -140,7 +153,7 @@ Grouped in [`format-library.md`](skills/ad-creative-generator/references/format-
 - **Curiosity & handmade** — "like X, but for Y", text on texture, doodle, cartoon, recipe, "X signs you…", listicle
 - **Trust & offer** — UGC photo, behind the scenes, partner carousel, testimonial video, bundle, coupon, price anchor
 
-Plus a [human-copy guide](skills/ad-creative-generator/references/human-copy.md) that removes the AI fingerprint from ad text, an [industry matrix](skills/ad-creative-generator/references/industries.md) (agency, trades, restaurants, health, e-commerce, recruiting, real estate, tax & legal) with legal pitfalls, and [5 ready HTML templates](skills/ad-creative-generator/assets/templates).
+Plus a [human-copy guide](skills/ad-creative-generator/references/human-copy.md) that removes the AI fingerprint from ad text, an [industry matrix](skills/ad-creative-generator/references/industries.md) (agency, trades, restaurants, health, e-commerce, recruiting, real estate, tax & legal) with legal pitfalls, and [32 ready HTML templates](skills/ad-creative-generator/assets/templates).
 
 ## Built-in guardrails
 
@@ -197,7 +210,7 @@ Yes, MIT-licensed. You only pay for your Claude plan and Higgsfield credits (abo
 ## 🇩🇪 Auf Deutsch
 
 **Marketing Skills für Claude: Instagram-Werbung und Facebook-Anzeigen mit KI erstellen.**
-Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus über 50 bewährten Formaten (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung — mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Als Nächstes kommen Skills für Landingpages, Websites und Werbetexte.
+Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus 53 bewährten Formaten und 32 fertigen Vorlagen (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung — mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Als Nächstes kommen Skills für Landingpages, Websites und Werbetexte.
 
 Ideal für Agenturen, Selbstständige und Betriebe, die Werbeanzeigen mit KI erstellen wollen, ohne dass sie nach KI aussehen.
 
