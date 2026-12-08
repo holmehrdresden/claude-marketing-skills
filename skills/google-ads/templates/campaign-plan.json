@@ -1,0 +1,131 @@
+{
+  "business": "Example: Rohrwerk Sanitär (fictional)",
+  "website": "https://example.com",
+  "goal": "leads",
+  "language": "de",
+  "locations": [
+    "Dresden + 25 km"
+  ],
+  "location_option": "presence",
+  "campaigns": [
+    {
+      "name": "Search | Notdienst | Dresden",
+      "type": "Search",
+      "daily_budget": 30,
+      "bidding": "Maximize conversions",
+      "networks": {
+        "search_partners": false,
+        "display": false
+      },
+      "ad_schedule": "Mon-Sun 00:00-24:00",
+      "negative_keywords": [
+        "job",
+        "jobs",
+        "ausbildung",
+        "gehalt",
+        "selber",
+        "kostenlos",
+        "gebraucht"
+      ],
+      "ad_groups": [
+        {
+          "name": "Rohrbruch",
+          "final_url": "https://example.com/notdienst",
+          "keywords": [
+            {
+              "text": "rohrbruch notdienst dresden",
+              "match": "phrase"
+            },
+            {
+              "text": "notdienst klempner dresden",
+              "match": "exact"
+            }
+          ],
+          "ads": [
+            {
+              "headlines": [
+                "Rohrbruch? In 45 Min. da",
+                "Notdienst Dresden 24/7",
+                "Festpreis vor Arbeitsbeginn",
+                "Klempner Notdienst Dresden",
+                "Wasserschaden stoppen",
+                "4,9 Sterne aus 230 Bewertungen",
+                "Meisterbetrieb seit 1998",
+                "Keine Anfahrtskosten",
+                "Jetzt anrufen, sofort Hilfe",
+                "Auch nachts und am Wochenende",
+                "Rohrbruch Notdienst Dresden",
+                "Festpreis, keine Überraschung"
+              ],
+              "descriptions": [
+                "Wasser läuft? Wir sind rund um die Uhr erreichbar und nennen den Preis vorab.",
+                "Meisterbetrieb aus Dresden. 230 Bewertungen mit 4,9 Sternen auf Google.",
+                "Anrufen, Problem schildern, Festpreis hören. Dann kommen wir, meist in 45 Minuten.",
+                "Rufen Sie jetzt an. Wir sagen Ihnen sofort, wann wir da sind und was es kostet."
+              ],
+              "paths": [
+                "notdienst",
+                "dresden"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "sitelinks": [
+      {
+        "text": "Preise",
+        "url": "https://example.com/preise",
+        "line1": "Festpreise vor Arbeitsbeginn",
+        "line2": "Keine Anfahrtskosten"
+      },
+      {
+        "text": "Notdienst 24/7",
+        "url": "https://example.com/notdienst",
+        "line1": "Auch nachts und am Wochenende",
+        "line2": "Meist in 45 Minuten vor Ort"
+      },
+      {
+        "text": "Bewertungen",
+        "url": "https://example.com/bewertungen",
+        "line1": "4,9 Sterne auf Google",
+        "line2": "230 echte Kundenstimmen"
+      },
+      {
+        "text": "Über uns",
+        "url": "https://example.com/ueber-uns",
+        "line1": "Meisterbetrieb seit 1998",
+        "line2": "12 Monteure aus Dresden"
+      },
+      {
+        "text": "Rohrreinigung",
+        "url": "https://example.com/rohrreinigung",
+        "line1": "Verstopfung schnell lösen",
+        "line2": "Mit Kamera-Inspektion"
+      },
+      {
+        "text": "Kontakt",
+        "url": "https://example.com/kontakt",
+        "line1": "Anrufen oder Formular",
+        "line2": "Antwort in 15 Minuten"
+      }
+    ],
+    "callouts": [
+      "24/7 erreichbar",
+      "Festpreis vorab",
+      "Meisterbetrieb",
+      "Keine Anfahrtskosten"
+    ],
+    "structured_snippets": {
+      "header": "Leistungen",
+      "values": [
+        "Rohrbruch",
+        "Verstopfung",
+        "Heizung"
+      ]
+    },
+    "call": "+49 351 0000000"
+  }
+}

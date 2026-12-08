@@ -4,14 +4,14 @@
 
 # Claude Marketing Skills
 
-**Turn Claude into your ad studio.** Open-source Agent Skills that create scroll-stopping Instagram & Facebook ads for any brand — with 50+ ad formats that are working right now, AI images from Higgsfield and pixel-exact text.
+**Turn Claude into your ad studio.** Open-source Agent Skills that create scroll-stopping Instagram & Facebook ads and complete Google Ads campaigns for any business — built on formats and settings that are working right now.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-B2C246.svg?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-0A141E?style=flat-square)](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)](#installation)
 [![Made by holmehr](https://img.shields.io/badge/made%20by-holmehr.-B2C246?style=flat-square)](https://holmehr.de/?utm_source=github&utm_medium=readme&utm_campaign=claude-marketing-skills)
 
-[Examples](#what-it-creates) · [Install](#installation) · [Usage](#usage) · [Ad formats](#50-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
+[Examples](#what-it-creates) · [Google Ads](#google-ads-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#50-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
 
 </div>
 
@@ -52,13 +52,28 @@ Five industries, five formats, one skill. All brands are fictional examples — 
 | --- | --- | --- |
 | [`ad-creative-generator`](skills/ad-creative-generator) | ✅ available | Instagram & Facebook ad creatives (4:5 feed, 9:16 stories/reels) for any brand. Picks formats per industry and funnel stage, generates images with Higgsfield, writes human-sounding copy, renders, reviews, iterates. |
 | `landing-page` | 🔜 next | Landing pages that turn ad clicks into inquiries. |
-| `google-ads` | 🔜 planned | Search campaigns, keywords and responsive search ads. |
+| [`google-ads`](skills/google-ads) | ✅ available | Complete Google Ads campaigns for SMBs: keyword research and keyword map, structure, settings, responsive search ads, assets, conversion tracking incl. EU consent mode, Google Ads Editor export and a 30-day optimisation plan. Based on fresh research (Dec 2026). |
 | `website` | 🔜 planned | Small-business websites that rank and convert. |
 | `copywriting` | 🔜 planned | Sales copy for pages, ads and emails, without the AI sound. |
 
 Star or watch the repo to get new skills as they land.
 
-## How it works
+## Google Ads skill
+
+From "we want more inquiries from Google" to a campaign you can import:
+
+- **Keyword research → keyword map** with Google Keyword Planner data: intent filter, clusters, one ad group per service, one landing page per ad group.
+- **Settings that don't waste small budgets**: Search first, location "Presence", partners and Display off, Maximize conversions → Target CPA at 30 conversions, auto-apply mostly off.
+- **Responsive search ads that pass every limit**: 12–15 headlines, 4 descriptions, sitelinks and callouts — checked by `check_ads.py`, written to sound human.
+- **Tracking that Smart Bidding can learn from**: primary vs secondary conversions, enhanced conversions, offline import via Data Manager, Consent Mode v2 for the EU and Germany.
+- **Google Ads Editor CSV export** plus launch checklist and a 30-day optimisation plan.
+- Every recommendation is tied to the account's data level, and Google's own claims are labelled as such.
+
+```text
+Set up Google Ads for my plumbing business in Dresden, 30 € a day, we want emergency calls.
+```
+
+## How the ad creative skill works
 
 ```
  1. Brand & industry      website, logo, colours, font  ──►  industry detected
@@ -87,7 +102,7 @@ npx skills add holmehrdresden/claude-marketing-skills
 
 ### Option 3 – Claude.ai
 
-Download [`dist/ad-creative-generator.zip`](dist/ad-creative-generator.zip) and upload it as a custom skill in your Claude.ai skill settings.
+Download [`dist/ad-creative-generator.zip`](dist/ad-creative-generator.zip) or [`dist/google-ads.zip`](dist/google-ads.zip) and upload it as a custom skill in your Claude.ai skill settings.
 
 ### Option 4 – manual
 
@@ -162,6 +177,18 @@ Yes. The skill writes ad copy in the user's language. It was built and tested in
 </details>
 
 <details>
+<summary><b>Can Claude set up Google Ads campaigns?</b></summary>
+
+Yes. The `google-ads` skill researches keywords, builds the keyword map, writes responsive search ads within Google's limits, recommends settings and tracking and exports everything as CSV for Google Ads Editor. With a connected Google Ads tool it can read data directly; it never publishes or changes budgets without your explicit OK.
+</details>
+
+<details>
+<summary><b>Which Google Ads settings get the most conversions for small businesses in 2026?</b></summary>
+
+Start with one Search campaign, exact and phrase keywords, location option "Presence", search partners and Display off, Maximize conversions until about 30 conversions in 30 days, then Target CPA. Clean conversion tracking matters more than any setting. Details and sources are in the skill's references.
+</details>
+
+<details>
 <summary><b>Is this free?</b></summary>
 
 Yes, MIT-licensed. You only pay for your Claude plan and Higgsfield credits (about 2 credits per image).
@@ -170,7 +197,7 @@ Yes, MIT-licensed. You only pay for your Claude plan and Higgsfield credits (abo
 ## 🇩🇪 Auf Deutsch
 
 **Marketing Skills für Claude: Instagram-Werbung und Facebook-Anzeigen mit KI erstellen.**
-Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus über 50 bewährten Formaten (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung — mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Als Nächstes kommen Skills für Landingpages, Google Ads, Websites und Werbetexte.
+Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus über 50 bewährten Formaten (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung — mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Als Nächstes kommen Skills für Landingpages, Websites und Werbetexte.
 
 Ideal für Agenturen, Selbstständige und Betriebe, die Werbeanzeigen mit KI erstellen wollen, ohne dass sie nach KI aussehen.
 

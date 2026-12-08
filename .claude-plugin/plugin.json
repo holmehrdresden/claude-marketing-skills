@@ -1,10 +1,10 @@
 {
   "name": "marketing-skills",
   "version": "1.0.0",
-  "description": "Open-source marketing skills for Claude: generate S-tier Instagram & Facebook ad creatives with 50+ proven ad formats, AI images from Higgsfield and pixel-exact text.",
+  "description": "Open-source marketing skills for Claude: S-tier Instagram & Facebook ad creatives and complete Google Ads campaigns for small businesses.",
   "author": { "name": "holmehr", "url": "https://holmehr.de" },
   "homepage": "https://github.com/holmehrdresden/claude-marketing-skills",
   "repository": "https://github.com/holmehrdresden/claude-marketing-skills",
   "license": "MIT",
-  "keywords": ["marketing", "meta-ads", "instagram-ads", "facebook-ads", "ad-creative", "claude-skills", "higgsfield", "performance-marketing"]
+  "keywords": ["marketing", "meta-ads", "instagram-ads", "facebook-ads", "ad-creative", "google-ads", "ppc", "claude-skills", "higgsfield", "performance-marketing"]
 }
