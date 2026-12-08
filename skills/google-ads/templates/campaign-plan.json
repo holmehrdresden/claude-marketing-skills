@@ -1,0 +1,48 @@
+{
+  "business": "Example Plumbing Ltd",
+  "website": "https://example.com",
+  "goal": "leads",
+  "language": "de",
+  "locations": ["Dresden + 25 km"],
+  "location_option": "presence",
+  "campaigns": [
+    {
+      "name": "Search | Notdienst | Dresden",
+      "type": "Search",
+      "daily_budget": 30,
+      "bidding": "Maximize conversions",
+      "networks": { "search_partners": false, "display": false },
+      "ad_schedule": "Mon-Sun 00:00-24:00",
+      "negative_keywords": ["job", "jobs", "ausbildung", "gehalt", "selber", "kostenlos", "gebraucht"],
+      "ad_groups": [
+        {
+          "name": "Rohrbruch",
+          "final_url": "https://example.com/notdienst",
+          "keywords": [
+            { "text": "rohrbruch notdienst dresden", "match": "phrase" },
+            { "text": "notdienst klempner dresden", "match": "exact" }
+          ],
+          "ads": [
+            {
+              "headlines": [
+                "Rohrbruch? In 45 Min. da",
+                "Notdienst Dresden 24/7",
+                "Festpreis vor Arbeitsbeginn"
+              ],
+              "descriptions": [
+                "Wasser läuft? Wir sind rund um die Uhr erreichbar und nennen den Preis vorab."
+              ],
+              "paths": ["notdienst", "dresden"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "sitelinks": [{ "text": "Preise", "url": "https://example.com/preise", "line1": "Festpreise vorab", "line2": "Keine Anfahrtskosten" }],
+    "callouts": ["24/7 erreichbar", "Festpreis vorab", "Meisterbetrieb"],
+    "structured_snippets": { "header": "Leistungen", "values": ["Rohrbruch", "Verstopfung", "Heizung"] },
+    "call": "+49 351 0000000"
+  }
+}
