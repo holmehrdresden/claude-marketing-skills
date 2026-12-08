@@ -9,7 +9,7 @@
     {
       "name": "marketing-skills",
       "source": "./",
-      "description": "Generate S-tier Instagram & Facebook ad creatives with Claude + Higgsfield. 53 proven ad formats and 32 ready templates across TOFU, MOFU and BOFU.",
+      "description": "Generate S-tier Instagram & Facebook ad creatives with Claude + Higgsfield. 53 proven ad formats, each with a ready template, across TOFU, MOFU and BOFU.",
       "version": "1.0.0",
       "author": { "name": "holmehr", "url": "https://holmehr.de" },
       "homepage": "https://github.com/holmehrdresden/claude-marketing-skills",

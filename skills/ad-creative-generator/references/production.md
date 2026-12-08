@@ -1,6 +1,6 @@
 # Production: Higgsfield + HTML typesetting + render
 
-Principle: **Higgsfield delivers photos, mockups and textures. All text, numbers, logos and interfaces (chat, notification, search bar, table) are typeset in HTML.** Every word is exact, umlauts and accents included, and the brand stays clean.
+Principle: **Higgsfield delivers photos, mockups and textures. Never invent customers: templates that need a real person, message or result ship with a placeholder image and must get genuine material before launch. All text, numbers, logos and interfaces (chat, notification, search bar, table) are typeset in HTML.** Every word is exact, umlauts and accents included, and the brand stays clean.
 
 ## 1. Images with Higgsfield
 
@@ -30,38 +30,59 @@ If Playwright is installed globally: `NODE_PATH=$(npm root -g) node scripts/rend
 | --- | --- | --- |
 | advertorial-article.html | News-style article | `van.png`: photo of the scene (vehicle, workplace) |
 | audience-question.html | Audience question | `physio.png`: blurred workplace/room photo |
+| before-after.html | Before / after photo | `bath-old.png` + `bath-new.png`: same scene, before and after (real project photos for live ads) |
+| behind-scenes.html | Behind the scenes | `roastery.png`: workshop/production photo, no people |
 | breaking-drop.html | Breaking / drop | `bakery.png`: product cut-out, transparent |
 | bundle.html | Bundle offer | `beans.png`: product/lifestyle photo, square |
+| cartoon.html | Cartoon | `doodle-tin.png`: product photo with white line-art character in the same image |
 | chat-dialog.html | Chat dialog | `van.png`: photo of the scene (vehicle, workplace) |
+| chat-feedback.html | Chat feedback (long-press menu) | none (real customer message only) |
 | coming-soon.html | Coming soon (blurred teaser) | `bakery.png`: product cut-out, transparent |
 | coupon.html | Coupon / code | `bakery.png`: product cut-out, transparent |
+| day1-day30.html | Day 1 → day 30 | none (real customer story only) |
+| demographic-callout.html | Demographic callout | `whiteboard.png`: blank whiteboard photo |
 | dont-be-an-idiot.html | "Don't be an idiot" | `beans.png`: product/lifestyle photo, square |
 | dont-buy-this.html | Don't buy this | `mattress.png`: product cut-out, transparent |
+| doodle.html | Doodle | none (pure type) |
+| double-meaning.html | Double meaning | `mattress.png`: product cut-out, transparent |
 | email-screenshot.html | Email screenshot + caption | `beans.png`: product/lifestyle photo, square |
+| forum-thread.html | Forum thread | none (quote real posts only) |
+| greenscreen.html | Greenscreen | `expert.png`: cut-out of a real team member, transparent |
 | handwritten-flaw.html | Honest flaw, handwritten | `bakery.png`: product cut-out, transparent |
 | lets-talk-numbers.html | Let's talk numbers | `mattress.png`: product cut-out, transparent |
+| listicle-faces.html | Listicle with two close-ups | `shelf.png` + `beans.png`: problem and solution close-ups |
 | myth-vs-fact.html | Myth vs fact | `physio.png`: blurred workplace/room photo |
 | not-for-everyone.html | Not for everyone | `physio.png`: blurred workplace/room photo |
 | notes-app.html | Notes app | none (pure type) |
+| partner-carousel.html | Partner / expert carousel | `expert.png`: cut-out of the real expert, transparent |
 | playlist.html | Playlist | `bakery.png`: product cut-out, transparent |
+| price-anchor.html | Price anchor | none (pure type) |
 | problem-solution.html | Problem → solution | `mattress.png`: product cut-out, transparent |
 | push-notification.html | Push notification | `lock.png`: phone mockup with empty lock screen, transparent |
 | quiz.html | Quiz "Guess who I am?" | none (pure type) |
+| reasons-table.html | 5 reasons why (table) | `roastery.png`: background photo |
 | receipt.html | Receipt | `receipt.png`: blank receipt flat lay on coloured surface |
+| recipe-howto.html | Recipe / how-to | `dough.png`: hands making something, top-down |
+| same-job.html | Same job, different ingredients | none (pure type) |
 | search-bar.html | Search bar | `mattress.png`: product cut-out, transparent |
 | split-comparison.html | Split comparison | `shelf.png` (dull) + `beans.png` (bright) |
 | stat-headline.html | Stat headline | `beans.png`: product/lifestyle photo, square |
 | story-wanted.html | Story "WANTED" | none (pure type) |
 | tap-your-goal.html | Tap your goal | none (pure type) |
+| testimonial-video.html | Testimonial video (cover frame) | `ugc-bed.png`: still from the real clip |
 | text-on-texture.html | Text on texture | `beans.png`: product/lifestyle photo, square |
+| three-circles.html | Daily use (3 circles) | `beans.png`: product photo, square |
 | tier-list.html | Tier list | none (pure type) |
+| ugc-photo.html | Native UGC photo | `ugc-bed.png`: casual phone-style lifestyle photo |
 | venn.html | Venn (2 circles) | `bakery.png`: product cut-out, transparent |
+| wanted-offer.html | "WANTED" offer poster | `bath-new.png`: result photo |
 | warning.html | Warning | `bakery.png`: product cut-out, transparent |
+| whiteboard-poll.html | Whiteboard poll | `whiteboard.png`: blank whiteboard photo |
 | x-but-for-y.html | "Like X, but for Y" | none (pure type) |
 | x-signs.html | "X signs you …" | `beans.png`: product/lifestyle photo, square |
 | zero-stars.html | Zero stars | none (pure type) |
 
-Previews of all 32: `examples/formats/<template>.jpg`. Pick the format first in `format-library.md`, then open the template.
+Previews of all 53: `examples/formats/<template>.jpg`. Pick the format first in `format-library.md`, then open the template.
 
 The template copy belongs to fictional example brands (Klarsteuer, Studio Mira, Nordnest, Pawly, Backstube Korn, Roastly, Corelab Physio, Voltwerk); replace it for every brand. Images are swapped by keeping the file name or editing the `src`. Fonts available in every job: Inter, Anton, IBM Plex Mono, Manrope, Caveat (handwriting), DM Serif Display (`font-family:Serif`).
 

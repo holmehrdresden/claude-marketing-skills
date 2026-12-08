@@ -1,6 +1,6 @@
 ---
 name: ad-creative-generator
-description: Creates scroll-stopping Instagram & Facebook ad creatives for any brand using 53 proven ad formats and 32 ready templates (native UI, warning, myth vs fact, comparison, receipt, "don't buy this"), AI images from Higgsfield and pixel-exact text. Use when the user wants ad creatives, Meta ads, Instagram ads, ad images or "S-tier ads".
+description: Creates scroll-stopping Instagram & Facebook ad creatives for any brand using 53 proven ad formats, each with a ready template (native UI, warning, myth vs fact, comparison, receipt, "don't buy this"), AI images from Higgsfield and pixel-exact text. Use when the user wants ad creatives, Meta ads, Instagram ads, ad images or "S-tier ads".
 ---
 
 # Ad Creative Generator
@@ -15,8 +15,8 @@ Builds feed ads (4:5, optionally 9:16 for Stories/Reels) that look like what is 
 - `references/industries.md` – industry → best formats per funnel stage, plus legal pitfalls.
 - `references/production.md` – Higgsfield prompts, HTML typesetting, rendering, QA checklist.
 - `references/human-copy.md` – removes the AI fingerprint from every line of copy. **Mandatory before delivery.**
-- `assets/templates/` – 32 ready HTML templates (one per format, see the mapping in `format-library.md`) + `base.css` (brand colours as CSS variables).
-- `examples/` – 5 finished ads for fictional brands as a quality bar, plus `examples/formats/` with a preview of every one of the 32 templates. Show the user previews when they pick formats.
+- `assets/templates/` – 53 ready HTML templates, one per format (mapping in `format-library.md`) + `base.css` (brand colours as CSS variables).
+- `examples/` – 5 finished ads for fictional brands as a quality bar, plus `examples/formats/` with a preview of every one of the 53 templates. Show the user previews when they pick formats.
 - `scripts/setup.sh`, `scripts/render.js` – create a job folder, render to PNG/JPG.
 
 ## Requirements
