@@ -1,0 +1,21 @@
+{
+  "name": "holmehr-marketing-skills",
+  "owner": { "name": "holmehr", "url": "https://holmehr.de" },
+  "metadata": {
+    "description": "Marketing skills for Claude Code and Claude.ai by holmehr – ad creatives for Instagram and Facebook.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "marketing-skills",
+      "source": "./",
+      "description": "Generate S-tier Instagram & Facebook ad creatives with Claude + Higgsfield. 50+ proven ad formats across TOFU, MOFU and BOFU.",
+      "version": "1.0.0",
+      "author": { "name": "holmehr", "url": "https://holmehr.de" },
+      "homepage": "https://github.com/holmehrdresden/claude-marketing-skills",
+      "license": "MIT",
+      "category": "marketing",
+      "keywords": ["marketing", "meta-ads", "instagram-ads", "ad-creative", "higgsfield"]
+    }
+  ]
+}

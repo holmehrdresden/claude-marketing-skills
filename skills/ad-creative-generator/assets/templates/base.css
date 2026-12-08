@@ -1,0 +1,27 @@
+/* Shared base for all templates. Change the brand ONLY here. */
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2)}
+@font-face{font-family:Anton;font-weight:400;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:400;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:400;src:url(node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2)}
+:root{
+  --accent:#B2C246;   /* brand accent (wordmark dot, checks, bars) */
+  --ink:#0A141E;      /* dark brand colour */
+  --text:#2C3D4E;     /* body text on light */
+  --brand-font:Inter; /* brand font if available via @fontsource */
+  /* legacy aliases */
+  --papier:#FDFDFE;--schiefer:var(--text);--nacht:var(--ink);--gruen:var(--accent);--himmel:#B9D3E3;--gruenhell:#E6EDC4
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:Inter,Arial,sans-serif;position:relative;-webkit-font-smoothing:antialiased}
+/* Brand mark: text wordmark OR <img class="brand-logo" src="img/logo.png"> */
+.hm,.brand{font-family:var(--brand-font),Inter,sans-serif;font-weight:800;letter-spacing:-.02em}
+.hm b,.brand b{color:var(--accent);font-weight:800}
+.brand-logo{height:44px;width:auto;display:block}
+h1{line-height:1.04}
