@@ -29,11 +29,14 @@ def process_page(name):
     lp_css = read(os.path.join(SKILL, "assets", "lp.css"))
     brand = read(os.path.join(job, "brand.css")) if os.path.exists(os.path.join(job, "brand.css")) else ""
     fonts = read(os.path.join(job, "fonts.css")) if os.path.exists(os.path.join(job, "fonts.css")) else ""
-    style = "<style>" + minify_css(fonts + brand + lp_css) + "</style>"
+    style = "<style>" + minify_css(fonts + lp_css + brand) + "</style>"  # brand last: brand rules win
     html = re.sub(r'<link[^>]+href="lp\.css"[^>]*>\s*', "", html)
     html = re.sub(r'<link[^>]+href="brand\.css"[^>]*>', style, html)
     js = read(os.path.join(SKILL, "assets", "lp.js"))
     html = html.replace('<script src="lp.js"></script>', "<script>" + js + "</script>")
+    icons = read(os.path.join(SKILL, "assets", "icons.svg"))
+    icons = re.sub(r"<!--.*?-->\s*", "", icons, flags=re.S)
+    html = html.replace("<!--ICONS-->", icons.strip())
 
     first = [True]
     def img(m):
@@ -41,6 +44,9 @@ def process_page(name):
         src = re.search(r'src="img/([^"]+)"', tag).group(1)
         base, _ = os.path.splitext(src)
         maxw = int((re.search(r'data-w="(\d+)"', tag) or [None, 1600])[1])
+        if not os.path.exists(os.path.join(job, "img", src)):
+            print(f"WARN  missing image img/{src} (left as is; qa.py and screenshots will show the gap)")
+            return tag
         im = Image.open(os.path.join(job, "img", src))
         if im.mode in ("P", "LA"):
             im = im.convert("RGBA")

@@ -10,108 +10,155 @@
 <link rel="stylesheet" href="lp.css">
 </head>
 <body>
+<!--ICONS-->
+<div class="strip"><div class="wrap"><span class="dot"></span><span>Jetzt erreichbar: Monteur Tobias hat Bereitschaft bis 7 Uhr</span></div></div>
 
-<div class="urgent"><div class="wrap"><i></i><span>Jetzt erreichbar, auch nachts und am Wochenende</span></div></div>
-
-<header class="lp-head lp-head--solid">
+<div style="position:relative">
+<header class="lp-head">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Rohrwerk Sanitär"><i></i><span>Rohrwerk<small>Sanitär · Dresden</small></span></a>
     <div class="lp-head__r">
       <a class="tel" href="tel:+493510000000" data-loc="header">0351 000 000 0<small>24/7, kein Callcenter</small></a>
-      <a class="btn btn--primary" href="tel:+493510000000" data-loc="header-btn">Jetzt anrufen</a>
+      <a class="btn btn--primary" href="tel:+493510000000" data-loc="header-btn"><svg class="i"><use href="#i-phone"/></svg>Jetzt anrufen</a>
     </div>
   </div>
 </header>
 
-<main id="top">
-<section class="hero" data-hero style="padding-top:clamp(48px,6vw,88px)">
-  <div class="wrap hero__grid">
+<section class="hero-full" data-hero id="top">
+  <img src="img/rw-hero.jpg" alt="Monteur von Rohrwerk dichtet nachts eine undichte Leitung unter einer Küchenspüle ab" data-w="2000" style="--focus-pos:65% 50%">
+  <div class="wrap">
     <div>
-      <span class="eyebrow">Klempner-Notdienst für Dresden und 25 km Umkreis</span>
+      <span class="eyebrow"><svg class="i"><use href="#i-clock"/></svg>Klempner-Notdienst Dresden, rund um die Uhr</span>
       <h1>Rohrbruch? In 45&nbsp;Minuten sind wir da.</h1>
       <p class="lead">Rufen Sie an, beschreiben Sie kurz, was los ist, und hören Sie den Festpreis, bevor wir losfahren. Auch nachts und am Wochenende.</p>
       <div class="cta-row">
-        <a class="btn btn--primary" href="tel:+493510000000" data-loc="hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0351 000 000 0 anrufen</a>
-        <a class="btn btn--ghost" href="#rueckruf" data-open-funnel="#rueckruf">Rückruf in 15 Minuten</a>
+        <a class="btn btn--primary btn--lg" href="tel:+493510000000" data-loc="hero"><svg class="i"><use href="#i-phone"/></svg>0351 000 000 0 anrufen</a>
+        <a class="btn btn--light btn--lg" href="#rueckruf" data-open-funnel="#rueckruf">Rückruf in 15 Min.</a>
       </div>
-      <p class="cta-note">Keine Anfahrtskosten in Dresden. Der Preis steht fest, bevor wir anfangen.</p>
-      <div class="proof"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></span><span><b>4,9 von 5</b> aus 230 Google-Bewertungen (Stand Dez. 2026)</span></div>
+      <div class="proof"><span class="stars" aria-hidden="true"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span><span><b>4,9 von 5</b> aus 230 Google-Bewertungen (Stand Dez. 2026)</span></div>
     </div>
-    <div class="hero__media hero__media--wide">
-      <img src="img/monteur.jpg" alt="Monteur von Rohrwerk montiert eine Armatur in einem Bad in Dresden" data-w="1400">
-      <div class="chip-float"><b>Meisterbetrieb seit 1998</b>12 Monteure, alle aus Dresden und Umgebung</div>
+    <div class="hero-card">
+      <h2 style="margin-bottom:16px">Was ist passiert?</h2>
+      <div class="tiles">
+        <a class="tile" href="#rueckruf" data-open-funnel="#rueckruf" data-value="Rohrbruch"><img src="img/rw-t-bruch.jpg" alt="Geplatzte Wasserleitung in der Wand" data-w="500"><span>Rohrbruch</span></a>
+        <a class="tile" href="#rueckruf" data-open-funnel="#rueckruf" data-value="Leck"><img src="img/rw-t-leck.jpg" alt="Tropfende Leitung unter der Spüle" data-w="500"><span>Es tropft</span></a>
+        <a class="tile" href="#rueckruf" data-open-funnel="#rueckruf" data-value="Verstopfung"><img src="img/rw-t-verstopft.jpg" alt="Verstopftes Waschbecken" data-w="500"><span>Verstopft</span></a>
+        <a class="tile" href="#rueckruf" data-open-funnel="#rueckruf" data-value="Heizung"><img src="img/rw-t-heizung.jpg" alt="Kalter Heizkörper" data-w="500"><span>Heizung kalt</span></a>
+      </div>
+      <p class="cta-note" style="margin-top:12px">Ein Tipp, dann rufen wir Sie zurück. Oder direkt anrufen.</p>
     </div>
   </div>
 </section>
+</div>
 
-<section class="trust band--tight">
+<section class="badges">
   <div class="wrap">
-    <div class="trust__i"><b class="num">45 Min.</b><span>meist bis zu Ihnen, innerhalb Dresdens</span></div>
-    <div class="trust__i"><b>24/7</b><span>erreichbar, auch an Feiertagen</span></div>
-    <div class="trust__i"><b>Festpreis</b><span>am Telefon, vor Arbeitsbeginn</span></div>
-    <div class="trust__i"><b class="num">0 €</b><span>Anfahrt in Dresden und 25 km Umkreis</span></div>
-  </div>
-</section>
-
-<section class="band band--alt">
-  <div class="wrap">
-    <div class="head">
-      <h2>Bis wir da sind: drei Handgriffe, die den Schaden klein halten.</h2>
-      <p class="lead">Das sagen wir jedem Anrufer zuerst. Es dauert zwei Minuten und spart oft einen neuen Boden.</p>
-    </div>
-    <div class="pains">
-      <div class="pain"><h3>Hauptwasserhahn zu</h3><p>Meist im Keller oder neben dem Wasserzähler. Im Uhrzeigersinn drehen, bis nichts mehr läuft.</p></div>
-      <div class="pain"><h3>Strom im Raum aus</h3><p>Wenn Wasser an Steckdosen oder Lampen kommt: die passende Sicherung im Kasten ausschalten.</p></div>
-      <div class="pain"><h3>Fotos machen</h3><p>Ein paar Bilder vom Schaden, bevor Sie aufwischen. Die braucht später Ihre Versicherung.</p></div>
-    </div>
+    <div class="badge"><span class="ico"><svg class="i"><use href="#i-award"/></svg></span><div><b>Meisterbetrieb</b><span>seit 1998 in Dresden</span></div></div>
+    <div class="badge"><span class="ico"><svg class="i"><use href="#i-clock"/></svg></span><div><b>meist 45 Min.</b><span>bis zu Ihnen in Dresden</span></div></div>
+    <div class="badge"><span class="ico"><svg class="i"><use href="#i-euro"/></svg></span><div><b>Festpreis vorab</b><span>am Telefon, vor dem Losfahren</span></div></div>
+    <div class="badge"><span class="ico"><svg class="i"><use href="#i-truck"/></svg></span><div><b>0 € Anfahrt</b><span>Dresden und 25 km Umkreis</span></div></div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <div class="head head--stack"><h2>So läuft Ihr Anruf ab</h2><p class="lead">Kein Formular, keine Warteschleife. Am Telefon sitzt ein Monteur, kein Callcenter.</p></div>
-    <ol class="steps">
-      <li class="step"><div class="step__t"><span class="step__n"></span><span>sofort</span></div><h3>Anrufen</h3><p>Sie schildern kurz, was passiert ist. Ein Foto per WhatsApp hilft, ist aber kein Muss.</p></li>
-      <li class="step"><div class="step__t"><span class="step__n"></span><span>am Telefon</span></div><h3>Festpreis hören</h3><p>Wir sagen Ihnen, was es kostet und wann wir da sind. Sie entscheiden in Ruhe.</p></li>
-      <li class="step"><div class="step__t"><span class="step__n"></span><span>meist 45 Min.</span></div><h3>Wir kommen</h3><p>Der Monteur stoppt das Wasser, repariert und zeigt Ihnen vor Ort, was er gemacht hat.</p></li>
+    <div class="head">
+      <h2>Bis wir da sind: drei Handgriffe, die den Schaden klein halten.</h2>
+      <p class="lead">Das sagen wir jedem Anrufer zuerst. Es dauert zwei Minuten und spart oft einen neuen Boden.</p>
+    </div>
+    <div class="cards">
+      <div class="card card--tint"><span class="ico"><svg class="i"><use href="#i-drop"/></svg></span><h3>Hauptwasserhahn zudrehen</h3><p>Meist im Keller oder neben dem Wasserzähler. Im Uhrzeigersinn drehen, bis nichts mehr läuft.</p></div>
+      <div class="card card--tint"><span class="ico"><svg class="i"><use href="#i-zap"/></svg></span><h3>Strom im Raum aus</h3><p>Wenn Wasser an Steckdosen oder Lampen kommt: die passende Sicherung im Kasten ausschalten.</p></div>
+      <div class="card card--tint"><span class="ico"><svg class="i"><use href="#i-camera"/></svg></span><h3>Fotos machen</h3><p>Ein paar Bilder vom Schaden, bevor Sie aufwischen. Die braucht später Ihre Versicherung.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="photo-band">
+  <img src="img/rw-van.jpg" alt="Rohrwerk-Transporter vor einem Altbau in Dresden, Monteur mit Werkzeugkoffer auf dem Weg zum Eingang" data-w="2000" style="--focus-pos:60% 60%">
+  <div class="wrap">
+    <h2 style="max-width:13em">12 Monteure. 6 Transporter. Alle aus Dresden.</h2>
+    <p class="lead">Wir fahren nicht quer durch Sachsen. Deshalb sind wir schnell da, und deshalb kennen wir die Leitungen in Altbauten wie diesem.</p>
+    <div class="stats">
+      <div class="stat"><b class="num">41 Min.</b><span>durchschnittlich bis vor Ort in Dresden</span><small>alle Notdienst-Einsätze 2025</small></div>
+      <div class="stat"><b class="num">2.140</b><span>Einsätze im Jahr 2025</span><small>davon 612 nachts oder am Wochenende</small></div>
+      <div class="stat"><b class="num">4,9</b><span>Sterne aus 230 Google-Bewertungen</span><small>Stand Dez. 2026</small></div>
+      <div class="stat"><b class="num">1998</b><span>gegründet von Frank Kühn</span><small>Installateur- und Heizungsbaumeister</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--dark">
+  <div class="wrap">
+    <div class="head"><h2>So läuft Ihr Anruf ab</h2><p class="lead">Kein Formular, keine Warteschleife. Am Telefon sitzt ein Monteur.</p></div>
+    <ol class="timeline">
+      <li><span class="tl-ico"><svg class="i"><use href="#i-phone"/></svg></span><span class="tl-time">sofort</span><h3>Anrufen</h3><p>Sie schildern kurz, was passiert ist. Ein Foto per WhatsApp hilft, ist aber kein Muss.</p></li>
+      <li><span class="tl-ico"><svg class="i"><use href="#i-euro"/></svg></span><span class="tl-time">am Telefon</span><h3>Festpreis hören</h3><p>Wir sagen Ihnen, was es kostet und wann wir da sind. Sie entscheiden in Ruhe.</p></li>
+      <li><span class="tl-ico"><svg class="i"><use href="#i-truck"/></svg></span><span class="tl-time">meist 45 Min.</span><h3>Wir kommen</h3><p>Der Monteur stoppt das Wasser, repariert und zeigt Ihnen vor Ort, was er gemacht hat.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="band band--alt">
+<section class="band band--alt" id="bewertungen">
   <div class="wrap">
-    <div class="head"><h2>Was unsere Kunden nach dem Einsatz schreiben</h2><p class="lead">Ausschnitte aus Google-Bewertungen. Alle Bewertungen sind auf unserem Google-Profil zu finden.</p></div>
+    <div class="rating-head"><b class="num">4,9</b><div><span class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span><span class="muted">aus 230 Google-Bewertungen · Stand 1. Dezember 2026</span></div></div>
+    <div class="head" style="margin-top:-8px"><h2>Was Kunden nach dem Einsatz schreiben</h2><p class="lead">Ausschnitte aus Google-Bewertungen, mit Fotos vom Einsatz.</p></div>
     <div class="quotes">
-      <figure class="quote"><div class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div><blockquote>Sonntag, 23 Uhr, Wasser unter der Spüle. Am Telefon hieß es 40 Minuten und 180 Euro. Er war nach 35 Minuten da, und die Rechnung war genau so hoch.</blockquote><figcaption><span class="ava">S</span><span><b>Sandra K.</b>Dresden-Striesen · November 2026</span></figcaption></figure>
-      <figure class="quote"><div class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div><blockquote>Rohr in der Wand geplatzt. Der Monteur hat erst das Wasser gestoppt und dann mit der Versicherung telefoniert. So etwas habe ich noch nicht erlebt.</blockquote><figcaption><span class="ava">M</span><span><b>Mario T.</b>Radebeul · Oktober 2026</span></figcaption></figure>
-      <figure class="quote"><div class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.3 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div><blockquote>Hausverwaltung hier. Wir rufen Rohrwerk seit drei Jahren für unsere 40 Wohnungen. Erreichbar sind sie wirklich immer.</blockquote><figcaption><span class="ava">H</span><span><b>Heike L.</b>Hausverwaltung, Dresden-Neustadt · September 2026</span></figcaption></figure>
+      <figure class="quote"><div class="quote__img"><img src="img/rw-t-leck.jpg" alt="Undichte Leitung unter einer Spüle" data-w="800"><span class="quote__tag">Leck unter der Spüle · Striesen</span></div><div class="quote__body"><div class="stars" aria-label="5 von 5 Sternen"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div><blockquote>Sonntag, 23 Uhr, Wasser unter der Spüle. Am Telefon hieß es 40 Minuten und 180 Euro. Er war nach 35 Minuten da, und die Rechnung war genau so hoch.</blockquote><figcaption><span class="ava">SK</span><span><b>Sandra K.</b>Dresden-Striesen · November 2026</span></figcaption></div></figure>
+      <figure class="quote"><div class="quote__img"><img src="img/rw-t-bruch.jpg" alt="Geplatzte Leitung in einer Wand" data-w="800"><span class="quote__tag">Rohrbruch in der Wand · Radebeul</span></div><div class="quote__body"><div class="stars" aria-label="5 von 5 Sternen"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div><blockquote>Rohr in der Wand geplatzt. Der Monteur hat erst das Wasser gestoppt und dann mit unserer Versicherung telefoniert. So etwas habe ich noch nicht erlebt.</blockquote><figcaption><span class="ava">MT</span><span><b>Mario T.</b>Radebeul · Oktober 2026</span></figcaption></div></figure>
+      <figure class="quote"><div class="quote__img"><img src="img/bad-nachher.png" alt="Fertig saniertes Bad nach einem Wasserschaden" data-w="800"><span class="quote__tag">Bad nach Wasserschaden · Neustadt</span></div><div class="quote__body"><div class="stars" aria-label="5 von 5 Sternen"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div><blockquote>Hausverwaltung hier. Wir rufen Rohrwerk seit drei Jahren für unsere 40 Wohnungen. Nach dem Notdienst haben sie dieses Bad gleich neu gemacht.</blockquote><figcaption><span class="ava">HL</span><span><b>Heike L.</b>Hausverwaltung, Dresden-Neustadt · September 2026</span></figcaption></div></figure>
     </div>
-    <p class="review-note">Bewertungen werden nicht von uns geprüft. Durchschnitt aus allen 230 Google-Bewertungen seit 2019, Stand 1. Dezember 2026.</p>
+    <p class="review-note">Bewertungen werden von uns nicht auf Echtheit geprüft. Alle Bewertungen sind auf unserem Google-Profil zu finden.</p>
   </div>
 </section>
 
-<section class="band" id="preise">
-  <div class="wrap offer">
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Die Leute, die nachts ans Telefon gehen</h2><p class="lead">Kein Subunternehmer, kein Callcenter. Wer bei Rohrwerk anruft, spricht mit einem von uns.</p></div>
+    <div class="team-feature">
+      <img src="img/rw-team.jpg" alt="Das Rohrwerk-Team in der Werkstatt in Dresden" data-w="1400">
+      <div class="person">
+        <img src="img/rw-meister.jpg" alt="Frank Kühn, Inhaber von Rohrwerk" data-w="300">
+        <blockquote>„Als ich 1998 angefangen habe, bin ich nachts selbst ans Telefon gegangen. Heute machen das sechs Kollegen im Wechsel. Aber es geht immer jemand ran, der weiß, wie ein Absperrventil aussieht.“</blockquote>
+        <cite><b>Frank Kühn</b>Inhaber, Installateur- und Heizungsbaumeister</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--alt" id="preise">
+  <div class="wrap">
+    <div class="head"><h2>Was kostet der Notdienst?</h2><p class="lead">Den genauen Preis nennen wir am Telefon, bevor wir losfahren. Das sind die häufigsten Einsätze aus diesem Jahr.</p></div>
+    <div class="prices">
+      <div class="price"><span class="price__label">Leck unter der Spüle</span><div class="price__big num">140–220 €</div><span class="muted">meist in 45 Minuten erledigt</span></div>
+      <div class="price price--hl"><span class="price__label">Rohrbruch in der Wand</span><div class="price__big num">260–480 €</div><span class="muted">Leitung abdichten, Wand bleibt offen zum Trocknen</span></div>
+      <div class="price"><span class="price__label">Zuschlag nachts und am Wochenende</span><div class="price__big num">49 €</div><span class="muted">pauschal, nie pro Stunde</span></div>
+    </div>
+    <p class="cta-note">Alle Preise inklusive 19 % Umsatzsteuer. Anfahrt in Dresden und 25 km Umkreis kostenlos.</p>
+  </div>
+</section>
+
+<section class="band band--tint" id="rueckruf-band">
+  <div class="wrap offer" style="align-items:center">
     <div>
-      <h2>Was kostet der Notdienst?</h2>
-      <p class="lead" style="margin-top:18px">Den genauen Preis nennen wir Ihnen am Telefon, bevor wir losfahren. Damit Sie ein Gefühl bekommen, hier die häufigsten Einsätze aus diesem Jahr.</p>
+      <h2>Lieber zurückrufen lassen?</h2>
+      <p class="lead" style="margin-top:18px">Zwei Angaben, dann ruft Sie ein Monteur an. Meist innerhalb von 15 Minuten, auch nachts.</p>
       <ul class="ticks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Undichte Leitung unter der Spüle: meist <b class="num">140 bis 220 €</b></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Rohrbruch in der Wand, Leitung abdichten: meist <b class="num">260 bis 480 €</b></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nacht- und Wochenendzuschlag: <b class="num">49 €</b> pauschal, nie pro Stunde</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span>Sie zahlen nur, wenn Sie uns nach dem Festpreis beauftragen</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span>Wir rufen von einer Dresdner Nummer an: 0351 000 000 0</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span>Ihre Nummer nutzen wir nur für diesen Einsatz</span></li>
       </ul>
-      <p class="cta-note">Alle Preise inklusive 19 % Umsatzsteuer. Anfahrt in Dresden und 25 km Umkreis kostenlos.</p>
     </div>
     <form class="funnel" id="rueckruf" data-thanks="#danke" novalidate>
       <div class="funnel__meta"><span data-step-label>Schritt 1 von 2</span><span>Rückruf in 15 Minuten</span></div>
       <div class="funnel__bar"><i></i></div>
       <fieldset class="fstep">
         <legend>Was ist passiert?</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="problem" value="Rohrbruch" required>Rohrbruch, Wasser läuft</label>
-          <label class="opt"><input type="radio" name="problem" value="Leck">Leck, es tropft</label>
-          <label class="opt"><input type="radio" name="problem" value="Verstopfung">Abfluss verstopft</label>
-          <label class="opt"><input type="radio" name="problem" value="Sonstiges">Etwas anderes</label>
+        <div class="opts opts--keep">
+          <label class="opt"><input type="radio" name="problem" value="Rohrbruch" required><img src="img/rw-t-bruch.jpg" alt="" data-w="120">Rohrbruch</label>
+          <label class="opt"><input type="radio" name="problem" value="Leck"><img src="img/rw-t-leck.jpg" alt="" data-w="120">Es tropft</label>
+          <label class="opt"><input type="radio" name="problem" value="Verstopfung"><img src="img/rw-t-verstopft.jpg" alt="" data-w="120">Verstopft</label>
+          <label class="opt"><input type="radio" name="problem" value="Heizung"><img src="img/rw-t-heizung.jpg" alt="" data-w="120">Heizung kalt</label>
         </div>
       </fieldset>
       <fieldset class="fstep">
@@ -120,8 +167,8 @@
         <div class="field"><label for="r-tel">Telefon</label><input id="r-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required><span class="err">Bitte eine Telefonnummer eintragen.</span></div>
         <div class="field"><label for="r-plz">Postleitzahl</label><input id="r-plz" name="plz" autocomplete="postal-code" inputmode="numeric" required><span class="err">Damit wir wissen, wie schnell wir da sind.</span></div>
         <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-        <p class="consent">Wir nutzen Ihre Angaben nur, um Sie wegen dieses Einsatzes zurückzurufen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-        <button class="btn btn--primary btn--block" type="submit">Rückruf anfordern</button>
+        <p class="consent">Wir nutzen Ihre Angaben nur, um Sie wegen dieses Einsatzes zurückzurufen. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <button class="btn btn--primary btn--block btn--lg" type="submit">Rückruf anfordern</button>
       </fieldset>
       <div class="fnav"><button class="fback" type="button" hidden>← zurück</button></div>
       <div class="fdone" id="danke" hidden tabindex="-1"><h3>Danke, wir rufen gleich an.</h3><p class="muted">In der Regel innerhalb von 15 Minuten. Wenn Wasser läuft: drehen Sie schon mal den Hauptwasserhahn zu.</p></div>
@@ -129,47 +176,43 @@
   </div>
 </section>
 
-<section class="band band--alt">
+<section class="band">
   <div class="wrap faq">
-    <div class="faq__h"><h2>Häufige Fragen</h2><p class="lead" style="margin-top:16px">Ihre Frage ist nicht dabei? Rufen Sie kurz an, das geht schneller als jede Mail.</p></div>
+    <div class="faq__h"><h2>Häufige Fragen</h2><p class="lead" style="margin-top:16px">Ihre Frage ist nicht dabei? Rufen Sie kurz an, das geht schneller als jede Mail.</p><img src="img/rw-meister.jpg" alt="Frank Kühn am Telefon" data-w="700"></div>
     <div>
       <details><summary>Kostet der Anruf schon etwas?</summary><p>Nein. Sie zahlen nur, wenn Sie uns nach dem Festpreis beauftragen.</p></details>
       <details><summary>Was, wenn es vor Ort teurer wird?</summary><p>Dann sagt Ihnen der Monteur das, bevor er weiterarbeitet, und Sie entscheiden. Ohne Ihr Okay gibt es keine Mehrkosten.</p></details>
-      <details><summary>Zahlt das meine Versicherung?</summary><p>Leitungswasserschäden übernimmt meist die Wohngebäudeversicherung, den Folgeschaden an Möbeln die Hausratversicherung. Wir schreiben Ihnen einen Bericht mit Fotos für die Versicherung.</p></details>
-      <details><summary>Kommen Sie auch nach Pirna oder Meißen?</summary><p>Ja, wir fahren im Umkreis von 25 km um Dresden ohne Anfahrtskosten. Weiter draußen nennen wir die Anfahrt am Telefon.</p></details>
+      <details><summary>Zahlt das meine Versicherung?</summary><p>Leitungswasserschäden übernimmt meist die Wohngebäudeversicherung, Folgeschäden an Möbeln die Hausratversicherung. Wir schreiben Ihnen einen Bericht mit Fotos für die Versicherung.</p></details>
+      <details><summary>Kommen Sie auch nach Pirna oder Meißen?</summary><p>Ja, im Umkreis von 25 km um Dresden ohne Anfahrtskosten. Weiter draußen nennen wir die Anfahrt am Telefon.</p></details>
       <details><summary>Kann ich mit Karte zahlen?</summary><p>Ja, mit EC- oder Kreditkarte direkt vor Ort, oder per Rechnung.</p></details>
+      <details><summary>Machen Sie danach auch das Bad neu?</summary><p>Ja. Wenn nach einem Wasserschaden saniert werden muss, planen wir das mit Ihnen und Ihrer Versicherung. Das ist dann ein eigener Termin mit eigenem Angebot.</p></details>
     </div>
   </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2 class="sr">Einsatzgebiet</h2>
-    <p class="muted">Wir sind in diesen Orten meist in 45 Minuten bei Ihnen:</p>
+  <div class="wrap mt-l">
+    <p class="muted">Meist in 45 Minuten bei Ihnen in:</p>
     <div class="area"><span>Dresden</span><span>Radebeul</span><span>Freital</span><span>Heidenau</span><span>Pirna</span><span>Coswig</span><span>Moritzburg</span><span>Dohna</span><span>Ottendorf-Okrilla</span><span>Wilsdruff</span></div>
   </div>
 </section>
 
-<section class="band band--dark">
+<section class="final-photo band">
+  <img src="img/monteur.jpg" alt="Monteur von Rohrwerk bei der Arbeit in einem Bad" data-w="1800">
   <div class="wrap final">
     <div><h2>Wasser läuft? Rufen Sie jetzt an.</h2><p class="lead" style="margin-top:16px">Ein Monteur geht ran, nennt Ihnen den Preis und sagt, wann er da ist.</p></div>
-    <div><a class="btn btn--primary" href="tel:+493510000000" data-loc="final">0351 000 000 0 anrufen</a><p class="cta-note">24 Stunden, 7 Tage, ohne Warteschleife</p></div>
+    <div><a class="btn btn--primary btn--lg" href="tel:+493510000000" data-loc="final"><svg class="i"><use href="#i-phone"/></svg>0351 000 000 0 anrufen</a><p class="cta-note">24 Stunden, 7 Tage, ohne Warteschleife</p></div>
   </div>
 </section>
-</main>
 
 <footer class="lp-foot">
   <div class="wrap">
     <span>© 2026 Rohrwerk Sanitär GmbH · Beispielseite einer fiktiven Firma</span>
-    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#" onclick="return false">Cookie-Einstellungen</a></nav>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#" data-cookie-settings>Cookie-Einstellungen</a></nav>
   </div>
 </footer>
 
 <div class="mbar" aria-label="Schnellkontakt">
-  <a class="btn btn--primary" href="tel:+493510000000" data-loc="mbar">Anrufen</a>
+  <a class="btn btn--primary" href="tel:+493510000000" data-loc="mbar"><svg class="i"><use href="#i-phone"/></svg>Anrufen</a>
   <a class="btn btn--dark" href="#rueckruf" data-open-funnel="#rueckruf">Rückruf</a>
 </div>
-
 <script src="lp.js"></script>
 </body>
 </html>

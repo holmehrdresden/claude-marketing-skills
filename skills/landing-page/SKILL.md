@@ -13,14 +13,15 @@ Builds one finished landing page per ad group or offer: polished, in the client'
 - `references/industries.md` – playbooks for trades, practices, tax/legal/B2B, recruiting, hospitality, e-commerce, SaaS, real estate.
 - `references/message-match.md` – turning a Meta or Google ad into the page; hand-off files with the other skills.
 - `references/brand-kit.md` – measuring and adopting the client's corporate design; `brand-kit.json` format.
-- `references/design.md` – craft rules, the AI-look checklist, component inventory of the kit.
+- `references/design.md` – visual richness rules, image shot list, craft rules, the AI-look checklist, component inventory of the kit and icon sprite.
 - `references/copy.md` – writing like the business, ban list (DE/EN), before/after.
 - `references/legal-de.md` – Impressum, consent, reviews, prices, HWG, BRAO/StBerG, AGG, BFSG, tracking consent.
 - `references/tech-tracking.md` – performance targets, Google Ads rules, form backends, events, hosting, launch tests.
 - `references/examples-analysis.md` – what 20 live pages do, 11 patterns.
 - `references/qa.md` – acceptance checklist.
 - `assets/lp.css`, `assets/lp.js` – the kit (layout, components, funnel logic, UTM capture, events). Brand never goes here.
-- `assets/starter/` – page skeleton with every section, `brand.css` token template, legal page shells.
+- `assets/icons.svg` – line icon sprite, injected by build.py.
+- `assets/starter/` – image-led page skeleton with every v2 section, `brand.css` token template, legal page shells.
 - `scripts/extract_brand.js` – reads colours, fonts, buttons, logo from the client's live site.
 - `scripts/fonts.sh` – self-hosts fonts (GDPR). `scripts/build.py` – inlines CSS/JS, converts images to WebP with dimensions. `scripts/shoot.js` – desktop/mobile screenshots. `scripts/qa.py` – static checks (legal, copy tells, contrast, third parties).
 - `examples/` – three finished pages for fictional brands (trade emergency from Google Search, physio from a Meta myth/fact ad, recruiting funnel from a Meta chat ad) with screenshots.
@@ -47,11 +48,13 @@ Measure the corporate design: `node scripts/extract_brand.js <client-url> job/br
 
 ### 2. Plan the page (show it in ~8 lines, then continue)
 
-From `anatomy.md` and `industries.md`: traffic temperature, goal, H1 (from the ad), hero type (split with real image / full photo / funnel in hero), sections in order, the CTA and its repeats, funnel questions (or call-first), proof per section, price display, signature element, legal check points for this industry. Several ads or ad groups → one page per group, shared brand and sections. Go ahead unless the user wants to review; the plan is cheap to change later.
+From `anatomy.md` and `industries.md`: traffic temperature, goal, H1 (from the ad), hero type (full-bleed photo with tile card / full-bleed photo with funnel / split with product image), sections in order, the CTA and its repeats, funnel questions (or call-first), proof per section, price display, signature element, legal check points for this industry. Several ads or ad groups → one page per group, shared brand and sections. Go ahead unless the user wants to review; the plan is cheap to change later.
 
 ### 3. Images
 
 Real material from the client beats everything (owner, team, workshop, finished projects, customers at their place with permission). If there is none yet, generate with Higgsfield (`gpt_image_2_6`, quality high, 2k; mockups with transparent background): realistic scenes of this business's work and place, no faces staring at the camera, no stock-style handshakes, no text in images. Mark generated images in the delivery notes so the client can replace them with real photos. Reuse the ad's key visual in the hero when the ad came first.
+
+Plan the shots first with the shot list in `design.md` (hero, one photo per tile answer, company in its place, team, owner, result details, final). A page needs roughly 8–12 images; this is what makes it look like thermondo or Enpal instead of a template. Generate up to 4 at a time.
 
 ### 4. Build
 
@@ -68,7 +71,7 @@ python3 scripts/build.py job dist
 node scripts/shoot.js dist
 python3 scripts/qa.py dist [--kleinunternehmer]
 ```
-Look at all four screenshots. First mobile screen: H1, subline, full-width CTA, proof or first funnel question. Fix overlaps, orphans, weak contrast, empty areas, anything that looks like a template (`design.md` checklist). Re-run until `qa.py` exits 0 and the page looks like the client made it. Then go through `references/qa.md`.
+Look at all four screenshots and compare them with `examples/previews/`: if your page has less imagery or less colour than the examples, it is not finished. First mobile screen: H1, subline, full-width CTA, proof or first funnel question. Fix overlaps, orphans, weak contrast, empty areas, anything that looks like a template (`design.md` checklist). Re-run until `qa.py` exits 0 and the page looks like the client made it. Then go through `references/qa.md`.
 
 ### 6. Deliver
 

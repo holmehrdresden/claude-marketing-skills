@@ -1,17 +1,18 @@
-/* Rohrwerk Sanitär (fictional). Tokens taken from the brand: navy workwear, signal orange van stripe. */
+/* Rohrwerk Sanitär (fictional). Navy workwear + signal orange from the van livery. */
 :root{
   --font-head:"Archivo"; --font-body:"Inter";
-  --head-weight:800; --head-track:-.03em; --h3-weight:600;
-  --bg:#ffffff; --bg-2:#F2F0EB; --surface:#ffffff;
-  --ink:#10222F; --ink-2:#55626C; --line:#DEDAD2; --line-strong:#10222F;
-  --dark:#10222F; --on-dark:#F6F4EF; --on-dark-2:#A7B1B9; --foot:#0A1820;
-  --accent:#FF7A21; --accent-hover:#F2690C; --accent-ink:#10222F; --accent-text:#C2510A;
-  --accent-soft:#FFF1E6; --accent-strong:#FF7A21; --check:#E86A12; --star:#F2A33A; --marker:rgba(255,122,33,.28);
-  --r:14px; --r-s:10px; --r-btn:10px; --wrap:1180px;
+  --head-weight:800; --head-track:-.035em; --h3-weight:700;
+  --bg:#ffffff; --bg-2:#F3F1EC; --surface:#ffffff; --tint:#FFF3E8;
+  --ink:#10222F; --ink-2:#526170; --line:#E3DED5; --line-strong:#10222F;
+  --dark:#10222F; --on-dark:#F6F4EF; --on-dark-2:#AEB8C1; --foot:#0A1820; --brand:#10222F;
+  --accent:#FF7A21; --accent-hover:#F2690C; --accent-ink:#10222F; --accent-text:#B8510B; --accent-glow:rgba(255,122,33,.55);
+  --accent-soft:#FFEBDC; --accent-strong:#FF7A21; --check:#E86A12; --check-on-dark:#FF9A57; --eyebrow-on-dark:#FFB07A;
+  --star:#F5A524; --marker:rgba(255,122,33,.28); --scrim:13,27,38;
+  --stat-bg:#FFEBDC; --stat-bg-2:#E8EEF2; --stat-bg-3:#F3F1EC; --stat-bg-4:#FFEBDC;
+  --r:18px; --r-s:12px; --r-btn:12px; --wrap:1240px;
 }
 .logo{font-family:"Archivo";font-weight:800;letter-spacing:-.035em}
-.logo i{display:inline-block;width:12px;height:12px;background:var(--accent);border-radius:3px;transform:translateY(-1px)}
-.logo small{font:500 .78rem/1.2 "Inter";letter-spacing:0;color:var(--ink-2);display:block}
-.urgent{background:var(--dark);color:var(--on-dark);font-size:.9rem}
-.urgent .wrap{display:flex;justify-content:center;gap:10px;padding-block:9px;align-items:center}
-.urgent i{width:8px;height:8px;border-radius:50%;background:#3DDC84;display:inline-block}
+.logo i{display:inline-block;width:14px;height:14px;background:var(--accent);border-radius:4px}
+.logo small{font:500 .78rem/1.2 "Inter";letter-spacing:0;opacity:.75;display:block}
+.hero-full h1{max-width:11.5em}
+.badges .ico,.card .ico{font-size:26px}

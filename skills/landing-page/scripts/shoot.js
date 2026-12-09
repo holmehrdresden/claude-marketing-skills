@@ -18,8 +18,13 @@ try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = requ
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(400);
     await p.screenshot({ path: path.join(out, name + '-first-screen.png') });
-    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
-    await p.waitForTimeout(300);
+    await p.evaluate(async () => {
+      document.querySelectorAll('img').forEach(i => { i.loading = 'eager'; i.decoding = 'sync'; });
+      for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); }
+      await Promise.all(Array.from(document.images).map(i => (i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })).then(() => i.decode().catch(() => {}))));
+      scrollTo(0, 0);
+    });
+    await p.waitForTimeout(400);
     await p.screenshot({ path: path.join(out, name + '-full.png'), fullPage: true });
     await ctx.close();
   }
