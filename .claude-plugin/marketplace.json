@@ -5,15 +5,15 @@
     "url": "https://holmehr.de"
   },
   "metadata": {
-    "description": "Marketing skills for Claude Code and Claude.ai by holmehr: Instagram and Facebook ad creatives, Google Ads campaigns and landing pages.",
-    "version": "1.2.0"
+    "description": "Marketing skills for Claude Code and Claude.ai by holmehr: Instagram and Facebook ad creatives, Meta Ads and Google Ads campaigns and landing pages.",
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "marketing-skills",
       "source": "./",
-      "description": "Instagram & Facebook ad creatives with Claude + Higgsfield (53 formats, each with a template), complete Google Ads campaigns, and landing pages that match the ad, adopt the client's design and meet German/EU rules.",
-      "version": "1.2.0",
+      "description": "Instagram & Facebook ad creatives with Claude + Higgsfield (53 formats, each with a template), complete Meta Ads campaigns built for Andromeda, complete Google Ads campaigns, and landing pages that match the ad, adopt the client's design and meet German/EU rules.",
+      "version": "1.3.0",
       "author": {
         "name": "holmehr",
         "url": "https://holmehr.de"
@@ -29,7 +29,10 @@
         "higgsfield",
         "google-ads",
         "landing-page",
-        "conversion"
+        "conversion",
+        "facebook-ads",
+        "andromeda",
+        "lead-ads"
       ]
     }
   ]

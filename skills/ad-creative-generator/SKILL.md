@@ -28,7 +28,7 @@ Builds feed ads (4:5, optionally 9:16 for Stories/Reels) that look like what is 
 
 ### 1. Brand and industry
 
-If a `brand-kit.json` exists in the working folder (from the landing-page skill or an earlier run), start from it.
+If a `brand-kit.json` exists in the working folder (from the landing-page skill or an earlier run), start from it. If a `meta-plan.json` exists, build the concepts it lists (pillar, sender, format, template, hook) instead of picking formats from scratch.
 
 - Who is it for? Company name, website, Instagram. Check memory or project files first.
 - Adopt the brand: logo (ask for the file or take it from the website), one accent colour, one dark colour, a font if freely available. Read the website with WebFetch. If something is missing: neutral base (Inter, black/white) + accent from the logo.
@@ -60,6 +60,8 @@ Follow `references/production.md`:
 ### 5. Hand off to the landing page
 
 Write `brand-kit.json` (format: `../landing-page/references/brand-kit.md`) with the colours, fonts, logo, tone and real proof you used, and keep each final ad's hook, primary text, CTA and image file together. If the landing-page skill is installed, offer to build the matching page: the hook becomes its H1, the key visual its hero, the CTA verb its button. A page that continues the ad converts better than the homepage.
+
+If the meta-ads skill is installed and the user wants to run the ads, offer to build the campaign around them: it plans structure, copy variants, instant form, tracking and the next concept waves, and sends briefs back here (pillar, sender, format, template).
 
 ### 6. Iterate until the user is happy
 

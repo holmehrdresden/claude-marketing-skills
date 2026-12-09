@@ -32,7 +32,7 @@ Setup once per job: Node with Playwright and Python with Pillow (`pip install pi
 
 ### 1. Collect before designing
 
-Look in the working folder first: `brand-kit.json` (from ad-creative-generator or an earlier page), ad files and copy from **ad-creative-generator**, `campaign-plan.json` from **google-ads**. Use what is there, ask only for gaps.
+Look in the working folder first: `brand-kit.json` (from ad-creative-generator or an earlier page), ad files and copy from **ad-creative-generator**, `campaign-plan.json` from **google-ads**, `meta-plan.json` from **meta-ads**. Use what is there, ask only for gaps.
 
 Then ask at most four questions, in the user's language, in one message:
 1. Which ad or ad group sends the traffic (hook, visual, offer, CTA), and from where (Meta, Google Search, other)?
@@ -78,7 +78,7 @@ Look at all four screenshots and compare them with `examples/previews/`: if your
 - The `dist/` folder (zip it) ready to upload, plus `shots/` screenshots.
 - `landing-pages.json` (format in `message-match.md`) and an updated `brand-kit.json`.
 - A short note: what is placeholder or generated and should be replaced, legal check points for this industry (from `legal-de.md`, as points to verify, not advice), tracking setup (events → Google Ads / Meta after consent), hosting steps, and how to test in the Instagram browser.
-- If an ad doesn't exist yet: offer to build matching ads with ad-creative-generator, or a Search campaign with google-ads, using the same brand kit and H1.
+- If an ad doesn't exist yet: offer to build matching ads with ad-creative-generator, a Search campaign with google-ads or a Meta campaign with meta-ads, using the same brand kit and H1.
 
 ### 7. Iterate
 

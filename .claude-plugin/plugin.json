@@ -1,7 +1,7 @@
 {
   "name": "marketing-skills",
-  "version": "1.2.0",
-  "description": "Open-source marketing skills for Claude: S-tier Instagram & Facebook ad creatives (53 templates), complete Google Ads campaigns and landing pages that convert, for small businesses.",
+  "version": "1.3.0",
+  "description": "Open-source marketing skills for Claude: S-tier Instagram & Facebook ad creatives (53 templates), Meta Ads and Google Ads campaigns and landing pages that convert, for small businesses.",
   "author": {
     "name": "holmehr",
     "url": "https://holmehr.de"
@@ -23,6 +23,8 @@
     "landing-page",
     "conversion",
     "lead-generation",
-    "cro"
+    "cro",
+    "andromeda",
+    "lead-ads"
   ]
 }

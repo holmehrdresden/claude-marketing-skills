@@ -4,14 +4,14 @@
 
 # Claude Marketing Skills
 
-**Your marketing team, as Claude skills.** Open-source Agent Skills that create scroll-stopping Instagram & Facebook ads, complete Google Ads campaigns and the landing pages that turn those clicks into customers. For any business, built on formats, settings and research that hold up in 2026.
+**Your marketing team, as Claude skills.** Open-source Agent Skills that create scroll-stopping Instagram & Facebook ads, complete Meta Ads and Google Ads campaigns and the landing pages that turn those clicks into customers. For any business, built on formats, settings and research that hold up in 2026.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-B2C246.svg?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-0A141E?style=flat-square)](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)](#installation)
 [![Made by holmehr](https://img.shields.io/badge/made%20by-holmehr.-B2C246?style=flat-square)](https://holmehr.de/?utm_source=github&utm_medium=readme&utm_campaign=claude-marketing-skills)
 
-[Examples](#what-it-creates) · [Templates](#53-ready-ad-templates) · [Google Ads](#google-ads-skill) · [Landing pages](#landing-page-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#53-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
+[Examples](#what-it-creates) · [Templates](#53-ready-ad-templates) · [Meta Ads](#meta-ads-skill) · [Google Ads](#google-ads-skill) · [Landing pages](#landing-page-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#53-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
 
 </div>
 
@@ -67,12 +67,30 @@ One template for every format in the [format library](skills/ad-creative-generat
 | Skill | Status | What it does |
 | --- | --- | --- |
 | [`ad-creative-generator`](skills/ad-creative-generator) | ✅ available | Instagram & Facebook ad creatives (4:5 feed, 9:16 stories/reels) for any brand. 53 formats with ready templates. Picks formats per industry and funnel stage, generates images with Higgsfield, writes human-sounding copy, renders, reviews, iterates. |
+| [`meta-ads`](skills/meta-ads) | ✅ available | Complete Meta (Facebook & Instagram) campaigns for SMBs, built for Andromeda: objective and structure from Meta's 50-results formula, a creative concept matrix (5 pillars × sender × format), copy, instant forms, Pixel + Conversions API with EU consent, German legal checks (AGG, HWG, UWG, Meta's personal-attributes policy) and a 30-day plan. Based on deep research and 5 analysed practitioner videos (Dec 2026). |
 | [`google-ads`](skills/google-ads) | ✅ available | Complete Google Ads campaigns for SMBs: keyword research and keyword map, structure, settings, responsive search ads, assets, conversion tracking incl. EU consent mode, Google Ads Editor export and a 30-day optimisation plan. Based on fresh research (Dec 2026). |
 | [`landing-page`](skills/landing-page) | ✅ available | Landing pages that continue the ad, adopt the client's corporate design and meet German/EU rules: multi-step funnels, sticky mobile CTA, self-hosted fonts, tracking events, screenshots and automatic QA. Built on deep research and 20 analysed live pages (Dec 2026). |
 | `website` | 🔜 next | Small-business websites that rank and convert. |
 | `copywriting` | 🔜 planned | Sales copy for pages, ads and emails, without the AI sound. |
 
 Star or watch the repo to get new skills as they land.
+
+## Meta Ads skill
+
+<img src="skills/meta-ads/examples/preview.jpg" alt="Meta Ads campaign plan built with Claude: one campaign, one ad set, five creative concepts, instant form and 30-day plan" width="100%">
+
+Since Andromeda, Meta picks the ad first and finds the audience through it. `meta-ads` builds campaigns for that world:
+
+- **Structure from the numbers, not from habit.** Meta's own rule (ad sets need ~50 results a week) decides how many ad sets the budget can carry. At 10–150 € a day that is one campaign and one ad set, and the skill tells you why "Learning limited" is normal.
+- **The creative is the targeting.** A concept matrix with five pillars (problem, outcome, objection, offer, proof), each with a different sender and format, plus a diversity check before every launch. Briefs go straight to `ad-creative-generator`; video concepts get a script for the owner or team instead of fake AI people.
+- **Leads that become customers.** Instant forms with qualifying questions and close-form exits, website vs form vs WhatsApp vs calls, CRM routing, conversion leads only when the CRM data is there, value rules only with evidence.
+- **Tracking and law for Germany.** Pixel + Conversions API only after consent, the Core Setup trap for practices, naming and UTM macros, special ad category for jobs, AGG, HWG, § 5b UWG, the EU ban on social-issue ads, Meta's rule against addressing personal attributes.
+- **Checked and exported.** `check_plan.py` tests budget vs structure, concept diversity, copy length and risky German phrases; `export_plan.py` writes setup sheet, ads sheet and instant form.
+- **Claims checked.** Popular advice from five practitioner videos (3–6 ads per ad set, +20 % scaling, iOS leads are better, "turn off all enhancements") is compared with the evidence. Every rule carries its label: Meta, practice, vendor data or derived.
+
+```text
+Set up Meta Ads for our bathroom renovations in Dresden, 50 € a day, we want inquiries via form.
+```
 
 ## Google Ads skill
 
@@ -109,7 +127,7 @@ An ad is only as good as the page it lands on. `landing-page` builds that page: 
 <sub>Three fictional brands, three different corporate designs, one kit. Full pages: [`skills/landing-page/examples`](skills/landing-page/examples) (open `index.html`).</sub>
 
 - **Research first.** Anatomy studies, industry playbooks for trades, practices, tax/legal, recruiting, hospitality, e-commerce, SaaS and real estate, plus 20 live pages screenshotted on desktop and mobile and analysed. Every rule carries its evidence level.
-- **Matches the ad.** Reads the hook, visual, offer and CTA from `ad-creative-generator`, or the ad groups and final URLs from `google-ads`, and continues them on the page.
+- **Matches the ad.** Reads the hook, visual, offer and CTA from `ad-creative-generator`, the concepts and ad URLs from `meta-ads`, or the ad groups and final URLs from `google-ads`, and continues them on the page.
 - **Your design, measured.** `extract_brand.js` renders the client's website and reads colours, fonts, buttons and logo. The page uses those tokens, nothing else.
 - **No AI look.** A checklist of the patterns people now recognise (centered hero with pill badge, purple gradients, icon grids, round "500+" stats) and a copy check for AI sentence patterns in German and English.
 - **Converts on mobile.** Full-width CTA in the first screen, proof with count and date, multi-step funnel with image tiles, sticky action bar, CTA repeated 3 to 6 times.
@@ -123,11 +141,13 @@ Build the landing page for my Google Ads ad group "Rohrbruch Notdienst Dresden".
 ### How the skills work together
 
 ```
- ad-creative-generator ──► brand-kit.json + hook, visual, CTA ──┐
-                                                                ├──► landing-page ──► one page per ad group ──► landing-pages.json
- google-ads ────────────► campaign-plan.json (final URLs) ──────┘                                                  │
-        ▲                                                                                                          │
-        └────────────────────────── final URL + conversion events ◄─────────────────────────────────────────────────┘
+ meta-ads ──────────────► meta-plan.json (concepts, briefs) ─────► ad-creative-generator ──► rendered ads ──┐
+                                                                                                           │
+ ad-creative-generator ──► brand-kit.json + hook, visual, CTA ──┐                                          │
+ meta-ads ──────────────► meta-plan.json (ad URLs) ─────────────┼──► landing-page ──► one page per ad ──► landing-pages.json
+ google-ads ────────────► campaign-plan.json (final URLs) ──────┘                                          │
+        ▲                                                                                                  │
+        └─────────────────── final URL + conversion events (Pixel/CAPI, Google tag) ◄───────────────────────┘
 ```
 
 ## How the ad creative skill works
@@ -159,7 +179,7 @@ npx skills add holmehrdresden/claude-marketing-skills
 
 ### Option 3 – Claude.ai
 
-Download [`dist/ad-creative-generator.zip`](dist/ad-creative-generator.zip), [`dist/google-ads.zip`](dist/google-ads.zip) or [`dist/landing-page.zip`](dist/landing-page.zip) and upload it as a custom skill in your Claude.ai skill settings.
+Download [`dist/ad-creative-generator.zip`](dist/ad-creative-generator.zip), [`dist/meta-ads.zip`](dist/meta-ads.zip), [`dist/google-ads.zip`](dist/google-ads.zip) or [`dist/landing-page.zip`](dist/landing-page.zip) and upload it as a custom skill in your Claude.ai skill settings.
 
 ### Option 4 – manual
 
@@ -223,7 +243,13 @@ Install the `ad-creative-generator` skill, connect Higgsfield, then ask Claude f
 <details>
 <summary><b>Are these Claude skills for Meta Ads / Facebook Ads?</b></summary>
 
-Yes. The creatives work for Instagram and Facebook placements in Meta Ads Manager: 1080×1350 for feed, 1080×1920 for stories and reels, plus primary text, headline and CTA within Meta's character limits.
+Yes. `ad-creative-generator` makes the creatives for Instagram and Facebook placements (1080×1350 feed, 1080×1920 stories and reels) and `meta-ads` builds the campaign around them: objective, structure, concept matrix, copy, instant form, tracking and a 30-day plan. With a connected Meta Ads tool it creates everything paused and never publishes or changes budgets without your explicit OK.
+</details>
+
+<details>
+<summary><b>How should I set up Meta Ads in 2026 after Andromeda?</b></summary>
+
+For small budgets: one campaign per goal, one ad set, Advantage+ campaign budget and audience with only location, minimum age and customer exclusions as hard limits, bid strategy Highest volume, 4–6 clearly different creative concepts to start and 2–4 new ones every two weeks. Different means a different sender, format or setting, not a new headline on the same picture. Judge by cost per qualified lead from your CRM. Sources and labels are in the skill's references.
 </details>
 
 <details>
@@ -271,7 +297,7 @@ Yes, MIT-licensed. You only pay for your Claude plan and Higgsfield credits (abo
 ## 🇩🇪 Auf Deutsch
 
 **Marketing Skills für Claude: Instagram-Werbung und Facebook-Anzeigen mit KI erstellen.**
-Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus 53 bewährten Formaten mit fertigen Vorlagen (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung: mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Neu ist der Skill `landing-page`: Landingpages, die die Anzeige weitererzählen, das Corporate Design des Kunden übernehmen, ohne KI-Look auskommen und deutsche Regeln einhalten (Impressum, Cookie-Einwilligung, selbst gehostete Schriften, Bewertungshinweise nach UWG, Sterne mit Anzahl und Zeitraum). Mit Mehrschritt-Formular, mobiler Aktionsleiste, Screenshots und automatischer Prüfung. Grundlage ist eine ausführliche Recherche mit 20 analysierten Live-Seiten. Als Nächstes kommen Skills für Websites und Werbetexte.
+Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus 53 bewährten Formaten mit fertigen Vorlagen (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung: mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Mit `meta-ads` baut Claude die passende Meta-Kampagne für Facebook und Instagram: Struktur nach Metas eigener 50-Ergebnisse-Regel, eine Konzept-Matrix für Andromeda (Problem, Ergebnis, Einwand, Angebot, Beweis, jeweils mit anderem Absender und Format), Anzeigentexte, Sofort-Formulare mit Qualifizierungsfragen, Pixel und Conversions API nach Einwilligung und eine Prüfung auf AGG, HWG, UWG und Metas Regeln zu persönlichen Merkmalen. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Neu ist der Skill `landing-page`: Landingpages, die die Anzeige weitererzählen, das Corporate Design des Kunden übernehmen, ohne KI-Look auskommen und deutsche Regeln einhalten (Impressum, Cookie-Einwilligung, selbst gehostete Schriften, Bewertungshinweise nach UWG, Sterne mit Anzahl und Zeitraum). Mit Mehrschritt-Formular, mobiler Aktionsleiste, Screenshots und automatischer Prüfung. Grundlage ist eine ausführliche Recherche mit 20 analysierten Live-Seiten. Als Nächstes kommen Skills für Websites und Werbetexte.
 
 Ideal für Agenturen, Selbstständige und Betriebe, die Werbeanzeigen mit KI erstellen wollen, ohne dass sie nach KI aussehen.
 

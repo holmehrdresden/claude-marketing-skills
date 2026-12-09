@@ -51,8 +51,12 @@ Instagram and Facebook open links in their own browser: no shared logins, someti
 - `assets.sitelinks[]`, `callouts`, `call`
 → one page per distinct `final_url`. H1 from the strongest keyword headline, trust bar from callouts, sections for every sitelink URL that points to this page, phone from `assets.call`.
 
+**From meta-ads** (`meta-plan.json`):
+- `campaigns[].ad_sets[].ads[]`: `url`, `concept`, `pillar`, `primary_texts`, `headlines`, `cta`, `creative.files`; `offer`, `address_form`
+→ one page per distinct `url`. H1 from the strongest hook of the ads pointing there, hero from the key visual of the best concept, one section per pillar used (problem, outcome, objection, offer, proof), Sie/du as in `address_form`. The page's Lead event must fire on real submit via Pixel + Conversions API (meta-ads `tracking.md`).
+
 **To the other skills**: write `landing-pages.json` next to the pages:
 ```json
 {"pages":[{"path":"notdienst/index.html","final_url":"https://example.com/notdienst","goal":"call","h1":"Rohrbruch? In 45 Minuten sind wir da.","primary_cta":"Jetzt anrufen","events":["lead_call_click","lead_submit"]}]}
 ```
-google-ads uses `final_url` and the conversion events; ad-creative-generator can reuse the H1 as a hook test.
+google-ads uses `final_url` and the conversion events, meta-ads uses `final_url` as ad URL and the events for website leads; ad-creative-generator can reuse the H1 as a hook test.
