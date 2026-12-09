@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="assets/hero.jpg" alt="Claude Marketing Skills – open-source Claude skills for Instagram ad creatives and Google Ads campaigns" width="100%">
+<img src="assets/hero.jpg" alt="Claude Marketing Skills: open-source Claude skills for Instagram ad creatives, Google Ads campaigns and landing pages" width="100%">
 
 # Claude Marketing Skills
 
-**Your marketing team, as Claude skills.** Open-source Agent Skills that create scroll-stopping Instagram & Facebook ads and complete Google Ads campaigns for any business — built on formats and settings that are working right now.
+**Your marketing team, as Claude skills.** Open-source Agent Skills that create scroll-stopping Instagram & Facebook ads, complete Google Ads campaigns and the landing pages that turn those clicks into customers. For any business, built on formats, settings and research that hold up in 2026.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-B2C246.svg?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-0A141E?style=flat-square)](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)](#installation)
 [![Made by holmehr](https://img.shields.io/badge/made%20by-holmehr.-B2C246?style=flat-square)](https://holmehr.de/?utm_source=github&utm_medium=readme&utm_campaign=claude-marketing-skills)
 
-[Examples](#what-it-creates) · [Templates](#53-ready-ad-templates) · [Google Ads](#google-ads-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#53-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
+[Examples](#what-it-creates) · [Templates](#53-ready-ad-templates) · [Google Ads](#google-ads-skill) · [Landing pages](#landing-page-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#53-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 AI can write ad copy. But most AI ad *images* look like AI ad images: glossy, generic, ignored.
 
-What actually stops the scroll on Instagram in 2026 are ads that **don't look like ads** — a notes-app screenshot, a chat, a warning sign, a receipt, a "Don't buy this". These skills teach Claude those formats, the funnel logic behind them and a production pipeline that gets every word right.
+What actually stops the scroll on Instagram in 2026 are ads that **don't look like ads**: a notes-app screenshot, a chat, a warning sign, a receipt, a "Don't buy this". These skills teach Claude those formats, the funnel logic behind them and a production pipeline that gets every word right.
 
 | Without this skill | With `ad-creative-generator` |
 | --- | --- |
@@ -34,7 +34,7 @@ What actually stops the scroll on Instagram in 2026 are ads that **don't look li
 
 ## What it creates
 
-Five industries, five formats, one skill. All brands are fictional examples — swap in yours.
+Five industries, five formats, one skill. All brands are fictional examples: swap in yours.
 
 <table>
 <tr>
@@ -68,8 +68,8 @@ One template for every format in the [format library](skills/ad-creative-generat
 | --- | --- | --- |
 | [`ad-creative-generator`](skills/ad-creative-generator) | ✅ available | Instagram & Facebook ad creatives (4:5 feed, 9:16 stories/reels) for any brand. 53 formats with ready templates. Picks formats per industry and funnel stage, generates images with Higgsfield, writes human-sounding copy, renders, reviews, iterates. |
 | [`google-ads`](skills/google-ads) | ✅ available | Complete Google Ads campaigns for SMBs: keyword research and keyword map, structure, settings, responsive search ads, assets, conversion tracking incl. EU consent mode, Google Ads Editor export and a 30-day optimisation plan. Based on fresh research (Dec 2026). |
-| `landing-page` | 🔜 next | Landing pages that turn ad clicks into inquiries. |
-| `website` | 🔜 planned | Small-business websites that rank and convert. |
+| [`landing-page`](skills/landing-page) | ✅ available | Landing pages that continue the ad, adopt the client's corporate design and meet German/EU rules: multi-step funnels, sticky mobile CTA, self-hosted fonts, tracking events, screenshots and automatic QA. Built on deep research and 20 analysed live pages (Dec 2026). |
+| `website` | 🔜 next | Small-business websites that rank and convert. |
 | `copywriting` | 🔜 planned | Sales copy for pages, ads and emails, without the AI sound. |
 
 Star or watch the repo to get new skills as they land.
@@ -80,13 +80,54 @@ From "we want more inquiries from Google" to a campaign you can import:
 
 - **Keyword research → keyword map** with Google Keyword Planner data: intent filter, clusters, one ad group per service, one landing page per ad group.
 - **Settings that don't waste small budgets**: Search first, location "Presence", partners and Display off, Maximize conversions → Target CPA at 30 conversions, auto-apply mostly off.
-- **Responsive search ads that pass every limit**: 12–15 headlines, 4 descriptions, sitelinks and callouts — checked by `check_ads.py`, written to sound human.
+- **Responsive search ads that pass every limit**: 12–15 headlines, 4 descriptions, sitelinks and callouts, all checked by `check_ads.py` and written to sound human.
 - **Tracking that Smart Bidding can learn from**: primary vs secondary conversions, enhanced conversions, offline import via Data Manager, Consent Mode v2 for the EU and Germany.
 - **Google Ads Editor CSV export** plus launch checklist and a 30-day optimisation plan.
 - Every recommendation is tied to the account's data level, and Google's own claims are labelled as such.
 
 ```text
 Set up Google Ads for my plumbing business in Dresden, 30 € a day, we want emergency calls.
+```
+
+## Landing page skill
+
+An ad is only as good as the page it lands on. `landing-page` builds that page: one page per ad group, one goal, the ad's sentence as the headline and the client's own design.
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="skills/landing-page/examples/previews/rohrwerk-notdienst-hero.jpg" alt="Landing page for a plumbing emergency service, built with Claude"><br><sub><b>Plumber, emergency</b><br>Google Search ad → call first, callback funnel</sub></td>
+<td align="center" width="33%"><img src="skills/landing-page/examples/previews/corelab-physio-hero.jpg" alt="Landing page for a physiotherapy practice, built with Claude"><br><sub><b>Physiotherapy</b><br>Meta myth vs fact ad → appointment funnel</sub></td>
+<td align="center" width="33%"><img src="skills/landing-page/examples/previews/voltwerk-jobs-hero.jpg" alt="Recruiting landing page with application funnel, built with Claude"><br><sub><b>Recruiting electricians</b><br>Meta chat ad → 60-second application</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="skills/landing-page/examples/previews/rohrwerk-notdienst-mobile.jpg" width="190" alt="Mobile view of the plumber landing page"></td>
+<td align="center"><img src="skills/landing-page/examples/previews/corelab-physio-mobile.jpg" width="190" alt="Mobile view of the physiotherapy landing page"></td>
+<td align="center"><img src="skills/landing-page/examples/previews/voltwerk-jobs-mobile.jpg" width="190" alt="Mobile view of the recruiting landing page"></td>
+</tr>
+</table>
+
+<sub>Three fictional brands, three different corporate designs, one kit. Full pages: [`skills/landing-page/examples`](skills/landing-page/examples) (open `index.html`).</sub>
+
+- **Research first.** Anatomy studies, industry playbooks for trades, practices, tax/legal, recruiting, hospitality, e-commerce, SaaS and real estate, plus 20 live pages screenshotted on desktop and mobile and analysed. Every rule carries its evidence level.
+- **Matches the ad.** Reads the hook, visual, offer and CTA from `ad-creative-generator`, or the ad groups and final URLs from `google-ads`, and continues them on the page.
+- **Your design, measured.** `extract_brand.js` renders the client's website and reads colours, fonts, buttons and logo. The page uses those tokens, nothing else.
+- **No AI look.** A checklist of the patterns people now recognise (centered hero with pill badge, purple gradients, icon grids, round "500+" stats) and a copy check for AI sentence patterns in German and English.
+- **Converts on mobile.** Full-width CTA in the first screen, proof with count and date, multi-step funnel with image tiles, sticky action bar, CTA repeated 3 to 6 times.
+- **German law built in.** Impressum and privacy links, no third-party requests before consent, self-hosted fonts, review notes per § 5b UWG, stars with count and period (BGH 2024), price rules, plus check points for HWG, BRAO/StBerG, AGG and BFSG.
+- **Ships as a folder.** One static `index.html` (~40 KB), WebP images, fonts, screenshots and a QA report. Upload anywhere.
+
+```text
+Build the landing page for my Google Ads ad group "Rohrbruch Notdienst Dresden". Our site is example.com.
+```
+
+### How the skills work together
+
+```
+ ad-creative-generator ──► brand-kit.json + hook, visual, CTA ──┐
+                                                                ├──► landing-page ──► one page per ad group ──► landing-pages.json
+ google-ads ────────────► campaign-plan.json (final URLs) ──────┘                                                  │
+        ▲                                                                                                          │
+        └────────────────────────── final URL + conversion events ◄─────────────────────────────────────────────────┘
 ```
 
 ## How the ad creative skill works
@@ -118,13 +159,13 @@ npx skills add holmehrdresden/claude-marketing-skills
 
 ### Option 3 – Claude.ai
 
-Download [`dist/ad-creative-generator.zip`](dist/ad-creative-generator.zip) or [`dist/google-ads.zip`](dist/google-ads.zip) and upload it as a custom skill in your Claude.ai skill settings.
+Download [`dist/ad-creative-generator.zip`](dist/ad-creative-generator.zip), [`dist/google-ads.zip`](dist/google-ads.zip) or [`dist/landing-page.zip`](dist/landing-page.zip) and upload it as a custom skill in your Claude.ai skill settings.
 
 ### Option 4 – manual
 
 ```bash
 git clone https://github.com/holmehrdresden/claude-marketing-skills.git
-cp -r claude-marketing-skills/skills/ad-creative-generator ~/.claude/skills/
+cp -r claude-marketing-skills/skills/* ~/.claude/skills/
 ```
 
 ## Usage
@@ -140,31 +181,36 @@ We need Meta ads to hire electricians. Website: example.com. Make them look nati
 ```
 
 ```text
-Erstelle mir Instagram-Werbung für meine Physiotherapie-Praxis – Ziel: mehr Neupatienten.
+Erstelle mir Instagram-Werbung für meine Physiotherapie-Praxis. Ziel: mehr Neupatienten.
 ```
 
-Claude reads your brand, asks up to four quick questions (goal, offer, funnel stages, real proof), proposes concepts and builds the ads.
+```text
+Now build the landing page for the myth vs fact ad. Patients should request a first appointment.
+```
+
+Claude reads your brand, asks up to four quick questions (goal, offer, funnel stages or conversion action, real proof), proposes concepts or a page plan and builds.
 
 ## 53 ad formats inside
 
 Grouped in [`format-library.md`](skills/ad-creative-generator/references/format-library.md), each with layout, why it works, how to adapt it for services and which image to generate:
 
-- **Native interfaces** — notes app, chat with keyboard, chat feedback, forum thread, email screenshot, push notification, search bar, playlist, greenscreen, story "WANTED"
-- **Pattern interrupts** — warning / side effects, censored, "don't be an idiot", double meaning, don't buy this, not for everyone, breaking news, news article, zero stars
-- **Comparison & proof** — split comparison meme, before/after, myth vs fact, 5 reasons why, same job different ingredients, receipt, let's talk numbers, stat headline, Venn diagrams, problem → solution, day 1 → 30, demographic callout
-- **Interaction** — tap your goal, quiz, tier list, whiteboard poll, audience question
-- **Curiosity & handmade** — "like X, but for Y", text on texture, doodle, cartoon, recipe, "X signs you…", listicle
-- **Trust & offer** — UGC photo, behind the scenes, partner carousel, testimonial video, bundle, coupon, price anchor
+- **Native interfaces**: notes app, chat with keyboard, chat feedback, forum thread, email screenshot, push notification, search bar, playlist, greenscreen, story "WANTED"
+- **Pattern interrupts**: warning / side effects, censored, "don't be an idiot", double meaning, don't buy this, not for everyone, breaking news, news article, zero stars
+- **Comparison & proof**: split comparison meme, before/after, myth vs fact, 5 reasons why, same job different ingredients, receipt, let's talk numbers, stat headline, Venn diagrams, problem → solution, day 1 → 30, demographic callout
+- **Interaction**: tap your goal, quiz, tier list, whiteboard poll, audience question
+- **Curiosity & handmade**: "like X, but for Y", text on texture, doodle, cartoon, recipe, "X signs you…", listicle
+- **Trust & offer**: UGC photo, behind the scenes, partner carousel, testimonial video, bundle, coupon, price anchor
 
 Plus a [human-copy guide](skills/ad-creative-generator/references/human-copy.md) that removes the AI fingerprint from ad text, an [industry matrix](skills/ad-creative-generator/references/industries.md) (agency, trades, restaurants, health, e-commerce, recruiting, real estate, tax & legal) with legal pitfalls, and [53 ready HTML templates](skills/ad-creative-generator/assets/templates).
 
 ## Built-in guardrails
 
 - No fake testimonials, reviews, numbers or scarcity presented as real
-- No third-party logos (WhatsApp, Apple, Google, newspapers) — interfaces are rebuilt generically
+- No third-party logos (WhatsApp, Apple, Google, newspapers); interfaces are rebuilt generically
 - Industry-specific ad rules (health claims, hiring, professional services)
 - Text on the image stays short: hook readable in one second
 - Every line of copy goes through a human-copy check that strips AI buzzwords and sentence patterns (EN + DE)
+- Landing pages: no third-party requests before consent, fonts self-hosted, every star rating with count and date, review verification note, industry law flagged for the client instead of guessed
 
 ## FAQ
 
@@ -205,6 +251,18 @@ Start with one Search campaign, exact and phrase keywords, location option "Pres
 </details>
 
 <details>
+<summary><b>Can Claude build a landing page for my ads?</b></summary>
+
+Yes. The `landing-page` skill takes the ad (or the Google Ads ad group), measures your website's design, asks for your real proof and builds one static page per ad group: headline from the ad, multi-step form or call-first layout, sticky mobile CTA, tracking events and a legal footer. It screenshots desktop and mobile, runs a QA script and hands you a folder you can upload to any host.
+</details>
+
+<details>
+<summary><b>Are the landing pages GDPR compliant?</b></summary>
+
+They are built so that nothing from third parties loads before consent: fonts are self-hosted, there are no embedded maps, videos or reCAPTCHA, and tracking events only go to your tags after consent. Impressum, privacy policy and consent banner texts must come from you or a legal generator, and the skill lists industry rules (HWG, BRAO/StBerG, AGG, BFSG) as check points. It is not legal advice.
+</details>
+
+<details>
 <summary><b>Is this free?</b></summary>
 
 Yes, MIT-licensed. You only pay for your Claude plan and Higgsfield credits (about 2 credits per image).
@@ -213,13 +271,13 @@ Yes, MIT-licensed. You only pay for your Claude plan and Higgsfield credits (abo
 ## 🇩🇪 Auf Deutsch
 
 **Marketing Skills für Claude: Instagram-Werbung und Facebook-Anzeigen mit KI erstellen.**
-Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus 53 bewährten Formaten mit fertigen Vorlagen (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung — mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Als Nächstes kommen Skills für Landingpages, Websites und Werbetexte.
+Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus 53 bewährten Formaten mit fertigen Vorlagen (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung: mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Neu ist der Skill `landing-page`: Landingpages, die die Anzeige weitererzählen, das Corporate Design des Kunden übernehmen, ohne KI-Look auskommen und deutsche Regeln einhalten (Impressum, Cookie-Einwilligung, selbst gehostete Schriften, Bewertungshinweise nach UWG, Sterne mit Anzahl und Zeitraum). Mit Mehrschritt-Formular, mobiler Aktionsleiste, Screenshots und automatischer Prüfung. Grundlage ist eine ausführliche Recherche mit 20 analysierten Live-Seiten. Als Nächstes kommen Skills für Websites und Werbetexte.
 
 Ideal für Agenturen, Selbstständige und Betriebe, die Werbeanzeigen mit KI erstellen wollen, ohne dass sie nach KI aussehen.
 
 ## Contributing
 
-Issues and pull requests are welcome — new ad formats, templates, industry rules or translations.
+Issues and pull requests are welcome: new ad formats, templates, industry rules or translations.
 
 ## License
 
@@ -229,8 +287,8 @@ Issues and pull requests are welcome — new ad formats, templates, industry rul
 
 <div align="center">
 
-<a href="https://holmehr.de/?utm_source=github&utm_medium=readme&utm_campaign=claude-marketing-skills"><img src="assets/holmehr-banner.jpg" alt="holmehr – Online-Marketing-Agentur aus Dresden für Websites, Google- und Meta-Anzeigen" width="100%"></a>
+<a href="https://holmehr.de/?utm_source=github&utm_medium=readme&utm_campaign=claude-marketing-skills"><img src="assets/holmehr-banner.jpg" alt="holmehr, Agentur für Webdesign und Online-Marketing aus Dresden: Landingpages, Google Ads und Meta Ads" width="100%"></a>
 
-<sub>Built by <a href="https://holmehr.de/?utm_source=github&utm_medium=readme&utm_campaign=claude-marketing-skills">holmehr</a> · Online-Marketing-Agentur aus Dresden · Websites, Google Ads & Meta Ads</sub>
+<sub>Built by <a href="https://holmehr.de/?utm_source=github&utm_medium=readme&utm_campaign=claude-marketing-skills">holmehr</a> · Webdesign und Online-Marketing aus Dresden · Landingpages, Google Ads & Meta Ads</sub>
 
 </div>

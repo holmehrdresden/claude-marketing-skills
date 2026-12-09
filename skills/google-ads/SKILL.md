@@ -41,7 +41,7 @@ Follow `references/keywords.md`:
 1. Seed list from the website's services + the customer's own words + location.
 2. Volumes and ideas: Keyword Planner via a connected Google Ads tool if available; otherwise ask the user for a Keyword Planner export (CSV) or work from the website, search suggestions and competitor pages and mark volumes as estimates.
 3. Filter by intent (buy/book/hire), drop job, DIY, free and info searches.
-4. Build the **keyword map**: theme → ad group → keywords (exact + phrase) → landing page. Every ad group needs a matching page; note missing pages.
+4. Build the **keyword map**: theme → ad group → keywords (exact + phrase) → landing page. Every ad group needs a matching page; note missing pages. If the landing-page skill is installed, offer to build them from `campaign-plan.json` (one page per `final_url`, H1 from the keyword theme, trust bar from callouts).
 5. Negative keyword list from the starter lists, in all spellings.
 
 ### 3. Build the campaign plan

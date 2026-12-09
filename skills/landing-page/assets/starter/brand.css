@@ -1,0 +1,14 @@
+/* Brand tokens. Fill from scripts/extract_brand.js output or the client's brand-kit.json.
+   Everything visual comes from here; lp.css only uses these variables. */
+:root{
+  --font-head:"TBD"; --font-body:"TBD";          /* self-hosted via scripts/fonts.sh */
+  --head-weight:700; --head-track:-.02em; --head-case:none; --h3-weight:600;
+  --bg:#ffffff; --bg-2:#F4F4F2; --surface:#ffffff;
+  --ink:#111111; --ink-2:#555555; --line:#E2E2DE; --line-strong:#111111;
+  --dark:#111111; --on-dark:#F7F7F5; --on-dark-2:#B5B5AE; --foot:#0B0B0B;
+  --accent:#TBD; --accent-hover:#TBD; --accent-ink:#TBD;   /* actions only; accent-ink must reach 4.5:1 */
+  --accent-text:#TBD; --accent-soft:#TBD; --accent-strong:#TBD; --check:var(--accent); --star:#E8A33D;
+  --marker:rgba(0,0,0,.08);
+  --r:16px; --r-s:10px; --r-btn:999px; --wrap:1180px;
+}
+/* signature element and brand-only blocks below */

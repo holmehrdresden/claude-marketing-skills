@@ -1,21 +1,36 @@
 {
   "name": "holmehr-marketing-skills",
-  "owner": { "name": "holmehr", "url": "https://holmehr.de" },
+  "owner": {
+    "name": "holmehr",
+    "url": "https://holmehr.de"
+  },
   "metadata": {
-    "description": "Marketing skills for Claude Code and Claude.ai by holmehr – ad creatives for Instagram and Facebook.",
-    "version": "1.0.0"
+    "description": "Marketing skills for Claude Code and Claude.ai by holmehr: Instagram and Facebook ad creatives, Google Ads campaigns and landing pages.",
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "marketing-skills",
       "source": "./",
-      "description": "Generate S-tier Instagram & Facebook ad creatives with Claude + Higgsfield. 53 proven ad formats, each with a ready template, across TOFU, MOFU and BOFU.",
-      "version": "1.0.0",
-      "author": { "name": "holmehr", "url": "https://holmehr.de" },
+      "description": "Instagram & Facebook ad creatives with Claude + Higgsfield (53 formats, each with a template), complete Google Ads campaigns, and landing pages that match the ad, adopt the client's design and meet German/EU rules.",
+      "version": "1.2.0",
+      "author": {
+        "name": "holmehr",
+        "url": "https://holmehr.de"
+      },
       "homepage": "https://github.com/holmehrdresden/claude-marketing-skills",
       "license": "MIT",
       "category": "marketing",
-      "keywords": ["marketing", "meta-ads", "instagram-ads", "ad-creative", "higgsfield"]
+      "keywords": [
+        "marketing",
+        "meta-ads",
+        "instagram-ads",
+        "ad-creative",
+        "higgsfield",
+        "google-ads",
+        "landing-page",
+        "conversion"
+      ]
     }
   ]
 }

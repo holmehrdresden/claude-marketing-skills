@@ -1,0 +1,26 @@
+/* Voltwerk Elektrotechnik (fictional). Yellow + black from the chat recruiting ad, condensed heads. */
+:root{
+  --font-head:"Barlow Semi Condensed"; --font-body:"Barlow";
+  --head-weight:800; --head-track:-.01em; --head-case:uppercase; --h3-weight:600;
+  --bg:#ffffff; --bg-2:#F4F3EE; --surface:#ffffff;
+  --ink:#141414; --ink-2:#5A5A55; --line:#E2E0D8; --line-strong:#141414;
+  --dark:#141414; --on-dark:#F7F6F1; --on-dark-2:#B3B2AA; --foot:#0B0B0B;
+  --accent:#FFD23F; --accent-hover:#FFC60A; --accent-ink:#141414; --accent-text:#8A6A00;
+  --accent-soft:#FFF6D6; --accent-strong:#141414; --check:#141414; --star:#E8A33D; --marker:rgba(255,210,63,.75);
+  --r:12px; --r-s:10px; --r-btn:10px; --wrap:1180px; --card-shadow:0 24px 60px rgba(20,20,20,.12);
+}
+body{font-size:18px}
+h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:.98}
+h2{line-height:1}
+.logo{font-family:"Barlow Semi Condensed";font-weight:800;text-transform:none;letter-spacing:-.01em;font-size:1.45rem}
+.logo svg{width:22px;height:22px}
+.jobbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.jobbar span{background:var(--bg-2);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem}
+.chat{background:#E9E4DA;border-radius:var(--r);padding:22px;display:grid;gap:10px;max-width:460px}
+.chat p{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:85%;font-size:1rem;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.chat p.me{background:#D8F5C8;margin-left:auto;border-radius:16px 16px 4px 16px}
+.chat small{display:block;text-align:right;font-size:.72rem;color:#7a7a72;margin-top:2px}
+.pay{font-family:"Barlow Semi Condensed";font-weight:800;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.01em}
+.hero--quiz{grid-template-areas:"top form" "more form";align-items:start;row-gap:28px}
+.hq-top{grid-area:top}.hq-more{grid-area:more}.hero--quiz .funnel{grid-area:form}
+@media (max-width:900px){.hero--quiz{grid-template-areas:"top" "form" "more"}.jobbar span:last-child{display:none}}

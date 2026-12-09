@@ -1,10 +1,28 @@
 {
   "name": "marketing-skills",
-  "version": "1.0.0",
-  "description": "Open-source marketing skills for Claude: S-tier Instagram & Facebook ad creatives and complete Google Ads campaigns for small businesses.",
-  "author": { "name": "holmehr", "url": "https://holmehr.de" },
+  "version": "1.2.0",
+  "description": "Open-source marketing skills for Claude: S-tier Instagram & Facebook ad creatives (53 templates), complete Google Ads campaigns and landing pages that convert, for small businesses.",
+  "author": {
+    "name": "holmehr",
+    "url": "https://holmehr.de"
+  },
   "homepage": "https://github.com/holmehrdresden/claude-marketing-skills",
   "repository": "https://github.com/holmehrdresden/claude-marketing-skills",
   "license": "MIT",
-  "keywords": ["marketing", "meta-ads", "instagram-ads", "facebook-ads", "ad-creative", "google-ads", "ppc", "claude-skills", "higgsfield", "performance-marketing"]
+  "keywords": [
+    "marketing",
+    "meta-ads",
+    "instagram-ads",
+    "facebook-ads",
+    "ad-creative",
+    "google-ads",
+    "ppc",
+    "claude-skills",
+    "higgsfield",
+    "performance-marketing",
+    "landing-page",
+    "conversion",
+    "lead-generation",
+    "cro"
+  ]
 }
