@@ -202,6 +202,15 @@ Viele rechnen bei einem neuen Bad mit 40.000 €. Unsere Bäder in Dresden lagen
 ```text
 Was kostet ein neues Bad wirklich? Die Spanne unserer Dresdner Projekte 2026, ehrlich aufgeschlüsselt. Drei Fragen, dann rufen wir an.
 ```
+**Primary text (Primärer Text) Option 3**
+
+```text
+Was kostet ein neues Bad in Dresden 2026? 👉 Unsere Spannen, ehrlich aufgeschlüsselt:
+✅ Wanne gegen Dusche: meist 7.500 bis 10.000 €
+✅ Komplettbad 6 m²: meist 14.000 bis 22.000 €
+✅ Festpreis nach dem Termin bei Ihnen
+📍 Dresden und 25 km drumherum
+```
 - **Headline (Überschrift) Option 1:** `Neues Bad: meist 14.000 bis 22.000 €`
 - **Headline (Überschrift) Option 2:** `Was ein Bad wirklich kostet`
 - **Description (Beschreibung):** `inkl. Material und Montage`

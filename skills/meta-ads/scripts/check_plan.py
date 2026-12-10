@@ -70,8 +70,17 @@ def scan_copy(where, text, plan):
         ERR.append(f"{where}: dash used as punctuation (use comma or full stop): {text[:70]}")
     if text.count("!") > 1:
         WARN.append(f"{where}: more than one exclamation mark")
-    if len(EMOJI.findall(text)) > 1:
-        WARN.append(f"{where}: more than one emoji")
+    n_emo = len(EMOJI.findall(text))
+    kind = where.rsplit("[", 1)[-1]
+    if n_emo > (5 if kind.startswith("primary") else 1):
+        WARN.append(f"{where}: {n_emo} emojis (primary text max. 5 as line markers, headline/description max. 1)")
+    if re.search("[\U0001F680\u2728\U0001F4A1\U0001F525]", text):
+        WARN.append(f"{where}: banned emoji (🚀✨💡🔥)")
+    for line in text.split("\n"):
+        rest = line.strip()[2:].replace("\U0001F449", "")  # 👉 may sit between hook and call to action
+        if EMOJI.search(rest) and not EMOJI.match(line.strip()) and kind.startswith("primary"):
+            WARN.append(f"{where}: emoji inside a sentence; use emojis only as line markers")
+            break
     for w in AI_WORDS:
         if w in t:
             ERR.append(f"{where}: AI-sounding word '{w}' (see human-copy.md)")

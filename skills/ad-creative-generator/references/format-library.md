@@ -1,9 +1,9 @@
-# Format library: 53 ad formats that work on Instagram
+# Format library: 57 ad formats that work on Instagram
 
 Compiled from live ads shown in two public creator roundups of winning Meta ad formats. Only the mechanics are described here — never copy another brand's logo, product photo, name or copy.
 
 Stages: **TOFU** = attention (cold), **MOFU** = consideration (knows the brand), **BOFU** = decision (warm, offer/contact).
-Image = what Higgsfield should generate. Template = ready file in `assets/templates/` (every one of the 53 formats has one; previews in `examples/formats/`). Templates marked "real people only" or "real message only" ship with placeholders: swap in genuine material before an ad goes live.
+Image = what Higgsfield should generate. Template = ready file in `assets/templates/` (every one of the 57 formats has one; previews in `examples/formats/`). Templates marked "real people only" or "real message only" ship with placeholders: swap in genuine material before an ad goes live.
 
 **Quick pick by goal**
 
@@ -11,9 +11,9 @@ Image = what Higgsfield should generate. Template = ready file in `assets/templa
 | --- | --- |
 | Stop the scroll (TOFU) | warning, breaking-drop, coming-soon, zero-stars, text-on-texture, quiz, tier-list, playlist, handwritten-flaw, notes-app, chat-dialog, double-meaning, doodle, cartoon, recipe-howto, whiteboard-poll, listicle-faces, ugc-photo |
 | Explain and compare (MOFU) | split-comparison, myth-vs-fact, lets-talk-numbers, stat-headline, venn, three-circles, problem-solution, day1-day30, demographic-callout, x-signs, search-bar, audience-question, not-for-everyone, advertorial-article, before-after, reasons-table, same-job, forum-thread, greenscreen, partner-carousel, behind-scenes |
-| Close (BOFU) | dont-buy-this, dont-be-an-idiot, push-notification, receipt, bundle, coupon, story-wanted, wanted-offer, price-anchor, chat-feedback, testimonial-video |
+| Close (BOFU) | fixed-price, calc-example, cost-year, deal-tag, dont-buy-this, dont-be-an-idiot, push-notification, receipt, bundle, coupon, story-wanted, wanted-offer, price-anchor, chat-feedback, testimonial-video |
 | Recruiting | chat-dialog, advertorial-article, story-wanted, notes-app, behind-scenes, greenscreen, forum-thread |
-| Local services | warning, push-notification, myth-vs-fact, audience-question, tap-your-goal, not-for-everyone, before-after, wanted-offer, whiteboard-poll, recipe-howto, demographic-callout |
+| Local services | fixed-price, calc-example, cost-year, warning, push-notification, myth-vs-fact, audience-question, tap-your-goal, not-for-everyone, before-after, wanted-offer, whiteboard-poll, recipe-howto, demographic-callout |
 
 ---
 
@@ -90,3 +90,14 @@ Image = what Higgsfield should generate. Template = ready file in `assets/templa
 51. **Coupon / ticket** · BOFU — Minimal white, serif "50 % off / 50 minutes / @ 5pm", product row, torn coupon "USE CODE". **Template: `coupon.html`** · preview `examples/formats/coupon.jpg`.
 52. **"WANTED" offer** · BOFU — see 10, used for warm audiences with a concrete offer. **Template: `wanted-offer.html`** · preview `examples/formats/wanted-offer.jpg`.
 53. **Price anchor** · BOFU — Old way vs your way as two prices side by side, the cheaper/clearer one highlighted. Agencies and services: prefer a free call, audit, trial or fixed-price package over discounts. **Template: `price-anchor.html`** · preview `examples/formats/price-anchor.jpg`.
+
+## H. Price and offer formats seen in German feeds (Dec 2026)
+
+From current German ads (lead-gen platforms, agencies, trades, DIY retail, shop comparison sites). Mechanics only.
+
+54. **Fixed-price offer card** · BOFU — Audience badge ("Für Haushalte in Dresden", "Für Handwerksbetriebe"), two-line headline (problem + promise in the accent colour), one big price in a dark box with what it buys, two checkable trust points with icons, a full-width CTA button in the image and a footnote with what the price includes. Works for services with a clear package (cleaning, inspection, first appointment, lead packages for B2B). The footnote does the legal work: total price incl. VAT, limits, "a lead is no order guarantee". Image: the company's van, workshop or tool, not a smiling stock person. **Template: `fixed-price.html`** · preview `examples/formats/fixed-price.jpg`.
+55. **Calculation example ("Rechenbeispiel")** · MOFU/BOFU — Label RECHENBEISPIEL, headline with one highlighted word, 3–5 rows with amounts, a thick rule, the result huge in the accent colour, a note "example with assumed values / your fixed price after the visit" and a CTA to the free check or appointment. Takes the fear out of price, positions as honest. Rows must add up (check the arithmetic). Image: none (pure type). **Template: `calc-example.html`** · preview `examples/formats/calc-example.jpg`.
+56. **"This is what X costs in 2026"** · TOFU/MOFU — Full-bleed photo of the result, two stacked black label lines "Das kostet ein / neues Bad 2026" with the year highlighted, a small white pill button "Preise ansehen ›". Price curiosity plus the current year; the ad does not answer the question, the page does (price ranges, calculator, form). Pair with primary text that lists the variants as a ✅ list. Image: result photo, portrait. **Template: `cost-year.html`** · preview `examples/formats/cost-year.jpg`.
+57. **Deal price tag** · BOFU — Retail look: brand colour background, product, stacked yellow tags (deal name, price with asterisk, "solange der Vorrat reicht"), product name and size in a condensed face, footnote with VAT, shipping, validity, base price (PAngV). For shops and local retail with a real limited offer; never fake scarcity. Image: product photo or cut-out. **Template: `deal-tag.html`** · preview `examples/formats/deal-tag.jpg`.
+
+**Segment carousel (combination, no own template):** one carousel, one card per concern or segment ("Angstpatienten", "Implantate", "Kinder"), each card built from any template above with its own headline and 2–3 benefit chips, the card headline repeated as the carousel card title. One ad covers several motives; Andromeda can show the right card first. Keep the wording about the offer ("Behandlung in Ihrem Tempo"), never about the viewer's condition.

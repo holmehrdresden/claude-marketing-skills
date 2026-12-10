@@ -20,8 +20,8 @@ Fill one row per concept. The five pillars come from the practitioner videos (pr
 |---|---|---|---|---|---|
 | 1 | **Problem / pain** | What annoys them about the current situation? | owner on camera, text-only | 9:16 talking head, text static | `warning`, `x-signs`, `notes-app`, `search-bar`, `problem-solution` |
 | 2 | **Desired outcome** | What does life look like afterwards? | the work/result, customer | 9:16 result clip, carousel, 4:5 static | `day1-day30`, `split-comparison`, `recipe-howto`, `stat-headline`, `before-after` (not for practices) |
-| 3 | **Objection** | Why haven't they acted yet (price, time, trust, effort)? | owner/expert, FAQ text | 4:5 static, 9:16 talking head | `myth-vs-fact`, `not-for-everyone`, `lets-talk-numbers`, `price-anchor`, `reasons-table`, `forum-thread` |
-| 4 | **Direct offer** | Why now? (real slot, real price, real deadline) | brand/text-only | 4:5 static, 9:16 story | `push-notification`, `wanted-offer`, `story-wanted`, `coupon`, `receipt`, `dont-buy-this` |
+| 3 | **Objection** | Why haven't they acted yet (price, time, trust, effort)? | owner/expert, FAQ text | 4:5 static, 9:16 talking head | `calc-example`, `cost-year`, `myth-vs-fact`, `not-for-everyone`, `lets-talk-numbers`, `price-anchor`, `reasons-table`, `forum-thread` |
+| 4 | **Direct offer** | Why now? (real slot, real price, real deadline) | brand/text-only | 4:5 static, 9:16 story | `fixed-price`, `deal-tag`, `push-notification`, `wanted-offer`, `story-wanted`, `coupon`, `receipt`, `dont-buy-this` |
 | 5 | **Proof / trust** | Who are you, does it work? | customer, employee, team at work | 9:16 behind the scenes, testimonial, UGC photo | `behind-scenes`, `chat-feedback`, `testimonial-video`, `greenscreen`, `ugc-photo`, `same-job` |
 
 Recruiting replaces the pillars with: day in the job (employee), facts (pay, hours, van, tools), objection ("no CV needed", "Quereinsteiger welcome"), team/boss, direct "apply in 60 seconds". Templates: `chat-dialog`, `notes-app`, `story-wanted`, `behind-scenes`, `advertorial-article`, `forum-thread`.
@@ -68,9 +68,42 @@ Per ad:
 - **Sie or du, consistently** (no German study exists): *du* for trade recruiting, young B2C, lifestyle; *Sie* for practices, tax/legal, B2B decision makers. Never mix inside one ad. [Derived]
 - **Never state or imply the viewer's personal attributes** (health, age, finances, ethnicity, religion …): "Physiotherapie bei Rückenschmerzen in Dresden" ✓, "Hast du Rückenschmerzen?" ✗. [Meta policy] See `legal-de.md`.
 - Hooks that work for SMBs (practitioner patterns, not measured): a concrete number ("41 Minuten bis zur Tür"), the customer's own words ("Wasser aus der Decke, Sonntag 22 Uhr"), a direct callout of the situation ("Neubau in Radebeul geplant?"), a myth ("Rückenschmerzen? Liegen ist meist falsch."), a promise with a limit ("Nur 6 Termine im Januar").
-- Run every line through `human-copy.md`. Max. one emoji, max. one exclamation mark, no em dashes in German copy.
+- Run every line through `human-copy.md`. Max. one exclamation mark, no em dashes in German copy.
+- **Emojis as line markers are fine** in primary text when they structure, not decorate: ✅ in front of each option, 📍 for the place, 👉 before the call to action or link line, 🦷/🔧 as a single industry marker. One per line, max. 5 per text, max. 1 in a headline, none inside a sentence. 🚀✨💡🔥 never. Sober brands (tax, law, B2B) use none.
 
-## 7. Advantage+ creative enhancements
+### Primary text structures that work (German feeds, Dec 2026)
+
+**A. Hook + ✅ list + CTA line** (comparison sites, trades, shops). The list lets people find their own case.
+```
+Was kostet ein neues Bad in Dresden 2026? 👉 Unsere Spannen, ehrlich aufgeschlüsselt:
+✅ Wanne gegen Dusche: meist 7.500 bis 10.000 €
+✅ Komplettbad 6 m²: meist 14.000 bis 22.000 €
+✅ Festpreis nach dem Termin bei Ihnen
+📍 Dresden und 25 km drumherum
+```
+**B. Three short fact lines with markers** (chains, practices with several locations): brand · promise · proof ("12x in Süddeutschland").
+**C. Plain short paragraph** (owner voice, recruiting, sensitive topics): 2–3 sentences, no markers.
+
+The headline repeats the image claim or adds the year/place ("Garagen 2026 zum Top-Preis" pattern); the description is the second benefit or the price note.
+
+## 7. Patterns from current German ads (Dec 2026)
+
+Collected from the Ad Library and feeds. Take the mechanics, not the content.
+
+| Seen | What works | What not to copy |
+|---|---|---|
+| Lead platform for trades: "50 € je qualifizierter Anfrage", badge "Für Handwerksbetriebe", 2 trust points, CTA button in the image, footnote "keine Auftragsgarantie" | price per result as the hero number, audience badge (job, not personal attribute), the footnote that limits the promise | the stock "smiling craftsman": use real team or the work → template `fixed-price` |
+| Agency: "Rechenbeispiel: so viel darf eine Bestellung höchstens kosten" (35 € cart × 35 % margin = 12,25 €) | a calculation the viewer can check, "Beispiel mit angenommenen Werten", free check as CTA | rows that don't add up; a red single word is fine in ads, not in holmehr's own CD → template `calc-example` |
+| Craft platform: "Keine Grundgebühr im ersten Jahr · Provision erst bei Auftrag" as 3 icon cards | risk reversal spelled out as 3 short cards | stock person |
+| Comparison site: image "Das kosten Garagen 2026" + pill "Preise vergleichen", primary text hook + ✅ list of variants, headline with 👉 and year | price curiosity + current year, self-selection list, ran for a long time | "Top-Preis" without proof; asterisk claims need the footnote → template `cost-year` |
+| DIY retail: "Super Deal 14,99*", "Solange der Vorrat reicht", footnote UVP + validity | price tag hierarchy, PAngV-compliant footnote, seasonal background | a mascot you don't own → template `deal-tag` |
+| Dental chain: carousel, one card per patient group ("Angstpatienten: in deinem Tempo", 3 benefit chips), primary text 🦷/🧡/📍 lines | one ad, several motives (Andromeda picks the card), fact lines with markers | addressing a condition directly ("Hast du Angst?"); stock patients → **segment carousel** in the format library |
+| Finance app, 9:16 news look: real photo of the tax office sign, red label, "ø 1.240 €, du brauchst nur deine Steuer-ID" | concrete average, minimal effort promise, native news look | "sahnen ab" clickbait and group callouts tied to finances (Meta personal-attributes and UWG risk); averages need a source |
+| Local physio and dentist: owners' photo, "Du suchst eine Physiopraxis? Melde dich", phone, email, address, QR code | real owners' faces, place in the text | contact data and QR codes in the image (unreadable on mobile, the CTA button does this), no reason to choose them → give one concrete reason (wait time, evening slots, parking) |
+
+Rule of thumb from the set: the strong ads have **one number** (price, saving, result) as the biggest element, a **footnote** that keeps them honest and a **CTA in the image** that matches the button. The weak ones are business cards.
+
+## 8. Advantage+ creative enhancements
 
 Reportedly all on by default for new Sales/Leads/App campaigns (early 2026), and **duplicated ads switch them back on**. Turn off per ad: Advantage+ creative → Edit (single toggles or "All optimizations"). [Vendor describing Meta UI]
 
@@ -87,19 +120,19 @@ Reportedly all on by default for new Sales/Leads/App campaigns (early 2026), and
 
 Practitioners disagree (Loomer and Zerker are open to enhancements, video 4 says "all off"); the table is the safe default for German copy. [Practice]
 
-## 8. AI visuals
+## 9. AI visuals
 
 - AI-generated product, scene and mockup images are fine (Higgsfield).
 - **No photorealistic invented employees, patients, customers or testimonials.** UWG (deception), EU AI Act Art. 50 (transparency since 2 Aug 2026, machine-readable marking from 2 Dec 2026) and HWG overlap here. [Law via vendor; Practice: Shackelford]
 - Meta adds an **"AI info"** label to ad images made or substantially edited with AI (resizing/colour correction don't trigger it). Expect it; don't fight it. [Meta via vendor]
 
-## 9. Ad Library research (before briefing)
+## 10. Ad Library research (before briefing)
 
 - facebook.com/ads/library, country Germany, search by **page name**, sort by "started running".
 - Ads running **30, 60, 90+ days** are almost certainly profitable; many parallel variants of one concept signal scaling. [Vendor: Billo]
 - For EU-delivered ads Meta shows reach and age/gender breakdowns (DSA); what exactly appears for commercial ads is inconsistent across sources, check live. [Practice]
 - Note concept, sender, format, offer, CTA. Take the **concept**, never the content, logo, people or wording.
 
-## 10. Hand-off to the ad-creative-generator
+## 11. Hand-off to the ad-creative-generator
 
 For each concept pass: pillar, persona, sender, format(s) (4:5 and/or 9:16), template from the matrix, hook (≤ 8 words for the image), the facts that must appear, CTA, and whether real photos exist. Put the returned file names into `meta-plan.json` → `ads[].creative.files`. For video concepts with real people write a script: hook (0–2 s), 2–3 points, CTA, shot list, caption text.

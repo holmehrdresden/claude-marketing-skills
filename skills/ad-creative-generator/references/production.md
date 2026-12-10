@@ -57,6 +57,10 @@ If Playwright is installed globally: `NODE_PATH=$(npm root -g) node scripts/rend
 | partner-carousel.html | Partner / expert carousel | `expert.png`: cut-out of the real expert, transparent |
 | playlist.html | Playlist | `bakery.png`: product cut-out, transparent |
 | price-anchor.html | Price anchor | none (pure type) |
+| fixed-price.html | Fixed-price offer card | `van.png`: company vehicle, workshop or tool photo, portrait crop |
+| calc-example.html | Calculation example | none (pure type) |
+| cost-year.html | "This is what X costs in 2026" | `bath-new.png`: result photo, portrait |
+| deal-tag.html | Deal price tag | `beans.png`: product photo or cut-out |
 | problem-solution.html | Problem → solution | `mattress.png`: product cut-out, transparent |
 | push-notification.html | Push notification | `lock.png`: phone mockup with empty lock screen, transparent |
 | quiz.html | Quiz "Guess who I am?" | none (pure type) |
@@ -82,7 +86,7 @@ If Playwright is installed globally: `NODE_PATH=$(npm root -g) node scripts/rend
 | x-signs.html | "X signs you …" | `beans.png`: product/lifestyle photo, square |
 | zero-stars.html | Zero stars | none (pure type) |
 
-Previews of all 53: `examples/formats/<template>.jpg`. Pick the format first in `format-library.md`, then open the template.
+Previews of all 57: `examples/formats/<template>.jpg`. Pick the format first in `format-library.md`, then open the template.
 
 The template copy belongs to fictional example brands (Klarsteuer, Studio Mira, Nordnest, Pawly, Backstube Korn, Roastly, Corelab Physio, Voltwerk); replace it for every brand. Images are swapped by keeping the file name or editing the `src`. Fonts available in every job: Inter, Anton, IBM Plex Mono, Manrope, Caveat (handwriting), DM Serif Display (`font-family:Serif`).
 

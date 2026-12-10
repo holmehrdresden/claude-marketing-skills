@@ -11,7 +11,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)](#installation)
 [![Made by holmehr](https://img.shields.io/badge/made%20by-holmehr.-B2C246?style=flat-square)](https://holmehr.de/?utm_source=github&utm_medium=readme&utm_campaign=claude-marketing-skills)
 
-[Examples](#what-it-creates) · [Templates](#53-ready-ad-templates) · [Meta Ads](#meta-ads-skill) · [Google Ads](#google-ads-skill) · [Landing pages](#landing-page-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#53-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
+[Examples](#what-it-creates) · [Templates](#57-ready-ad-templates) · [Meta Ads](#meta-ads-skill) · [Google Ads](#google-ads-skill) · [Landing pages](#landing-page-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#57-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
 
 </div>
 
@@ -25,7 +25,7 @@ What actually stops the scroll on Instagram in 2026 are ads that **don't look li
 
 | Without this skill | With `ad-creative-generator` |
 | --- | --- |
-| "Make me an Instagram ad" → stock-looking graphic | 6–8 concepts from 53 proven formats, each with a ready template, mapped to TOFU / MOFU / BOFU |
+| "Make me an Instagram ad" → stock-looking graphic | 6–8 concepts from 57 proven formats, each with a ready template, mapped to TOFU / MOFU / BOFU |
 | AI image with broken text and wrong umlauts | AI image from Higgsfield + text typeset in HTML, pixel-exact |
 | Same template for every brand | Detects the industry, adopts brand colours, logo and font |
 | One ad, take it or leave it | Proposes, builds, reviews itself, iterates until you're happy |
@@ -46,7 +46,7 @@ Five industries, five formats, one skill. All brands are fictional examples: swa
 </tr>
 </table>
 
-## 53 ready ad templates
+## 57 ready ad templates
 
 One template for every format in the [format library](skills/ad-creative-generator/references/format-library.md). Each is a 1080×1350 HTML file with a fictional example brand. Claude swaps in your brand colours, logo, copy and Higgsfield images, then renders it. Formats that rely on real customers (chat feedback, testimonial video, forum thread) ship with placeholders and are only used with genuine material.
 
@@ -60,13 +60,14 @@ One template for every format in the [format library](skills/ad-creative-generat
 <tr><td align="center"><img src="skills/ad-creative-generator/examples/formats/whiteboard-poll.jpg" width="130" alt="Whiteboard poll ad template for Claude"><br><sub><b>Whiteboard poll</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/audience-question.jpg" width="130" alt="Audience question ad template for Claude"><br><sub><b>Audience question</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/x-but-for-y.jpg" width="130" alt=""Like X, but for Y" ad template for Claude"><br><sub><b>"Like X, but for Y"</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/text-on-texture.jpg" width="130" alt="Text on texture ad template for Claude"><br><sub><b>Text on texture</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/doodle.jpg" width="130" alt="Doodle ad template for Claude"><br><sub><b>Doodle</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/cartoon.jpg" width="130" alt="Cartoon ad template for Claude"><br><sub><b>Cartoon</b><br>TOFU</sub></td></tr>
 <tr><td align="center"><img src="skills/ad-creative-generator/examples/formats/recipe-howto.jpg" width="130" alt="Recipe / how-to ad template for Claude"><br><sub><b>Recipe / how-to</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/x-signs.jpg" width="130" alt=""X signs you …" ad template for Claude"><br><sub><b>"X signs you …"</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/listicle-faces.jpg" width="130" alt="Listicle with faces ad template for Claude"><br><sub><b>Listicle with faces</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/ugc-photo.jpg" width="130" alt="Native UGC photo ad template for Claude"><br><sub><b>Native UGC photo</b><br>TOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/behind-scenes.jpg" width="130" alt="Behind the scenes / sourcing ad template for Claude"><br><sub><b>Behind the scenes / sourcing</b><br>MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/partner-carousel.jpg" width="130" alt="Partner carousel ad template for Claude"><br><sub><b>Partner carousel</b><br>MOFU</sub></td></tr>
 <tr><td align="center"><img src="skills/ad-creative-generator/examples/formats/testimonial-video.jpg" width="130" alt="Testimonial video ad template for Claude"><br><sub><b>Testimonial video</b><br>BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/bundle.jpg" width="130" alt="Bundle ad template for Claude"><br><sub><b>Bundle</b><br>BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/coupon.jpg" width="130" alt="Coupon / ticket ad template for Claude"><br><sub><b>Coupon / ticket</b><br>BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/wanted-offer.jpg" width="130" alt=""WANTED" offer ad template for Claude"><br><sub><b>"WANTED" offer</b><br>BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/price-anchor.jpg" width="130" alt="Price anchor ad template for Claude"><br><sub><b>Price anchor</b><br>BOFU</sub></td></tr>
+<tr><td align="center"><img src="skills/ad-creative-generator/examples/formats/fixed-price.jpg" width="130" alt="Fixed-price offer card ad template for Claude"><br><sub><b>Fixed-price offer card</b><br>BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/calc-example.jpg" width="130" alt="Calculation example ad template for Claude"><br><sub><b>Calculation example</b><br>MOFU/BOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/cost-year.jpg" width="130" alt="What X costs in 2026 ad template for Claude"><br><sub><b>"What X costs in 2026"</b><br>TOFU/MOFU</sub></td><td align="center"><img src="skills/ad-creative-generator/examples/formats/deal-tag.jpg" width="130" alt="Deal price tag ad template for Claude"><br><sub><b>Deal price tag</b><br>BOFU</sub></td></tr>
 </table>
 
 ## Skills
 
 | Skill | Status | What it does |
 | --- | --- | --- |
-| [`ad-creative-generator`](skills/ad-creative-generator) | ✅ available | Instagram & Facebook ad creatives (4:5 feed, 9:16 stories/reels) for any brand. 53 formats with ready templates. Picks formats per industry and funnel stage, generates images with Higgsfield, writes human-sounding copy, renders, reviews, iterates. |
+| [`ad-creative-generator`](skills/ad-creative-generator) | ✅ available | Instagram & Facebook ad creatives (4:5 feed, 9:16 stories/reels) for any brand. 57 formats with ready templates. Picks formats per industry and funnel stage, generates images with Higgsfield, writes human-sounding copy, renders, reviews, iterates. |
 | [`meta-ads`](skills/meta-ads) | ✅ available | Complete Meta (Facebook & Instagram) campaigns for SMBs, built for Andromeda: objective and structure from Meta's 50-results formula, a creative concept matrix (5 pillars × sender × format), copy, instant forms, Pixel + Conversions API with EU consent, German legal checks (AGG, HWG, UWG, Meta's personal-attributes policy) and a 30-day plan. Based on deep research and 5 analysed practitioner videos (Dec 2026). |
 | [`google-ads`](skills/google-ads) | ✅ available | Complete Google Ads campaigns for SMBs: keyword research and keyword map, structure, settings, responsive search ads, assets, conversion tracking incl. EU consent mode, Google Ads Editor export and a 30-day optimisation plan. Based on fresh research (Dec 2026). |
 | [`landing-page`](skills/landing-page) | ✅ available | Landing pages that continue the ad, adopt the client's corporate design and meet German/EU rules: multi-step funnels, sticky mobile CTA, self-hosted fonts, tracking events, screenshots and automatic QA. Built on deep research and 20 analysed live pages (Dec 2026). |
@@ -155,7 +156,7 @@ Build the landing page for my Google Ads ad group "Rohrbruch Notdienst Dresden".
 ```
  1. Brand & industry      website, logo, colours, font  ──►  industry detected
  2. Brief                 goal · offer · funnel stages · real proof available?
- 3. Concepts              6–8 ideas from 53 formats and templates  ──►  you pick
+ 3. Concepts              6–8 ideas from 57 formats and templates  ──►  you pick
  4. Build                 human-sounding copy  +  Higgsfield images  +  HTML typesetting  ──►  render 1080×1350
  5. Review & iterate      self-check (hook, readability, honesty)  ──►  your feedback  ──►  repeat
 ```
@@ -210,7 +211,7 @@ Now build the landing page for the myth vs fact ad. Patients should request a fi
 
 Claude reads your brand, asks up to four quick questions (goal, offer, funnel stages or conversion action, real proof), proposes concepts or a page plan and builds.
 
-## 53 ad formats inside
+## 57 ad formats inside
 
 Grouped in [`format-library.md`](skills/ad-creative-generator/references/format-library.md), each with layout, why it works, how to adapt it for services and which image to generate:
 
@@ -220,8 +221,9 @@ Grouped in [`format-library.md`](skills/ad-creative-generator/references/format-
 - **Interaction**: tap your goal, quiz, tier list, whiteboard poll, audience question
 - **Curiosity & handmade**: "like X, but for Y", text on texture, doodle, cartoon, recipe, "X signs you…", listicle
 - **Trust & offer**: UGC photo, behind the scenes, partner carousel, testimonial video, bundle, coupon, price anchor
+- **Price & offer (German feeds 2026)**: fixed-price offer card, calculation example, "what X costs in 2026", deal price tag, plus the segment carousel
 
-Plus a [human-copy guide](skills/ad-creative-generator/references/human-copy.md) that removes the AI fingerprint from ad text, an [industry matrix](skills/ad-creative-generator/references/industries.md) (agency, trades, restaurants, health, e-commerce, recruiting, real estate, tax & legal) with legal pitfalls, and [53 ready HTML templates](skills/ad-creative-generator/assets/templates).
+Plus a [human-copy guide](skills/ad-creative-generator/references/human-copy.md) that removes the AI fingerprint from ad text, an [industry matrix](skills/ad-creative-generator/references/industries.md) (agency, trades, restaurants, health, e-commerce, recruiting, real estate, tax & legal) with legal pitfalls, and [57 ready HTML templates](skills/ad-creative-generator/assets/templates).
 
 ## Built-in guardrails
 
@@ -297,7 +299,7 @@ Yes, MIT-licensed. You only pay for your Claude plan and Higgsfield credits (abo
 ## 🇩🇪 Auf Deutsch
 
 **Marketing Skills für Claude: Instagram-Werbung und Facebook-Anzeigen mit KI erstellen.**
-Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus 53 bewährten Formaten mit fertigen Vorlagen (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung: mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Mit `meta-ads` baut Claude die passende Meta-Kampagne für Facebook und Instagram: Struktur nach Metas eigener 50-Ergebnisse-Regel, eine Konzept-Matrix für Andromeda (Problem, Ergebnis, Einwand, Angebot, Beweis, jeweils mit anderem Absender und Format), Anzeigentexte, Sofort-Formulare mit Qualifizierungsfragen, ein Setup-Dokument in Klick-Reihenfolge des Werbeanzeigenmanagers zum Kopieren und Einfügen, Pixel und Conversions API nach Einwilligung und eine Prüfung auf AGG, HWG, UWG und Metas Regeln zu persönlichen Merkmalen. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Neu ist der Skill `landing-page`: Landingpages, die die Anzeige weitererzählen, das Corporate Design des Kunden übernehmen, ohne KI-Look auskommen und deutsche Regeln einhalten (Impressum, Cookie-Einwilligung, selbst gehostete Schriften, Bewertungshinweise nach UWG, Sterne mit Anzahl und Zeitraum). Mit Mehrschritt-Formular, mobiler Aktionsleiste, Screenshots und automatischer Prüfung. Grundlage ist eine ausführliche Recherche mit 20 analysierten Live-Seiten. Als Nächstes kommen Skills für Websites und Werbetexte.
+Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus 57 bewährten Formaten mit fertigen Vorlagen (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung: mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Mit `meta-ads` baut Claude die passende Meta-Kampagne für Facebook und Instagram: Struktur nach Metas eigener 50-Ergebnisse-Regel, eine Konzept-Matrix für Andromeda (Problem, Ergebnis, Einwand, Angebot, Beweis, jeweils mit anderem Absender und Format), Anzeigentexte, Sofort-Formulare mit Qualifizierungsfragen, ein Setup-Dokument in Klick-Reihenfolge des Werbeanzeigenmanagers zum Kopieren und Einfügen, Pixel und Conversions API nach Einwilligung und eine Prüfung auf AGG, HWG, UWG und Metas Regeln zu persönlichen Merkmalen. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Neu ist der Skill `landing-page`: Landingpages, die die Anzeige weitererzählen, das Corporate Design des Kunden übernehmen, ohne KI-Look auskommen und deutsche Regeln einhalten (Impressum, Cookie-Einwilligung, selbst gehostete Schriften, Bewertungshinweise nach UWG, Sterne mit Anzahl und Zeitraum). Mit Mehrschritt-Formular, mobiler Aktionsleiste, Screenshots und automatischer Prüfung. Grundlage ist eine ausführliche Recherche mit 20 analysierten Live-Seiten. Als Nächstes kommen Skills für Websites und Werbetexte.
 
 Ideal für Agenturen, Selbstständige und Betriebe, die Werbeanzeigen mit KI erstellen wollen, ohne dass sie nach KI aussehen.
 

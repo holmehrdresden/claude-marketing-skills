@@ -27,7 +27,7 @@ Replace with what actually happens: not "tailored solutions" but "we build the p
 - **Summary endings**: "In short, …", "Fazit: …". The CTA is the ending.
 - **Even rhythm**: every sentence 12–16 words. Mix very short and normal sentences.
 - **Abstract nouns instead of verbs**: "the optimization of your visibility" → "more people find you".
-- **Emoji confetti**: max. one emoji per text, only if the brand talks like that. 🚀✨💡 are banned.
+- **Emoji confetti**: no emojis as decoration inside sentences, none in the image text (except native formats like notes or chat). In Meta primary text emojis are fine as **line markers** for a short list (✅ per option, 📍 for the place, 👉 before the link line): one per line, max. 5 per text, max. 1 in a headline. 🚀✨💡🔥 stay banned.
 - **Exclamation marks**: max. one per ad.
 - **Superlatives without proof**: best, leading, number one, unique.
 

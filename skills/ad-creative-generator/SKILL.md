@@ -1,22 +1,22 @@
 ---
 name: ad-creative-generator
-description: Creates scroll-stopping Instagram & Facebook ad creatives for any brand using 53 proven ad formats, each with a ready template (native UI, warning, myth vs fact, comparison, receipt, "don't buy this"), AI images from Higgsfield and pixel-exact text. Use when the user wants ad creatives, Meta ads, Instagram ads, ad images or "S-tier ads".
+description: Creates scroll-stopping Instagram & Facebook ad creatives for any brand using 57 proven ad formats, each with a ready template (native UI, warning, myth vs fact, comparison, receipt, "don't buy this"), AI images from Higgsfield and pixel-exact text. Use when the user wants ad creatives, Meta ads, Instagram ads, ad images or "S-tier ads".
 ---
 
 # Ad Creative Generator
 
-Builds feed ads (4:5, optionally 9:16 for Stories/Reels) that look like what is actually working on Instagram right now: native phone UIs, warnings, comparisons, myth vs fact cards, receipts, "don't buy this" headlines. The basis is a library of 53 ad formats observed in live ads, each mapped to a funnel stage.
+Builds feed ads (4:5, optionally 9:16 for Stories/Reels) that look like what is actually working on Instagram right now: native phone UIs, warnings, comparisons, myth vs fact cards, receipts, "don't buy this" headlines. The basis is a library of 57 ad formats observed in live ads, each mapped to a funnel stage.
 
 **Core lesson:** Calm "premium" layouts in full corporate design look boring in the feed. The format and its native look come first. The brand shows up subtly: logo or wordmark plus one accent colour, not the whole design system.
 
 ## Files
 
-- `references/format-library.md` – all 53 formats: layout, why it works, how to adapt it for services, which image to generate, matching template. **Read first.**
+- `references/format-library.md` – all 57 formats: layout, why it works, how to adapt it for services, which image to generate, matching template. **Read first.**
 - `references/industries.md` – industry → best formats per funnel stage, plus legal pitfalls.
 - `references/production.md` – Higgsfield prompts, HTML typesetting, rendering, QA checklist.
 - `references/human-copy.md` – removes the AI fingerprint from every line of copy. **Mandatory before delivery.**
-- `assets/templates/` – 53 ready HTML templates, one per format (mapping in `format-library.md`) + `base.css` (brand colours as CSS variables).
-- `examples/` – 5 finished ads for fictional brands as a quality bar, plus `examples/formats/` with a preview of every one of the 53 templates. Show the user previews when they pick formats.
+- `assets/templates/` – 57 ready HTML templates, one per format (mapping in `format-library.md`) + `base.css` (brand colours as CSS variables).
+- `examples/` – 5 finished ads for fictional brands as a quality bar, plus `examples/formats/` with a preview of every one of the 57 templates. Show the user previews when they pick formats.
 - `scripts/setup.sh`, `scripts/render.js` – create a job folder, render to PNG/JPG.
 
 ## Requirements
