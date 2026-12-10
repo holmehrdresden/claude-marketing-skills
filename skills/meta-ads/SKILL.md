@@ -18,9 +18,9 @@ Takes the Meta Ads work off the user's hands: from "we want more inquiries from 
 - `references/legal-de.md` – German/EU rules that stop Meta ads: consent, Meta's personal-attributes policy, special categories, AGG, HWG, UWG § 5b, PAngV, political/social-issue ad ban, AI Act, Ad Library transparency.
 - `references/optimization.md` – 72-hour rule, kill and scale rules, fatigue, KPI order, German benchmarks, weekly routine, 30-day plan, changelog 2025–2026, practitioner claims checked.
 - `references/human-copy.md` – removes the AI fingerprint from ad copy. Mandatory before delivery.
-- `templates/meta-plan.json` – data format of the plan (campaign, ad set, ads, instant form, tracking, checks).
+- `templates/meta-plan.json` – internal working file of the plan (campaign, ad set, ads, instant form, tracking). Only for the scripts; the user never gets it as the deliverable.
 - `scripts/check_plan.py` – checks the plan: structure vs budget, concept diversity, copy length, risky phrases (personal attributes, HWG, AGG), special-category conflicts, UTMs, enhancements.
-- `scripts/export_plan.py` – writes `setup.csv` (campaign/ad set settings to click through in Ads Manager), `ads.csv` (one row per ad with texts, CTA, URL incl. UTMs, creative file) and `instant-form.md`.
+- `scripts/build_setup.py` – turns the plan into **one setup document** in Ads Manager click order: before you start → campaign (name + every setting) → ad set (name + every setting) → ad 1, 2, 3 … (name + every setting and text) → instant form → checks before publishing. `meta-ads-setup.html` has a copy button on every typed value; `meta-ads-setup.md` is the same content for a doc.
 
 ## Workflow
 
@@ -60,8 +60,8 @@ Compute before anything else (`references/structure.md`):
 ### 5. Check and deliver
 
 1. Fill `templates/meta-plan.json` and run `python3 scripts/check_plan.py meta-plan.json` until it passes (warnings must be read and either fixed or explained to the user).
-2. `python3 scripts/export_plan.py meta-plan.json out/` → `setup.csv`, `ads.csv`, `instant-form.md`.
-3. Deliver a readable campaign plan (doc or page): goal and numbers, structure with the formula, settings table, concept matrix with all ads, instant form, tracking and legal checklist (`tracking.md`, `legal-de.md`), launch checklist, 30-day plan from `optimization.md`.
+2. `python3 scripts/build_setup.py meta-plan.json out/` → `meta-ads-setup.html` + `meta-ads-setup.md`.
+3. **Deliver exactly one document**, not CSVs or JSON (Meta Ads is set up by hand in Ads Manager, unlike Google Ads Editor imports). The user must be able to fill in every field by copy and paste, top to bottom. Publish `meta-ads-setup.html` as a page/artifact (or as a doc from the `.md` if the environment has a document type) and add, above the setup part, a short summary: goal and numbers, why this structure (formula), the concept matrix, and the 30-day plan from `optimization.md`. Values are written exactly as typed or picked in Ads Manager; selections are marked "auswählen", typed values get a copy button.
 4. Write `brand-kit.json` if it does not exist yet, and keep `meta-plan.json` in the working folder so the other skills can read it.
 
 If the user has a Meta Ads connector with write access, never publish campaigns, change budgets or upload audiences without an explicit yes; create everything **paused** and let the user enable it.

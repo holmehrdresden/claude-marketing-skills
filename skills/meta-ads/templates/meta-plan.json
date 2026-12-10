@@ -6,6 +6,12 @@
   "address_form": "Sie",
   "goal": "leads",
   "offer": "Badsanierung in Dresden, Festpreis nach Vor-Ort-Termin",
+  "identity": {
+    "business_portfolio": "Rohrwerk Sanitär GmbH (Agentur mit Partnerzugriff)",
+    "facebook_page": "Rohrwerk Sanitär Dresden",
+    "instagram": "@rohrwerk.dresden",
+    "dataset": "Rohrwerk Website"
+  },
   "economics": {
     "target_cpa": 45,
     "lead_to_customer_rate": 0.15,
@@ -30,10 +36,16 @@
           "performance_goal": "Maximize number of leads",
           "attribution": "7-day click, 1-day engage-through, no view-through",
           "advantage_audience": true,
-          "location": { "type": "radius", "center": "Rohrwerk, Dresden", "km": 25 },
+          "location": {
+            "type": "radius",
+            "center": "Dresden",
+            "km": 25
+          },
           "min_age": 25,
           "language": null,
-          "exclude_audiences": ["Bestandskunden (CRM-Upload, mit Rechtsgrundlage)"],
+          "exclude_audiences": [
+            "Bestandskunden (CRM-Upload, mit Rechtsgrundlage)"
+          ],
           "audience_suggestions": [],
           "placements": "advantage_plus",
           "excluded_placements": [],
@@ -51,19 +63,29 @@
               "persona": "Eigentümer, Haus oder Wohnung, Bad 20 bis 30 Jahre alt",
               "creative": {
                 "template": null,
-                "files": ["creatives/problem-wanne-916.mp4"],
+                "files": [
+                  "creatives/problem-wanne-916.mp4"
+                ],
                 "script": "0-2 s: Inhaber steht in einem alten Bad, klopft auf die Wanne: 'Die nutzt hier seit Jahren keiner mehr.' Dann: was wir rausnehmen, was reinkommt, wie lange es dauert (3 Wochen). CTA: Formular, Rückruf am selben Tag."
               },
               "primary_texts": [
                 "Die Wanne steht seit Jahren nur rum? Wir bauen daraus eine bodengleiche Dusche. In Dresden meist in 3 Wochen fertig, zum Festpreis nach dem Vor-Ort-Termin.",
                 "Bad von 1995, Fliesen in Beige, Wanne ungenutzt: Das ist der häufigste Fall, den wir sehen. Drei Fragen beantworten, wir rufen noch am selben Tag zurück."
               ],
-              "headlines": ["Bad neu in 3 Wochen", "Festpreis nach Vor-Ort-Termin"],
+              "headlines": [
+                "Bad neu in 3 Wochen",
+                "Festpreis nach Vor-Ort-Termin"
+              ],
               "description": "Meisterbetrieb seit 1998",
               "cta": "Angebot einholen",
               "url": "https://example.com/badsanierung",
               "url_params": "utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}",
-              "enhancements_off": ["text_improvements", "music", "background_generation", "image_animation"]
+              "enhancements_off": [
+                "text_improvements",
+                "music",
+                "background_generation",
+                "image_animation"
+              ]
             },
             {
               "name": "916_Problem-Wanne_Inhaber_Dusche_v2",
@@ -75,16 +97,28 @@
               "setting": "altes Bad beim Kunden",
               "persona": "Eigentümer, Haus oder Wohnung, Bad 20 bis 30 Jahre alt",
               "iteration_of": "916_Problem-Wanne_Inhaber_Baujahr_v1",
-              "creative": { "template": null, "files": ["creatives/problem-wanne-916-hook2.mp4"] },
+              "creative": {
+                "template": null,
+                "files": [
+                  "creatives/problem-wanne-916-hook2.mp4"
+                ]
+              },
               "primary_texts": [
                 "Einsteigen statt drübersteigen: Aus der alten Wanne wird eine bodengleiche Dusche. Festpreis nach dem Termin bei Ihnen, Umbau meist in 3 Wochen."
               ],
-              "headlines": ["Wanne raus, Dusche rein"],
+              "headlines": [
+                "Wanne raus, Dusche rein"
+              ],
               "description": "Rückruf am selben Tag",
               "cta": "Angebot einholen",
               "url": "https://example.com/badsanierung",
               "url_params": "utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}",
-              "enhancements_off": ["text_improvements", "music", "background_generation", "image_animation"]
+              "enhancements_off": [
+                "text_improvements",
+                "music",
+                "background_generation",
+                "image_animation"
+              ]
             },
             {
               "name": "45car_Outcome-Vorher-Nachher_Arbeit_Striesen_v1",
@@ -97,18 +131,31 @@
               "persona": "Eigentümer, die das Ergebnis sehen wollen",
               "creative": {
                 "template": "before-after",
-                "files": ["creatives/striesen-01.jpg", "creatives/striesen-02.jpg", "creatives/striesen-03.jpg", "creatives/striesen-04.jpg"]
+                "files": [
+                  "creatives/striesen-01.jpg",
+                  "creatives/striesen-02.jpg",
+                  "creatives/striesen-03.jpg",
+                  "creatives/striesen-04.jpg"
+                ]
               },
               "primary_texts": [
                 "Bad in Striesen, 6 m², vorher Wanne und Fliesen von 1992. Nach 17 Arbeitstagen: bodengleiche Dusche, großformatige Fliesen, Waschtisch mit Unterschrank. Wischen Sie durch.",
                 "17 Arbeitstage, ein Ansprechpartner, ein Festpreis. So sah das Bad in Striesen vorher aus und so jetzt."
               ],
-              "headlines": ["17 Arbeitstage bis zum neuen Bad", "Vorher, nachher: Striesen"],
+              "headlines": [
+                "17 Arbeitstage bis zum neuen Bad",
+                "Vorher, nachher: Striesen"
+              ],
               "description": "Festpreis nach Termin",
               "cta": "Angebot einholen",
               "url": "https://example.com/badsanierung",
               "url_params": "utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}",
-              "enhancements_off": ["text_improvements", "music", "background_generation", "image_animation"]
+              "enhancements_off": [
+                "text_improvements",
+                "music",
+                "background_generation",
+                "image_animation"
+              ]
             },
             {
               "name": "45img_Objection-Preis_Text_Mythos_v1",
@@ -119,17 +166,30 @@
               "tone": "native",
               "setting": "Mythos-Fakt-Karte",
               "persona": "Eigentümer, die Kosten fürchten",
-              "creative": { "template": "myth-vs-fact", "files": ["creatives/mythos-preis-45.png"] },
+              "creative": {
+                "template": "myth-vs-fact",
+                "files": [
+                  "creatives/mythos-preis-45.png"
+                ]
+              },
               "primary_texts": [
                 "Viele rechnen bei einem neuen Bad mit 40.000 €. Unsere Bäder in Dresden lagen 2026 meist zwischen 14.000 und 22.000 € inklusive Material und Montage. Den Festpreis nennen wir nach dem Termin bei Ihnen.",
                 "Was kostet ein neues Bad wirklich? Die Spanne unserer Dresdner Projekte 2026, ehrlich aufgeschlüsselt. Drei Fragen, dann rufen wir an."
               ],
-              "headlines": ["Neues Bad: meist 14.000 bis 22.000 €", "Was ein Bad wirklich kostet"],
+              "headlines": [
+                "Neues Bad: meist 14.000 bis 22.000 €",
+                "Was ein Bad wirklich kostet"
+              ],
               "description": "inkl. Material und Montage",
               "cta": "Mehr dazu",
               "url": "https://example.com/badsanierung",
               "url_params": "utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}",
-              "enhancements_off": ["text_improvements", "music", "background_generation", "image_animation"]
+              "enhancements_off": [
+                "text_improvements",
+                "music",
+                "background_generation",
+                "image_animation"
+              ]
             },
             {
               "name": "45img_Offer-Termine_Text_Push_v1",
@@ -140,16 +200,28 @@
               "tone": "native",
               "setting": "Sperrbildschirm mit Benachrichtigung",
               "persona": "Eigentümer, die im Frühjahr umbauen wollen",
-              "creative": { "template": "push-notification", "files": ["creatives/push-termine-45.png"] },
+              "creative": {
+                "template": "push-notification",
+                "files": [
+                  "creatives/push-termine-45.png"
+                ]
+              },
               "primary_texts": [
                 "Für März und April haben wir noch 4 Starttermine für Badsanierungen frei. Wer jetzt anfragt, bekommt den Vor-Ort-Termin noch diese oder nächste Woche."
               ],
-              "headlines": ["Noch 4 Starttermine im Frühjahr"],
+              "headlines": [
+                "Noch 4 Starttermine im Frühjahr"
+              ],
               "description": "Vor-Ort-Termin kostenlos",
               "cta": "Angebot einholen",
               "url": "https://example.com/badsanierung",
               "url_params": "utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}",
-              "enhancements_off": ["text_improvements", "music", "background_generation", "image_animation"],
+              "enhancements_off": [
+                "text_improvements",
+                "music",
+                "background_generation",
+                "image_animation"
+              ],
               "fact_check": "Anzahl freier Starttermine wöchentlich mit dem Kunden abgleichen"
             },
             {
@@ -163,22 +235,33 @@
               "persona": "Eigentümer, die Dreck und Chaos fürchten",
               "creative": {
                 "template": "behind-scenes",
-                "files": ["creatives/baustelle-tag3-916.mp4"],
+                "files": [
+                  "creatives/baustelle-tag3-916.mp4"
+                ],
                 "script": "Handyvideo von Geselle Tom: Staubschutzwand, abgeklebter Flur, Tagesplan an der Tür. 'Tag 3 von 17. Morgen kommen die Fliesen.' Untertitel, keine Musik."
               },
               "primary_texts": [
                 "Tag 3 von 17 in einem Bad in Klotzsche. Staubschutzwand, abgeklebter Flur, Tagesplan an der Tür. So arbeiten wir in bewohnten Wohnungen.",
                 "Die meisten fürchten beim Badumbau den Dreck mehr als die Kosten. Tom zeigt, wie es bei uns an Tag 3 aussieht."
               ],
-              "headlines": ["So sieht Tag 3 aus", "Umbau in bewohnter Wohnung"],
+              "headlines": [
+                "So sieht Tag 3 aus",
+                "Umbau in bewohnter Wohnung"
+              ],
               "description": "Ein Ansprechpartner",
               "cta": "Angebot einholen",
               "url": "https://example.com/badsanierung",
               "url_params": "utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}",
-              "enhancements_off": ["text_improvements", "music", "background_generation", "image_animation"],
+              "enhancements_off": [
+                "text_improvements",
+                "music",
+                "background_generation",
+                "image_animation"
+              ],
               "consent": "schriftliche Einwilligung von Tom und dem Kunden liegt vor"
             }
-          ]
+          ],
+          "schedule": "Start nach Freigabe, kein Enddatum"
         }
       ]
     }
@@ -188,30 +271,97 @@
       "name": "Badsanierung Anfrage v1",
       "type": "higher_intent",
       "intro_headline": "Neues Bad in Dresden: Festpreis nach Vor-Ort-Termin",
-      "intro_text": ["Drei kurze Fragen", "Rückruf am selben Werktag", "Vor-Ort-Termin kostenlos"],
-      "questions": [
-        { "type": "multiple_choice", "text": "Was soll gemacht werden?", "options": ["Komplettes Bad", "Wanne gegen Dusche", "Nur Fliesen oder Sanitärobjekte", "Weiß ich noch nicht"] },
-        { "type": "multiple_choice", "text": "Wann soll es losgehen?", "options": ["In den nächsten 3 Monaten", "In 3 bis 6 Monaten", "Später", "Ich informiere mich nur"] },
-        { "type": "multiple_choice", "text": "Wo liegt die Wohnung oder das Haus?", "options": ["Dresden", "Bis 25 km um Dresden", "Weiter weg"], "close_form_on": ["Weiter weg"] }
+      "intro_text": [
+        "Drei kurze Fragen",
+        "Rückruf am selben Werktag",
+        "Vor-Ort-Termin kostenlos"
       ],
-      "contact_fields": ["full_name", "phone_number", "email"],
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "text": "Was soll gemacht werden?",
+          "options": [
+            "Komplettes Bad",
+            "Wanne gegen Dusche",
+            "Nur Fliesen oder Sanitärobjekte",
+            "Weiß ich noch nicht"
+          ]
+        },
+        {
+          "type": "multiple_choice",
+          "text": "Wann soll es losgehen?",
+          "options": [
+            "In den nächsten 3 Monaten",
+            "In 3 bis 6 Monaten",
+            "Später",
+            "Ich informiere mich nur"
+          ]
+        },
+        {
+          "type": "multiple_choice",
+          "text": "Wo liegt die Wohnung oder das Haus?",
+          "options": [
+            "Dresden",
+            "Bis 25 km um Dresden",
+            "Weiter weg"
+          ],
+          "close_form_on": [
+            "Weiter weg"
+          ]
+        }
+      ],
+      "contact_fields": [
+        "full_name",
+        "phone_number",
+        "email"
+      ],
       "autofill": true,
-      "sms_verification": "if available",
+      "sms_verification": "an, falls im Konto verfügbar",
       "privacy_url": "https://example.com/datenschutz",
-      "ending": { "headline": "Danke, wir rufen Sie heute noch an", "text": "Anfragen bis 16 Uhr rufen wir am selben Tag zurück, spätere am nächsten Morgen.", "button": "call_business" },
-      "close_form_ending": { "headline": "Leider außerhalb unseres Gebiets", "text": "Wir arbeiten in Dresden und bis 25 km drumherum." }
+      "ending": {
+        "headline": "Danke, wir rufen Sie heute noch an",
+        "text": "Anfragen bis 16 Uhr rufen wir am selben Tag zurück, spätere am nächsten Morgen.",
+        "button": "call_business"
+      },
+      "close_form_ending": {
+        "headline": "Leider außerhalb unseres Gebiets",
+        "text": "Wir arbeiten in Dresden und bis 25 km drumherum."
+      }
     }
   ],
   "tracking": {
-    "pixel_capi": "not needed for instant forms; website: Pixel + CAPI Gateway",
+    "pixel_capi": "Für Sofortformulare nicht nötig. Für Website-Leads: Pixel + Conversions API Gateway",
     "consent": "CMP with Meta as vendor, Pixel blocked until consent",
-    "lead_routing": "Zapier: Meta Lead Ads -> Pipedrive + WhatsApp notification to Frank and deputy",
-    "crm_stages": ["neu", "erreicht", "qualifiziert", "Termin", "Auftrag", "verloren"],
+    "lead_routing": "Zapier: Meta Lead Ads → Pipedrive, dazu WhatsApp-Nachricht an Frank und Vertretung",
+    "crm_stages": [
+      "neu",
+      "erreicht",
+      "qualifiziert",
+      "Termin",
+      "Auftrag",
+      "verloren"
+    ],
     "naming": "{Client}_{Goal}_{Offer}_{Region}_{YYMM} / {Audience}_{Placement}_{Optimisation} / {Format}_{Pillar}-{Concept}_{Sender}_{Hook}_{V}"
   },
   "next_concepts": [
-    { "pillar": "proof", "sender": "customer", "format": "video_9x16", "idea": "Kundin aus Klotzsche zeigt ihr Bad nach 6 Monaten (echte Kundin, Einwilligung)" },
-    { "pillar": "objection", "sender": "owner", "format": "video_9x16", "idea": "Frank erklärt, warum der Festpreis erst nach dem Termin kommt" },
-    { "pillar": "outcome", "sender": "text", "format": "image_4x5", "idea": "Notes-App: 'Was in 17 Tagen passiert' Tag für Tag", "template": "notes-app" }
+    {
+      "pillar": "proof",
+      "sender": "customer",
+      "format": "video_9x16",
+      "idea": "Kundin aus Klotzsche zeigt ihr Bad nach 6 Monaten (echte Kundin, Einwilligung)"
+    },
+    {
+      "pillar": "objection",
+      "sender": "owner",
+      "format": "video_9x16",
+      "idea": "Frank erklärt, warum der Festpreis erst nach dem Termin kommt"
+    },
+    {
+      "pillar": "outcome",
+      "sender": "text",
+      "format": "image_4x5",
+      "idea": "Notes-App: 'Was in 17 Tagen passiert' Tag für Tag",
+      "template": "notes-app"
+    }
   ]
 }

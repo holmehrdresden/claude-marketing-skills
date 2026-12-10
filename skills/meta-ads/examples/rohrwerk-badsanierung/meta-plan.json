@@ -6,6 +6,12 @@
   "address_form": "Sie",
   "goal": "leads",
   "offer": "Badsanierung in Dresden, Festpreis nach Vor-Ort-Termin",
+  "identity": {
+    "business_portfolio": "Rohrwerk Sanitär GmbH (Agentur mit Partnerzugriff)",
+    "facebook_page": "Rohrwerk Sanitär Dresden",
+    "instagram": "@rohrwerk.dresden",
+    "dataset": "Rohrwerk Website"
+  },
   "economics": {
     "target_cpa": 45,
     "lead_to_customer_rate": 0.15,
@@ -32,7 +38,7 @@
           "advantage_audience": true,
           "location": {
             "type": "radius",
-            "center": "Rohrwerk, Dresden",
+            "center": "Dresden",
             "km": 25
           },
           "min_age": 25,
@@ -252,7 +258,8 @@
               ],
               "consent": "schriftliche Einwilligung von Tom und dem Kunden liegt vor"
             }
-          ]
+          ],
+          "schedule": "Start nach Freigabe, kein Enddatum"
         }
       ]
     }
@@ -307,7 +314,7 @@
         "email"
       ],
       "autofill": true,
-      "sms_verification": "if available",
+      "sms_verification": "an, falls im Konto verfügbar",
       "privacy_url": "https://example.com/datenschutz",
       "ending": {
         "headline": "Danke, wir rufen Sie heute noch an",
@@ -321,9 +328,9 @@
     }
   ],
   "tracking": {
-    "pixel_capi": "not needed for instant forms; website: Pixel + CAPI Gateway",
+    "pixel_capi": "Für Sofortformulare nicht nötig. Für Website-Leads: Pixel + Conversions API Gateway",
     "consent": "CMP with Meta as vendor, Pixel blocked until consent",
-    "lead_routing": "Zapier: Meta Lead Ads -> Pipedrive + WhatsApp notification to Frank and deputy",
+    "lead_routing": "Zapier: Meta Lead Ads → Pipedrive, dazu WhatsApp-Nachricht an Frank und Vertretung",
     "crm_stages": [
       "neu",
       "erreicht",
