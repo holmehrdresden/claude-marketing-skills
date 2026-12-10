@@ -37,6 +37,12 @@
       if (v) { var h = document.createElement('input'); h.type = 'hidden'; h.name = k; h.value = v; form.appendChild(h); }
     });
     var pg = document.createElement('input'); pg.type = 'hidden'; pg.name = 'page'; pg.value = location.pathname; form.appendChild(pg);
+    // event_id: the same ID goes to the browser event (Pixel via GTM) and to the server/CRM (Conversions API) for deduplication
+    var eid = document.createElement('input'); eid.type = 'hidden'; eid.name = 'event_id'; form.appendChild(eid);
+    ['_fbp', '_fbc'].forEach(function (c) {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + c + '=([^;]*)'));
+      if (m) { var h = document.createElement('input'); h.type = 'hidden'; h.name = c.slice(1); h.value = decodeURIComponent(m[1]); form.appendChild(h); }
+    });
 
     function show(n) {
       steps.forEach(function (s, j) { s.classList.toggle('is-on', j === n); });
@@ -74,9 +80,10 @@
       if (!valid(steps[i])) return;
       if (form.querySelector('.hp input') && form.querySelector('.hp input').value) return; // bot trap
       var btn = form.querySelector('[type=submit]'); if (btn) { btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = 'Wird gesendet …'; }
+      eid.value = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
       var data = new FormData(form);
       var done = function () {
-        track('lead_submit', { form: form.id || 'funnel' });
+        track('lead_submit', { form: form.id || 'funnel', event_id: eid.value });
         var t = form.getAttribute('data-thanks');
         if (t && t.charAt(0) !== '#') { location.href = t; return; }
         form.querySelectorAll('.fstep,.fnav,.funnel__bar,.funnel__meta').forEach(function (e) { e.style.display = 'none'; });

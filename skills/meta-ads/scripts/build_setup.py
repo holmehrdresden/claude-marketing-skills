@@ -56,6 +56,7 @@ FORMAT = {
 }
 
 CONV = {
+    "profile": "Instagram profile (Profilbesuche)",
     "instant_form": "Instant forms (Sofortformulare)",
     "website": "Website",
     "website_and_instant_form": "Website and instant forms",
@@ -73,6 +74,92 @@ def pick(label, value, note=""):
     return item(label, value, note, pick=True)
 
 
+CMS_HINT = {
+    "shopify": "Shopify: App 'Facebook & Instagram' (Meta Sales Channel) installieren, Datenfreigabe auf 'Maximum'. Pixel und Conversions API laufen dann ohne Code, Einwilligung über Shopify Customer Privacy.",
+    "woocommerce": "WooCommerce: Plugin 'Facebook for WooCommerce' oder Pixel/CAPI über Google Tag Manager + Stape.",
+    "wordpress": "WordPress: Pixel über Google Tag Manager mit CMP-Auslöser, Conversions API über das offizielle Meta-Plugin, Conversions API Gateway oder Stape.",
+    "wix": "Wix: Marketing-Integrationen → Facebook Pixel & CAPI, Einwilligung über das Wix-Cookie-Banner.",
+    "static": "Eigene/statische Seite (z. B. vom landing-page-Skill): Pixel über Google Tag Manager mit CMP-Auslöser, Conversions API über Conversions API Gateway oder Stape (server-side GTM).",
+}
+
+
+def site_tracking(p, sets, objective):
+    trk = p.get("tracking", {})
+    ident = p.get("identity", {})
+    ds = ident.get("dataset", "Firmenname Website")
+    dom = trk.get("domain") or (p.get("website", "").split("//")[-1].split("/")[0])
+    sales = objective.lower() == "sales"
+    ev = "Purchase" if sales else (sets[0].get("conversion_event") or "Lead")
+    ty = trk.get("thank_you", "/danke" if not sales else "Bestellbestätigung (Order confirmation)")
+    cms = (trk.get("cms") or "static").lower()
+    val = ", {value: BESTELLWERT, currency: 'EUR'}" if sales else ", {}"
+    its = [
+        item("1 · Dataset (Datensatz)", ds, "Events Manager → Datenquellen verbinden → Web → Name eintragen. Mit dem Werbekonto verbinden."),
+        item("2 · Domain verifizieren", dom, "Business-Einstellungen → Brand Safety → Domains → Domain hinzufügen, per DNS-TXT-Eintrag bestätigen"),
+        item("3 · Einbau", CMS_HINT.get(cms, CMS_HINT["static"]), copy=False),
+        item("4 · Einwilligung zuerst (vor dem Basiscode)", "fbq('consent', 'revoke');",
+             "Meta in der CMP als Anbieter eintragen. Ohne Einwilligung lädt nichts (§ 25 TDDDG)."),
+        item("   Nach Einwilligung", "fbq('consent', 'grant');", "im CMP-Callback bzw. als GTM-Tag mit Einwilligungs-Auslöser"),
+        item("5 · Basiscode-ID", "fbq('init', 'DATASET_ID'); fbq('track', 'PageView');", "DATASET_ID aus Events Manager einsetzen"),
+        item(f"6 · Event '{ev}' auf {ty}",
+             f"fbq('track', '{ev}'{val}, {{eventID: EVENT_ID}});",
+             "feuert erst beim echten Absenden bzw. Kauf, nicht beim Button-Klick. EVENT_ID ist pro Absendung eindeutig und geht identisch an die Conversions API."),
+        item("7 · Conversions API", trk.get("capi_method", "Conversions API Gateway (Events Manager → Einstellungen) oder Stape (server-side GTM)"),
+             f"gleicher Event-Name '{ev}' und gleiche event_id; gehashte E-Mail/Telefon, fbp/fbc mitsenden. Nur mit Einwilligung.", copy=False),
+        item("8 · Test", "Events Manager → Test events → Testcode → Formular absenden", "Browser- und Server-Event sichtbar, Status 'Dedupliziert'", copy=False),
+        item("9 · Datensatz-Kategorie prüfen", "Events Manager → Datensatz → Einstellungen", "Gesundheit/Finanzen = 'Core Setup': keine URL-Conversions ('/danke'), nur Standard-Events", copy=False),
+    ]
+    if sales:
+        its.append(item("10 · Shop-Events", "ViewContent, AddToCart, InitiateCheckout, Purchase (mit value + currency)", "Optimierung auf Wert erst ab ~30 Käufen mit mindestens 5 verschiedenen Werten in 14 Tagen", copy=False))
+    return its
+
+
+def utm_items(p, has_web):
+    up = "utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}"
+    its = [
+        item("URL-Parameter (bei jeder Anzeige)", up, "Anzeige → Tracking → URL parameters. Namen vor dem ersten Veröffentlichen festlegen, spätere Umbenennungen ändern die Werte nicht."),
+        item("GA4-Kanal", "utm_source=meta · utm_medium=paid_social", "landet in GA4 als 'Paid Social'", copy=False),
+    ]
+    if has_web:
+        its += [
+            item("Landingpage: versteckte Felder", "utm_source, utm_medium, utm_campaign, utm_term, utm_content, fbclid, event_id, fbp, fbc",
+                 "beim Absenden ins CRM mitgeben (der landing-page-Skill macht das automatisch). So sieht man pro Anzeige, welche Leads Kunden werden."),
+            item("Cookie fbc/fbp", "_fbc aus fbclid, _fbp vom Pixel", "an die Conversions API mitsenden, verbessert die Zuordnung", copy=False),
+        ]
+    return its
+
+
+def form_tracking(p):
+    trk = p.get("tracking", {})
+    return [
+        item("Leads ins CRM", trk.get("lead_routing", "native CRM-Integration, Zapier oder Make"), "Meta speichert Formular-Leads nur 90 Tage", copy=False),
+        item("Testen", "https://developers.facebook.com/tools/lead-ads-testing", "Testlead erzeugen, muss im CRM ankommen, Benachrichtigung an die Person, die anruft, und Vertretung"),
+        item("CRM-Status", " → ".join(trk.get("crm_stages", ["neu", "erreicht", "qualifiziert", "Termin", "Kunde", "verloren"])), "täglich pflegen; ab 2 bis 3 Stufen und täglichem Upload ist 'Conversion leads' möglich", copy=False),
+        item("Feld im CRM speichern", "lead_id, created_time, campaign_name, adset_name, ad_name, Antworten, Einwilligungstext-Version"),
+    ]
+
+
+def msg_tracking(s):
+    m = s.get("messaging", {})
+    its = [
+        item("WhatsApp-Nummer verbinden", m.get("number", "TBD"), "Facebook-Seite → Einstellungen → Verknüpfte Konten → WhatsApp; WhatsApp Business App oder API"),
+        item("Begrüßungsnachricht", m.get("greeting", "TBD")),
+    ]
+    for k, q in enumerate(m.get("questions", []), 1):
+        its.append(item(f"Schnellfrage {k}", q))
+    its += [item("Antwortzeit", m.get("response", "innerhalb von 1 Stunde während der Öffnungszeiten"), copy=False),
+            item("Leads zählen", "WhatsApp Business: Label 'Neuer Lead' / 'Termin' setzen, wöchentlich ins CRM übertragen", copy=False)]
+    return its
+
+
+def call_tracking(s):
+    return [
+        item("Telefonnummer", s.get("phone", "TBD"), "in der Anzeige: Call now → Nummer mit +49"),
+        item("Erreichbarkeit", s.get("call_hours", "Anzeigen nur, wenn jemand rangeht"), "Zeitplan geht nur mit Laufzeitbudget; sonst Rufumleitung/Mailbox mit Rückrufversprechen", copy=False),
+        item("Anrufe zählen", "Meta zählt nur Klicks auf 'Anrufen'. Echte Anrufe im CRM/Anrufliste mit Quelle 'Instagram/Facebook' erfassen", copy=False),
+    ]
+
+
 def plan_sections(p, t):
     secs = []
     sac = p.get("special_ad_category")
@@ -83,9 +170,26 @@ def plan_sections(p, t):
         item("Business Portfolio", ident.get("business_portfolio", "Business Portfolio des Kunden, Agentur mit Partnerzugriff"), copy=False),
         item("Facebook-Seite / Instagram", f"{ident.get('facebook_page', 'TBD')} / {ident.get('instagram', 'TBD')}", "mit Portfolio und Werbekonto verbunden", copy=False),
         item("Tracking", trk.get("pixel_capi", ""), "Pixel nur nach Einwilligung (CMP), Conversions API mit derselben Event-ID", copy=False),
-        item("Lead-Weiterleitung", trk.get("lead_routing", ""), "vor dem Start mit dem Lead Ads Testing Tool testen", copy=False),
+        item("Lead-Weiterleitung", trk.get("lead_routing", ""), "vor dem Start mit einem Testlead prüfen", copy=False),
         item("Creatives", "alle Dateien aus den Anzeigen unten liegen bereit (4:5 und 9:16)", copy=False),
     ]})
+
+    all_sets = [(c, x) for c in p.get("campaigns", []) for x in c.get("ad_sets", [])]
+    locs = {x.get("conversion_location") for _, x in all_sets}
+    web_sets = [x for _, x in all_sets if x.get("conversion_location") in ("website", "website_and_instant_form")]
+    if web_sets:
+        obj = next(c.get("objective", "Leads") for c, x in all_sets if x in web_sets)
+        secs.append({"h": "Tracking einrichten: Pixel + Conversions API" if obj.lower() != "sales" else "Tracking einrichten: Shop-Events", "kind": "tracking", "items": site_tracking(p, web_sets, obj)})
+    if locs & {"instant_form", "website_and_instant_form"}:
+        secs.append({"h": "Tracking einrichten: Formular-Leads", "kind": "tracking", "items": form_tracking(p)})
+    for _, x in all_sets:
+        if x.get("conversion_location") == "messaging":
+            secs.append({"h": "Einrichten: WhatsApp", "kind": "tracking", "items": msg_tracking(x)})
+        if x.get("conversion_location") == "calls":
+            secs.append({"h": "Einrichten: Anrufe", "kind": "tracking", "items": call_tracking(x)})
+    has_url = any(a.get("url") for _, x in all_sets for a in x.get("ads", []))
+    if has_url:
+        secs.append({"h": "UTM-Parameter und Zuordnung", "kind": "tracking", "items": utm_items(p, bool(web_sets))})
 
     for c in p.get("campaigns", []):
         bud = c.get("daily_budget")
@@ -111,7 +215,13 @@ def plan_sections(p, t):
                 pick("Facebook Page (Facebook-Seite)", ident.get("facebook_page", "TBD")),
             ]
             if s.get("conversion_location") in ("website", "website_and_instant_form"):
-                items.append(pick("Dataset / Pixel + Conversion event", f"{ident.get('dataset', 'TBD')} · Lead", "Lead feuert beim echten Absenden (Danke-Zustand)"))
+                ev = s.get("conversion_event") or ("Purchase" if c.get("objective", "").lower() == "sales" else "Lead")
+                items.append(pick("Dataset (Datensatz)", ident.get("dataset", "TBD")))
+                items.append(pick("Conversion event (Conversion-Ereignis)", ev, "Standard-Event, keine URL-basierte Custom Conversion"))
+            if s.get("conversion_location") == "messaging":
+                items.append(pick("Messaging app", s.get("messaging", {}).get("app", "WhatsApp") + " · " + s.get("messaging", {}).get("number", "TBD")))
+            if s.get("conversion_location") == "profile":
+                items.append(pick("Instagram account", ident.get("instagram", "TBD")))
             items += [
                 item("Dynamic creative", "Off / Aus", copy=False),
                 pick("Attribution setting (Attributionseinstellung)", s.get("attribution"), "Zahlen vor dem 3. März 2026 sind nicht vergleichbar (Klick = nur Link-Klicks)"),
@@ -147,10 +257,24 @@ def plan_sections(p, t):
                 its.append(pick("Call to action", a.get("cta")))
                 if s.get("conversion_location") == "instant_form":
                     its.append(pick("Instant form (Sofortformular)", s.get("instant_form"), "beim ersten Ad neu anlegen (siehe unten), danach auswählen"))
+                cl = s.get("conversion_location")
+                if cl in ("website", "website_and_instant_form"):
+                    its.append(pick("Destination (Ziel)", "Website" if cl == "website" else "Website + Instant form"))
+                if cl == "messaging":
+                    m = s.get("messaging", {})
+                    its.append(pick("Destination (Ziel)", m.get("app", "WhatsApp")))
+                    if m.get("greeting"):
+                        its.append(item("Message template: Greeting (Begrüßung)", m["greeting"]))
+                if cl == "calls":
+                    its.append(item("Phone number (Telefonnummer)", s.get("phone", "TBD")))
+                if cl == "profile":
+                    its.append(pick("Destination (Ziel)", "Instagram profile"))
                 if a.get("url"):
-                    its.append(item("Website URL", a.get("url"), "bei Sofortformularen: Link auf dem Abschluss-Bildschirm"))
+                    its.append(item("Website URL", a.get("url"), "bei Sofortformularen: Link auf dem Abschluss-Bildschirm" if cl == "instant_form" else "Landingpage dieser Anzeige"))
                 if a.get("url_params"):
                     its.append(item("URL parameters (URL-Parameter)", a.get("url_params"), "Tracking → URL parameters"))
+                if cl in ("website", "website_and_instant_form"):
+                    its.append(pick("Tracking: Website events", ident.get("dataset", "TBD"), "Haken bei Website-Events, Datensatz wählen"))
                 off = [ENH.get(e, e) for e in a.get("enhancements_off", [])]
                 if off:
                     its.append(item("Advantage+ creative → aus", " · ".join(off), "nach jedem Duplizieren erneut prüfen", copy=False))
@@ -238,7 +362,7 @@ nav a{font-size:13px;text-decoration:none;color:var(--ink);background:var(--card
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
 section>header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 section>header b{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--acc);border-radius:6px;padding:3px 8px}
-section.campaign>header b{background:#14212B}section.adset>header b{background:#5B48D9}section.ad>header b{background:var(--acc)}section.form>header b{background:#C2571A}section.check>header b{background:var(--ok)}
+section.campaign>header b{background:#14212B}section.adset>header b{background:#5B48D9}section.ad>header b{background:var(--acc)}section.form>header b{background:#C2571A}section.check>header b{background:var(--ok)}section.tracking>header b{background:#0E7C86}
 section>header h2{font-size:18px;margin:0;word-break:break-word}section>header small{color:var(--mute);width:100%}
 .row{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 16px;padding:11px 18px;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
@@ -278,7 +402,7 @@ def to_html(p, secs, t):
             rows.append(f'<div class="row{" cp" if cp else ""}{" pk" if it.get("pick") else ""}"><div class="lab">{e(it["label"].strip())}</div>'
                         f'<div class="val"><div class="v">{e(it["value"])}</div>{btn}</div>{note}</div>')
         sub = f"<small>{e(s['sub'])}</small>" if s.get("sub") else ""
-        tag = {"campaign": t["campaign"], "adset": t["adset"], "ad": t["ad"], "form": "Form", "check": "Check"}[s["kind"]]
+        tag = {"campaign": t["campaign"], "adset": t["adset"], "ad": t["ad"], "form": "Form", "check": "Check", "tracking": "Tracking"}[s["kind"]]
         title = s["h"].split(":", 1)[1].strip() if ":" in s["h"] else s["h"]
         body.append(f'<section id="{sid}" class="{s["kind"]}"><header><b>{e(tag)}</b><h2>{e(title)}</h2>{sub}</header>{"".join(rows)}</section>')
     return (f'<!doctype html><html lang="{e(p.get("language", "de"))}"><head><meta charset="utf-8">'

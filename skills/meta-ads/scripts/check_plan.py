@@ -152,8 +152,30 @@ def check_campaign(c, plan):
         check_adset(s, plan, name)
 
 
+CL_GOALS = {"instant_form": "leads", "website": "leads/sales", "website_and_instant_form": "leads",
+            "messaging": "leads/engagement", "calls": "leads", "profile": "engagement/traffic"}
+
+
 def check_adset(s, plan, cname):
     where = f"{cname} > {s.get('name', '?')}"
+    cl = low(s.get("conversion_location"))
+    plan["_cl"] = cl
+    if cl not in CL_GOALS:
+        ERR.append(f"{where}: conversion_location '{cl}' unknown (use {', '.join(CL_GOALS)})")
+    if cl in ("website", "website_and_instant_form"):
+        trk = plan.get("tracking", {})
+        if not plan.get("identity", {}).get("dataset"):
+            ERR.append(f"{where}: website conversions need identity.dataset (Pixel/dataset name)")
+        if not trk.get("thank_you"):
+            WARN.append(f"{where}: tracking.thank_you missing (where the {s.get('conversion_event') or 'Lead'} event fires)")
+        if not trk.get("cms"):
+            WARN.append(f"{where}: tracking.cms missing (shopify/woocommerce/wordpress/wix/static) for the setup steps")
+    if cl == "messaging" and not s.get("messaging", {}).get("number"):
+        ERR.append(f"{where}: messaging.number missing (WhatsApp number linked to the page)")
+    if cl == "calls" and not s.get("phone"):
+        ERR.append(f"{where}: phone missing for call ads")
+    if cl == "instant_form" and not s.get("instant_form"):
+        ERR.append(f"{where}: instant_form name missing")
     sac = low(plan.get("special_ad_category"))
     if s.get("advantage_audience") is False:
         WARN.append(f"{where}: Advantage+ audience off; only location, min. age, language, exclusions should be hard limits")
@@ -229,11 +251,13 @@ def check_ad(ad, plan, parent):
         ERR.append(f"{where}: CTA button missing")
     elif cta not in CTAS:
         WARN.append(f"{where}: CTA '{ad.get('cta')}' not in the usual Meta button list, check it exists")
-    if not ad.get("url") and low(plan.get("goal")) != "messages":
-        WARN.append(f"{where}: no URL (needed for website ads and instant form ending)")
-    up = ad.get("url_params", "")
-    if "utm_source" not in up or "{{ad.name}}" not in up:
-        WARN.append(f"{where}: URL parameters without utm_source / {{{{ad.name}}}} macro")
+    cl = low(plan.get("_cl"))
+    if cl in ("website", "website_and_instant_form", "instant_form"):
+        if not ad.get("url"):
+            WARN.append(f"{where}: no URL (landing page, or link on the instant form ending screen)")
+        up = ad.get("url_params", "")
+        if "utm_source" not in up or "{{ad.name}}" not in up:
+            WARN.append(f"{where}: URL parameters without utm_source / {{{{ad.name}}}} macro")
     off = set(ad.get("enhancements_off", []))
     missing = REQUIRED_OFF - off
     if missing:

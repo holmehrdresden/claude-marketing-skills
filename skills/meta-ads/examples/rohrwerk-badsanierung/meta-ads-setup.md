@@ -12,8 +12,33 @@ _Bezeichnungen wie im englischen Ads Manager, deutsche Begriffe in Klammern. Met
 - **Tracking:** Für Sofortformulare nicht nötig. Für Website-Leads: Pixel + Conversions API Gateway  
   _Pixel nur nach Einwilligung (CMP), Conversions API mit derselben Event-ID_
 - **Lead-Weiterleitung:** Zapier: Meta Lead Ads → Pipedrive, dazu WhatsApp-Nachricht an Frank und Vertretung  
-  _vor dem Start mit dem Lead Ads Testing Tool testen_
+  _vor dem Start mit einem Testlead prüfen_
 - **Creatives:** alle Dateien aus den Anzeigen unten liegen bereit (4:5 und 9:16)
+
+## Tracking einrichten: Formular-Leads
+
+- **Leads ins CRM:** Zapier: Meta Lead Ads → Pipedrive, dazu WhatsApp-Nachricht an Frank und Vertretung  
+  _Meta speichert Formular-Leads nur 90 Tage_
+- **Testen:** `https://developers.facebook.com/tools/lead-ads-testing`  
+  _Testlead erzeugen, muss im CRM ankommen, Benachrichtigung an die Person, die anruft, und Vertretung_
+- **CRM-Status:** neu → erreicht → qualifiziert → Termin → Auftrag → verloren  
+  _täglich pflegen; ab 2 bis 3 Stufen und täglichem Upload ist 'Conversion leads' möglich_
+**Feld im CRM speichern**
+
+```text
+lead_id, created_time, campaign_name, adset_name, ad_name, Antworten, Einwilligungstext-Version
+```
+
+## UTM-Parameter und Zuordnung
+
+**URL-Parameter (bei jeder Anzeige)**
+
+```text
+utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}
+```  
+  _Anzeige → Tracking → URL parameters. Namen vor dem ersten Veröffentlichen festlegen, spätere Umbenennungen ändern die Werte nicht._
+- **GA4-Kanal:** utm_source=meta · utm_medium=paid_social  
+  _landet in GA4 als 'Paid Social'_
 
 ## Kampagne: Rohrwerk_Leads_Badsanierung_DD25km_2612
 

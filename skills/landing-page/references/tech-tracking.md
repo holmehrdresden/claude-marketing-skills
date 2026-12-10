@@ -24,18 +24,18 @@ Deliver the `dist` folder (index.html, img/, fonts/, legal pages). It runs on an
 
 `form.funnel` posts `FormData` to `data-endpoint` (any form service or the client's own script). Without an endpoint it runs in preview mode (shows the thank-you state, sends nothing). Every external service that receives form data needs a data-processing agreement (Art. 28 GDPR). Facts found: Web3Forms runs from India, stores submissions up to 3 years, US sub-processors (own DPA); Netlify infrastructure "primarily in the US" (forum answer only). Formspree, Formspark, Brevo DPAs not checked. Simplest for German clients: an EU-hosted backend, the client's CRM webhook, or a small PHP mailer on their own webspace. HTTPS always.
 
-Hidden fields added automatically by `lp.js`: `utm_*`, `gclid`, `gbraid`, `wbraid`, `fbclid` (from the first page view of the session), `page`. Honeypot field `website` must stay empty.
+Hidden fields added automatically by `lp.js`: `utm_*`, `gclid`, `gbraid`, `wbraid`, `fbclid` (from the first page view of the session), `page`, `event_id` (new per submit) and `fbp`/`fbc` (from Meta's cookies, only present after consent). Honeypot field `website` must stay empty.
 
 ## Events (dataLayer)
 
 | Event | When |
 |---|---|
 | `lead_form_start` | first answer in a funnel |
-| `lead_submit` | successful submit (once) |
+| `lead_submit` | successful submit (once); carries `event_id`, the same value as the hidden field |
 | `lead_call_click` | click on any `tel:` link (`data-loc` tells where) |
 | `lead_whatsapp_click` | click on a `wa.me` link |
 
-Map them in the client's tag setup **after consent**: Google Ads conversion (+ enhanced conversions if consented), Meta `Lead` with an `event_id` also sent server-side via Conversions API for deduplication. Calls: Google call conversions or a tracking number; count call clicks only as micro-conversions.
+Map them in the client's tag setup **after consent**: Google Ads conversion (+ enhanced conversions if consented), Meta `Lead` with `{eventID: event_id}` from the dataLayer, and the backend/CRM sends the same `event_id` (from the hidden field) plus hashed email/phone and `fbp`/`fbc` via the Conversions API, so Meta deduplicates. The meta-ads skill's setup document lists every step. Calls: Google call conversions or a tracking number; count call clicks only as micro-conversions.
 
 ## Consent banner
 

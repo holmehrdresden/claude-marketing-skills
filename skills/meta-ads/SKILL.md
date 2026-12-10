@@ -57,6 +57,22 @@ Compute before anything else (`references/structure.md`):
 - Instant form (if used): build it from `references/lead-gen.md` (Higher intent, 2–4 multiple-choice questions, close-form exits, privacy link, end screen with call/WhatsApp).
 - Landing page (if conversion location is the website): if the landing-page skill is installed, offer one page per offer built from `meta-plan.json` (hook → H1, key visual → hero, CTA verb → button). The Lead event must fire on real submit via Pixel + CAPI.
 
+### Cases the setup document covers
+
+Set `conversion_location` per ad set and fill the fields of that case in `meta-plan.json`; `build_setup.py` then adds the matching setup and tracking steps automatically (`check_plan.py` errors if a required field is missing).
+
+| Goal | Objective | `conversion_location` | Required fields | Extra sections in the document |
+|---|---|---|---|---|
+| Leads via Meta form | Leads | `instant_form` | `instant_form` + `instant_forms[]` | Formular-Leads (CRM routing, Lead Ads Testing Tool, CRM stages), UTMs for the ending-screen link |
+| Leads via landing page | Leads | `website` | `identity.dataset`, `conversion_event` (Lead/Schedule/SubmitApplication/Contact), `tracking.cms`, `tracking.thank_you`, `tracking.domain` | Pixel + Conversions API step by step (dataset, domain, consent, event code with event_id, CAPI, test events, Core Setup check), UTMs + hidden fields |
+| Both | Leads | `website_and_instant_form` | both of the above | both |
+| Shop sales | Sales | `website` + `conversion_event: Purchase` | as landing page, `tracking.cms` (shopify/woocommerce/…) | Shop events (Purchase with value/currency, funnel events) |
+| WhatsApp chats | Leads or Engagement | `messaging` | `messaging.number`, `greeting`, `questions[]` | WhatsApp setup (number, greeting, quick questions, lead labels) |
+| Calls | Leads | `calls` | `phone`, `call_hours` | Call setup (number, availability, counting real calls) |
+| Followers | Engagement | `profile` | – | – |
+
+Awareness, Traffic for leads and App promotion are not built: they don't fit SMB lead or sales goals (`structure.md` § 2). If a landing page is needed, offer the landing-page skill; its `lp.js` already writes UTMs, `event_id` and `fbp`/`fbc` into hidden fields and pushes `lead_submit` with the same `event_id` for deduplication.
+
 ### 5. Check and deliver
 
 1. Fill `templates/meta-plan.json` and run `python3 scripts/check_plan.py meta-plan.json` until it passes (warnings must be read and either fixed or explained to the user).
