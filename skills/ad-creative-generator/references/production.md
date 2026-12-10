@@ -20,7 +20,7 @@ Principle: **Higgsfield delivers photos, mockups and textures. Never invent cust
 
 1. Create a job: `bash scripts/setup.sh <job> <skill-dir>` (copies `base.css`, installs fonts via npm: Inter, Anton, IBM Plex Mono, Manrope, Caveat, DM Serif Display).
 2. Copy the matching template(s) from `assets/templates/` into the job, put images into `<job>/img/`.
-3. Set the brand in `base.css`: `--accent`, `--ink`, `--text`, optional `--brand-font` (more fonts via `npm i @fontsource/<name>`). Replace the `.hm` wordmark with the brand name or use `<img class="brand-logo" src="img/logo.png">`.
+3. Set the brand in `base.css`: `--accent`, `--ink`, `--text`, optional `--brand-font` (more fonts via `npm i @fontsource/<name>`). Replace the `.hm` wordmark with the brand name or use `<img class="brand-logo" src="img/logo.png">`. Always prefer the client's real logo file (PNG/SVG from the website or the client). Only for fictional examples or when the client has none yet: generate a flat vector logo with Higgsfield ("flat vector logo … exactly this word … pure white background, no mockup"), cut the white to transparent with PIL, crop to the bounding box, and check the spelling letter by letter (umlauts!). On photos put the logo on a small white rounded plate so it stays readable.
 4. Replace the copy. For formats without a template, write new HTML in the same style (1080×1350, absolute positioning; headline 90–160 px, body 34–48 px).
 5. Render: `node scripts/render.js <job>` → `<job>/out/*.png|jpg`. Stories/Reels: `node scripts/render.js <job> 1080 1920` and keep text out of the top ~14 % and bottom ~35 %.
 

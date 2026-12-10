@@ -16,7 +16,7 @@ Builds feed ads (4:5, optionally 9:16 for Stories/Reels) that look like what is 
 - `references/production.md` – Higgsfield prompts, HTML typesetting, rendering, QA checklist.
 - `references/human-copy.md` – removes the AI fingerprint from every line of copy. **Mandatory before delivery.**
 - `assets/templates/` – 57 ready HTML templates, one per format (mapping in `format-library.md`) + `base.css` (brand colours as CSS variables).
-- `examples/` – 5 finished ads for fictional brands as a quality bar, plus `examples/formats/` with a preview of every one of the 57 templates. Show the user previews when they pick formats.
+- `examples/` – 10 finished ads for fictional brands (photos and logos from Higgsfield) as a quality bar, plus `examples/formats/` with a preview of every one of the 57 templates. Show the user previews when they pick formats.
 - `scripts/setup.sh`, `scripts/render.js` – create a job folder, render to PNG/JPG.
 
 ## Requirements

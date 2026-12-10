@@ -34,7 +34,7 @@ What actually stops the scroll on Instagram in 2026 are ads that **don't look li
 
 ## What it creates
 
-Five industries, five formats, one skill. All brands are fictional examples: swap in yours.
+Ten industries, ten formats, one skill. Photos and logos made with Higgsfield, all brands are fictional examples: swap in yours.
 
 <table>
 <tr>
@@ -43,6 +43,13 @@ Five industries, five formats, one skill. All brands are fictional examples: swa
 <td align="center"><img src="skills/ad-creative-generator/examples/3-mofu-physio-myth-fact.jpg" width="180" alt="Physiotherapy Facebook ad in myth vs fact format, created with Claude"><br><sub><b>Physiotherapy</b><br>MOFU · Myth vs fact</sub></td>
 <td align="center"><img src="skills/ad-creative-generator/examples/4-mofu-coffee-comparison.jpg" width="180" alt="Coffee subscription Meta ad in split comparison format, created with Claude"><br><sub><b>Coffee subscription</b><br>MOFU · Split comparison</sub></td>
 <td align="center"><img src="skills/ad-creative-generator/examples/5-bofu-mattress-dont-buy.jpg" width="180" alt="E-commerce mattress ad in don't buy this format, created with Claude"><br><sub><b>Mattress shop</b><br>BOFU · Don't buy this</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="skills/ad-creative-generator/examples/6-bofu-plumber-fixed-price.jpg" width="180" alt="Plumbing Facebook ad with fixed price card, created with Claude"><br><sub><b>Plumber</b><br>BOFU · Fixed-price card · 🇩🇪</sub></td>
+<td align="center"><img src="skills/ad-creative-generator/examples/7-tofu-heatpump-cost-year.jpg" width="180" alt="Heat pump Instagram ad in what-it-costs format, created with Claude"><br><sub><b>Heat pumps</b><br>TOFU · What it costs 2026 · 🇩🇪</sub></td>
+<td align="center"><img src="skills/ad-creative-generator/examples/8-mofu-tax-calc-example.jpg" width="180" alt="Tax app Meta ad with calculation example, created with Claude"><br><sub><b>Tax app</b><br>MOFU · Calculation example · 🇩🇪</sub></td>
+<td align="center"><img src="skills/ad-creative-generator/examples/9-bofu-coffee-deal-tag.jpg" width="180" alt="Coffee e-commerce ad with deal price tag, created with Claude"><br><sub><b>Coffee shop</b><br>BOFU · Deal price tag · 🇩🇪</sub></td>
+<td align="center"><img src="skills/ad-creative-generator/examples/10-mofu-dental-segment-card.jpg" width="180" alt="Dental practice carousel card ad, created with Claude"><br><sub><b>Dental practice</b><br>MOFU · Segment carousel card · 🇩🇪</sub></td>
 </tr>
 </table>
 
