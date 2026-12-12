@@ -68,6 +68,18 @@ Use `assets/baukasten.css` for the code.
 - A slider (01/04 with arrows) appears often (AOK, Buderus, Commerzbank). Use one only with 3+ real messages.
 - A function element in or under the hero (D) works for service businesses.
 
+| **E Task hero: photo plus a booking or search panel** as the main element (form with service chips, vehicle, date, phone) | pitstop "Buche Deinen Service online", Euromaster tyre search, Carglass "Wie können wir Ihnen helfen?", Vonovia search | visitors arrive with a job: workshops, tyres, cleaning, appointments |
+
+**Choose the hero by what the visitor wants to do, not by taste. Never use the same hero type for two clients in a row without a reason.**
+
+| Business | Visitor wants | Hero |
+|---|---|---|
+| Workshop, tyre service, cleaning, glass repair | to book a job now | **E** task hero with a booking panel |
+| Trades with big projects (heating, solar, renovation) | to trust and ask for an on-site visit | **B** photo of the work with a white card, or **A** photo with text |
+| Tax, law, insurance broker, practice | a person they trust | **C** colour block plus people photo |
+| Restaurant, hotel, beauty | to see the place | **A** full-bleed photo with short text, reservation button |
+| B2B, industry | to find their topic | **D** photo plus a link panel |
+
 **Copy:** the headline is the promise or the offer in the brand's voice. The SEO phrase ("Steuerberatung Dresden") goes in the title tag, the subtext and the first section. Wordplay is allowed when it is on brand ("Ho, ho, hohe Zinsen", "Energie für Bude warm").
 
 **For SMB:** variant C or B is safest: a colour block in the brand colour, or a white card, with a real team or customer photo. Pair it with variant D's quick-link bar directly underneath.
@@ -236,6 +248,23 @@ Use `assets/baukasten.css` for the code.
 **For SMB:** a dark footer in the brand colour with 4 columns: about with the logo, services, contact with hours, legal. Plus a pre-footer contact band.
 
 ---
+
+## Industry modules: automotive workshop
+From ATU, pitstop, Bosch Car Service, Euromaster, Vergölst, Point S, Carglass and ADAC (Dec 2026). Code: `.bk-hero-task`, `.bk-deals`, `.bk-services`, `.bk-figures`, `.bk-jobs`, `.bk-location` in `assets/baukasten.css`. Example: `examples/kfz/`.
+
+1. **Task hero with a booking panel.** Service chips (Inspektion, HU/AU, Reifen, Bremsen, Klima, Diagnose), then vehicle and date, then name and phone. Promise a callback time.
+2. **Seasonal offers with fixed prices.** Wintercheck, wheel change, air-con service, with "valid until" and what is included.
+3. **Service grid with line icons and "ab" prices.** This is pitstop's and Bosch's most prominent block.
+4. **"Ihre Herstellergarantie bleibt erhalten".** The biggest doubt about independent workshops. Answer it with conditions (manufacturer specs, OE-quality parts, digital service book) and a careful legal note.
+5. **Reasons:** fixed price before repair, pick-up service, courtesy car, key drop box.
+6. **Proof:** Google rating with count and reviews that name the car, plus Meisterbetrieb, Innung and high-voltage certification.
+7. **Figures band:** founded, staff, lifts, tyre storage places. Real numbers only.
+8. **Team as a group photo**, because a workshop is a crew, **plus a jobs band**, because mechanics are scarce (Vergölst "Werden Sie Teil des Teams").
+9. **Location:** directions, parking, bus stop, opening hours table, key box, payment methods.
+10. **FAQ:** warranty, duration, HU, EV/hybrid, tyre storage cost.
+11. **Pre-footer:** breakdown and towing number.
+
+Not used here on purpose: a split hero, a colour-block hero, a news block (no posts), a price table (offer cards do the job).
 
 ## Recommended page plans
 

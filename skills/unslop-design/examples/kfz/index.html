@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kfz-Werkstatt in Freital für alle Marken: Inspektion, HU, Reifen | Kfz-Technik Hartmann</title>
+<meta name="description" content="Kfz-Technik Hartmann, Meisterbetrieb in Freital seit 1988: Inspektion nach Herstellervorgaben, HU/AU im Haus, Reifen und Einlagerung, Bremsen, Klimaservice. Termin online anfragen.">
+<link rel="canonical" href="https://kfz-hartmann.example/">
+<meta property="og:title" content="Kfz-Technik Hartmann, Freital">
+<meta property="og:description" content="Meisterwerkstatt für alle Marken. Festpreis vor jeder Reparatur.">
+<meta property="og:image" content="https://kfz-hartmann.example/img/hero.jpg">
+<link rel="preload" href="fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Built from the Baukasten + the automotive research (pitstop, Bosch Car Service, Vergölst, Carglass, Euromaster).
+     Hero E "task hero": visitors arrive with a job (inspection, HU, tyres), so the booking panel IS the hero.
+     Corporate design (fictional client): Oswald + Nunito Sans, graphite #1d2024, signal yellow #ffc400 (workshop floor markings). -->
+<link rel="stylesheet" href="../../assets/baukasten.css">
+<style>
+@font-face{font-family:"Oswald";src:url(fonts/oswald-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Oswald";src:url(fonts/oswald-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bk-font-head:"Oswald","Arial Narrow",Arial,sans-serif;
+  --bk-font-text:"Nunito Sans",Arial,sans-serif;
+  --bk-brand:#1d2024; --bk-brand-dark:#131518;
+  --bk-tint:#f3f3f1; --bk-soft:#ffe58a; --bk-warm:#f3f3f1;
+  --bk-action:#ffc400; --bk-action-ink:#1d2024; --bk-accent:#e0a800;
+  --bk-ink:#1d2024; --bk-muted:#555a61; --bk-line:#dadbd7;
+  --bk-radius:2px;
+}
+.bk h1,.bk h2,.bk h3{font-weight:600;text-transform:uppercase;letter-spacing:.01em}
+.bk h1{font-size:clamp(40px,4.6vw,64px);line-height:1}
+.bk h2{font-size:clamp(30px,2.8vw,40px);line-height:1.05}
+.bk h3{font-size:20px}
+.bk-btn{font-weight:700}
+.bk-btn--dark{background:var(--bk-ink);color:#fff}
+.bk-more{color:var(--bk-ink);text-decoration:underline;text-decoration-color:var(--bk-action);text-decoration-thickness:3px;text-underline-offset:5px}
+.bk-stars{color:var(--bk-accent)}
+.bk-checks li::before{color:var(--bk-ink);background:var(--bk-action);width:18px;height:18px;display:grid;place-items:center;font-size:12px;top:3px}
+/* logo */
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .mark{background:var(--bk-action);color:var(--bk-ink);font:700 22px/1 var(--bk-font-head);padding:8px 9px}
+.logo b{display:block;font:600 24px/1 var(--bk-font-head);text-transform:uppercase;letter-spacing:.02em}
+.logo small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--bk-muted);margin-top:3px}
+.logo--inv b{color:#fff}.logo--inv small{color:#aeb2b8}
+/* utility bar dark */
+.bk-util{background:var(--bk-ink);border:0}
+.bk-util a{color:#d7d9dc}
+.bk-util .open{color:#fff}
+.bk-util .open::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ccf6e;margin-right:8px}
+/* section heads with yellow rule */
+.bk-head h2{position:relative;padding-top:14px}
+.bk-head h2::before{content:"";position:absolute;left:0;top:0;width:48px;height:5px;background:var(--bk-action)}
+.bk-head--center h2::before{left:50%;margin-left:-24px}
+/* dark band */
+.band-dark{background:var(--bk-ink);color:#fff}
+.band-dark h2{color:#fff}
+/* garantie split */
+.bk-split .panel{background:var(--bk-tint)}
+.law{font-size:14px;color:var(--bk-muted);margin-top:8px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Kfz-Technik Hartmann","address":{"@type":"PostalAddress","streetAddress":"Dresdner Straße 214","postalCode":"01705","addressLocality":"Freital"},"telephone":"+49 351 6491230","openingHours":["Mo-Fr 07:00-18:00","Sa 08:00-12:00"],"url":"https://kfz-hartmann.example/"}</script>
+</head>
+<body class="bk">
+
+<!-- 01 header: opening status + phone, because people call workshops -->
+<div class="bk-util"><div class="bk-wrap">
+  <span class="open hide">Heute geöffnet bis 18 Uhr</span>
+  <a class="hide" href="#anfahrt">Dresdner Straße 214, Freital</a>
+  <a class="bk-num" href="tel:+493516491230">0351 649 12 30</a>
+</div></div>
+<header class="bk-nav"><div class="bk-wrap">
+  <a class="logo" href="#"><span class="mark">KH</span><span><b>Kfz-Technik Hartmann</b><small>Meisterbetrieb seit 1988</small></span></a>
+  <nav aria-label="Hauptnavigation"><a href="#leistungen">Leistungen</a><a href="#angebote">Angebote</a><a href="#garantie">Garantie</a><a href="#team">Team</a><a href="#anfahrt">Anfahrt</a></nav>
+  <a class="bk-btn" href="#termin">Termin anfragen</a>
+</div></header>
+
+<main>
+<!-- 02 hero E: task hero -->
+<section class="bk-hero-task" id="termin">
+  <img src="img/hero.jpg" width="1340" height="750" alt="Werkstatthalle mit mehreren Hebebühnen, ein Mechaniker prüft den Unterboden eines Autos">
+  <div class="bk-wrap">
+    <div>
+      <h1>Ihre Werkstatt für alle Marken in Freital</h1>
+      <p class="lead">Inspektion nach Herstellervorgaben, HU im Haus, Reifen, Bremsen, Klima. Festpreis vor jeder Reparatur.</p>
+      <div class="facts"><span><span class="bk-stars" aria-hidden="true">★★★★★</span> <b class="bk-num">4,8</b> aus 412 Google-Bewertungen</span><span><b>Meisterbetrieb</b> Kfz-Innung Dresden</span><span><b>Termin</b> meist in 48 Stunden</span></div>
+    </div>
+    <div class="bk-book" id="book">
+      <h2>Termin anfragen</h2>
+      <p style="margin:0;color:var(--bk-muted);font-size:15px">Wir rufen innerhalb von 2 Stunden zurück und bestätigen den Termin.</p>
+      <form id="bookf">
+        <p class="step">1. Was steht an?</p>
+        <div class="bk-chips">
+          <label><input type="checkbox" name="s" value="Inspektion" checked><span>Inspektion</span></label>
+          <label><input type="checkbox" name="s" value="HU/AU"><span>HU/AU</span></label>
+          <label><input type="checkbox" name="s" value="Reifen"><span>Reifenwechsel</span></label>
+          <label><input type="checkbox" name="s" value="Bremsen"><span>Bremsen</span></label>
+          <label><input type="checkbox" name="s" value="Klima"><span>Klimaservice</span></label>
+          <label><input type="checkbox" name="s" value="Diagnose"><span>Warnleuchte / Diagnose</span></label>
+        </div>
+        <p class="step">2. Fahrzeug und Wunschtag</p>
+        <div class="row"><input type="text" name="auto" placeholder="Marke, Modell, Baujahr" aria-label="Marke, Modell, Baujahr"><input type="date" name="tag" aria-label="Wunschtag"></div>
+        <p class="step">3. Wie erreichen wir Sie?</p>
+        <div class="row"><input type="text" name="name" placeholder="Name" aria-label="Name" required autocomplete="name"><input type="tel" name="tel" placeholder="Telefon" aria-label="Telefon" required autocomplete="tel"></div>
+        <button class="bk-btn" type="submit">Termin anfragen</button>
+        <p class="note">Ihre Angaben nutzen wir nur für den Rückruf. <a href="#">Datenschutz</a></p>
+      </form>
+      <div class="ok" role="status"><h2>Danke!</h2><p>Wir rufen Sie heute bis 18 Uhr zurück, samstags bis 12 Uhr. Eilig? <a class="bk-num" href="tel:+493516491230">0351 649 12 30</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06b seasonal offers with fixed prices -->
+<section class="bk-sec bk-sec--tint" id="angebote"><div class="bk-wrap">
+  <div class="bk-head"><h2>Angebote im Winter</h2><p>Festpreise für Pkw bis 3,5 t inklusive Arbeit und Mehrwertsteuer. Teile, die getauscht werden müssen, nennen wir vorher mit Preis.</p></div>
+  <div class="bk-deals">
+    <div class="bk-deal"><img src="img/o-wintercheck.jpg" width="800" height="603" alt="Mechaniker misst die Profiltiefe eines Winterreifens" loading="lazy"><div class="body"><span class="badge">bis 31. Januar</span><h3>Wintercheck</h3><div class="price"><b class="bk-num">29 €</b><small>statt 49 €</small></div><p class="until">Batterie, Reifen, Licht, Frostschutz, Scheibenwischer, Bremsen, 25 Punkte mit Protokoll.</p><a class="bk-btn bk-btn--dark" href="#termin">Termin anfragen</a></div></div>
+    <div class="bk-deal"><img src="img/o-reifen.jpg" width="800" height="603" alt="Reifenmonteur zieht ein Rad mit dem Schlagschrauber an" loading="lazy"><div class="body"><h3>Räderwechsel</h3><div class="price"><b class="bk-num">25 €</b><small>4 Räder</small></div><p class="until">Inklusive Sichtprüfung und Luftdruck. Mit Wuchten 49 €, Einlagerung pro Saison 30 €.</p><a class="bk-btn bk-btn--dark" href="#termin">Termin anfragen</a></div></div>
+    <div class="bk-deal"><img src="img/o-klima.jpg" width="800" height="603" alt="Mechaniker schließt ein Klimaservicegerät am Motorraum an" loading="lazy"><div class="body"><h3>Klimaservice</h3><div class="price"><b class="bk-num">ab 89 €</b><small>je nach Kältemittel</small></div><p class="until">Absaugen, Dichtheit prüfen, neu befüllen, Innenraumfilter auf Wunsch für 25 €.</p><a class="bk-btn bk-btn--dark" href="#termin">Termin anfragen</a></div></div>
+  </div>
+</div></section>
+
+<!-- 03b service grid -->
+<section class="bk-sec" id="leistungen"><div class="bk-wrap">
+  <div class="bk-head"><h2>Leistungen</h2><p>Für alle Marken, auch Hybrid und Elektro. Wenn Sie etwas nicht finden: anrufen, wir machen das vermutlich trotzdem.</p></div>
+  <div class="bk-services">
+    <a href="#termin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18l2-7h8l2 7M9 11V7h6v4"/></svg><b>Inspektion</b><span>Nach Herstellervorgaben, Eintrag ins digitale Serviceheft</span><span class="price">ab 149 €</span></a>
+    <a href="#termin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 12l3 3 5-6"/></svg><b>HU und AU</b><span>Prüfer im Haus, dienstags und donnerstags</span><span class="price">149 € inkl. AU</span></a>
+    <a href="#termin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><b>Reifen und Einlagerung</b><span>Wechsel, Wuchten, 800 Plätze im Reifenlager</span><span class="price">ab 25 €</span></a>
+    <a href="#termin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg><b>Bremsen</b><span>Beläge, Scheiben, Bremsflüssigkeit</span><span class="price">Festpreis nach Prüfung</span></a>
+    <a href="#termin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg><b>Klimaservice</b><span>Alle Kältemittel, Desinfektion</span><span class="price">ab 89 €</span></a>
+    <a href="#termin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M8 10h3M8 14h8"/></svg><b>Diagnose</b><span>Warnleuchte an? Fehlerspeicher auslesen und erklären</span><span class="price">39 €</span></a>
+    <a href="#termin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><b>Hybrid und Elektro</b><span>Hochvolt-geschulte Mechaniker, Batteriecheck</span><span class="price">nach Aufwand</span></a>
+    <a href="#termin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l4-6h10l4 6v3H3z"/><path d="M7 18v2M17 18v2"/></svg><b>Unfallinstandsetzung</b><span>Abwicklung mit Ihrer Versicherung</span><span class="price">Gutachten auf Wunsch</span></a>
+  </div>
+</div></section>
+
+<!-- 05 split: the independent-workshop question -->
+<section class="bk-split" id="garantie">
+  <img src="img/garantie.jpg" width="800" height="603" alt="Meister zeigt einer Kundin die Auswertung des Diagnosegeräts an ihrem Hybridauto" loading="lazy">
+  <div class="panel">
+    <h2>Ihre Herstellergarantie bleibt erhalten</h2>
+    <p style="margin-top:16px">Auch in der Garantiezeit dürfen Sie Inspektionen in einer freien Werkstatt machen lassen. Wichtig ist, dass nach Herstellervorgaben gearbeitet wird und Teile in Erstausrüsterqualität verbaut werden. Genau so arbeiten wir.</p>
+    <ul class="bk-checks"><li>Wartung nach Herstellerplan, mit Nachweis</li><li>Eintrag ins digitale Serviceheft</li><li>Originalteile oder gleichwertige Teile, auf Wunsch nur Original</li></ul>
+    <p class="law">Grundlage ist die EU-Gruppenfreistellungsverordnung für Kfz. Kulanzregelungen einzelner Hersteller können abweichen, wir prüfen das vorher für Ihr Modell.</p>
+    <div style="margin-top:14px"><a class="bk-btn bk-btn--dark" href="#termin">Inspektion anfragen</a></div>
+  </div>
+</section>
+
+<!-- 09 promises / reasons -->
+<section class="bk-sec"><div class="bk-wrap">
+  <div class="bk-head bk-head--center"><h2>Darum kommen Kunden zu uns</h2></div>
+  <div class="bk-promises">
+    <div class="bk-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><b>Festpreis vor der Reparatur</b><p>Wir rufen an, bevor wir etwas machen, das nicht besprochen ist.</p></div>
+    <div class="bk-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16l3-6h9l3 6M5 16h16v3H3z"/></svg><b>Hol- und Bringservice</b><p>In Freital und Dresden-West kostenlos ab einer Inspektion.</p></div>
+    <div class="bk-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="9" width="14" height="8" rx="1"/><path d="M8 9l2-3h4l2 3"/></svg><b>Ersatzwagen</b><p>Drei Leihwagen, ab 15 € pro Tag. Bitte bei der Anfrage angeben.</p></div>
+    <div class="bk-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Schlüsselbox</b><p>Auto abends abstellen, Schlüssel einwerfen, morgen früh ist es dran.</p></div>
+  </div>
+</div></section>
+
+<!-- 08 proof -->
+<section class="bk-sec bk-sec--tint"><div class="bk-wrap">
+  <div class="bk-head"><h2>Was Kunden schreiben</h2></div>
+  <div class="bk-proof">
+    <div class="bk-score"><b class="bk-num">4,8</b><span class="bk-stars" aria-hidden="true">★★★★★</span><p class="src">412 Bewertungen auf Google, Stand 12/2026</p><a class="bk-more" href="#">Alle Bewertungen auf Google</a></div>
+    <div class="bk-reviews">
+      <figure class="bk-review" style="margin:0"><span class="bk-stars" aria-hidden="true">★★★★★</span><p>Beim Vertragshändler sollten es 1.400 € für die Bremsen sein. Hier 690 €, mit Originalteilen und Erklärung, warum hinten noch nichts gemacht werden muss.</p><footer>Jens P., VW Passat, Nov. 2026</footer></figure>
+      <figure class="bk-review" style="margin:0"><span class="bk-stars" aria-hidden="true">★★★★★</span><p>Abends Schlüssel in die Box, mittags kam der Anruf mit dem Preis, um vier war das Auto fertig. So muss das.</p><footer>Katrin S., Skoda Octavia, Okt. 2026</footer></figure>
+      <figure class="bk-review" style="margin:0"><span class="bk-stars" aria-hidden="true">★★★★☆</span><p>Termin musste einmal verschoben werden, weil ein Teil nicht kam. Dafür gab es den Leihwagen ohne Aufpreis.</p><footer>Ahmet Y., Toyota Yaris Hybrid, Sep. 2026</footer></figure>
+    </div>
+  </div>
+  <div class="bk-seals"><span><b>Meisterbetrieb</b>Handwerkskammer Dresden</span><span><b>Innungsbetrieb</b>Kfz-Innung Dresden</span><span><b>Hochvolt-Fachbetrieb</b>3 geschulte Mechaniker</span><span><b>Ausbildungsbetrieb</b>seit 1991</span></div>
+  <p class="bk-fine" style="text-align:left">Die Bewertungen stammen aus unserem Google-Unternehmensprofil. Wir prüfen nicht, ob die Verfasser tatsächlich Kunden sind (§ 5b Abs. 3 UWG). Fiktive Beispielbewertungen.</p>
+</div></section>
+
+<!-- 08b figures -->
+<section class="bk-sec band-dark" style="padding:64px 0"><div class="bk-wrap">
+  <div class="bk-figures">
+    <div><b class="bk-num">1988</b><span>gegründet von Klaus Hartmann, heute führt sein Sohn Tobias</span></div>
+    <div><b class="bk-num">12</b><span>Mitarbeitende, davon 3 Meister und 2 Azubis</span></div>
+    <div><b class="bk-num">6</b><span>Hebebühnen und eine eigene HU-Prüfspur</span></div>
+    <div><b class="bk-num">800</b><span>Reifensätze im Lager, beschriftet und versichert</span></div>
+  </div>
+</div></section>
+
+<!-- 10 team (group photo, not portraits: a workshop is a crew) -->
+<section class="bk-sec" id="team"><div class="bk-wrap">
+  <div class="bk-head"><h2>Das Team</h2><p>Tobias Hartmann, Kfz-Technikermeister, führt den Betrieb seit 2015 in zweiter Generation. Am Telefon und am Tresen: Doreen Krüger.</p></div>
+  <img src="img/team.jpg" width="1340" height="750" alt="Das Team von Kfz-Technik Hartmann vor einer Hebebühne in der Werkstatt" loading="lazy" style="width:100%;aspect-ratio:21/9;object-fit:cover">
+</div></section>
+
+<!-- 10b jobs band -->
+<section class="bk-jobs">
+  <img src="img/ausbildung.jpg" width="800" height="603" alt="Meister zeigt einem Auszubildenden die Bremsscheibe eines Autos auf der Hebebühne" loading="lazy">
+  <div class="panel">
+    <h2>Wir suchen Verstärkung</h2>
+    <p style="margin-top:14px;color:#d7d9dc">Kfz-Mechatroniker (m/w/d) in Vollzeit und einen Ausbildungsplatz ab August 2027.</p>
+    <ul><li>Feste Arbeitszeiten, samstags nur jede dritte Woche</li><li>Hochvolt-Schulung bezahlt</li><li>Eigenes Werkzeug gestellt</li></ul>
+    <div><a class="bk-btn" href="#">Zu den Stellen</a></div>
+  </div>
+</section>
+
+<!-- 12b location + hours + payment -->
+<section class="bk-sec" id="anfahrt"><div class="bk-wrap bk-location">
+  <img src="img/werkstatt.jpg" width="800" height="603" alt="Werkstattgebäude mit drei Rolltoren und gelber Schlüsselbox am Eingang" loading="lazy">
+  <div>
+    <div class="bk-head" style="margin-bottom:8px"><h2>Anfahrt und Öffnungszeiten</h2></div>
+    <p><b>Dresdner Straße 214, 01705 Freital</b><br>Direkt an der B 173, Kundenparkplätze am Haus. Bus 66, Haltestelle Freital-Potschappel.</p>
+    <table class="bk-hours bk-num">
+      <tr><td>Montag bis Freitag</td><td>7–18 Uhr</td></tr>
+      <tr><td>Samstag</td><td>8–12 Uhr</td></tr>
+      <tr><td>Schlüsselbox</td><td>rund um die Uhr</td></tr>
+    </table>
+    <a class="bk-btn bk-btn--dark" href="#">Route planen</a> <a class="bk-btn bk-btn--out" style="color:var(--bk-ink)" href="tel:+493516491230">0351 649 12 30</a>
+    <p style="margin:22px 0 4px;font-weight:700">Bezahlen</p>
+    <div class="bk-pay"><span>Girocard</span><span>Kreditkarte</span><span>Bar</span><span>Rechnung für Firmenkunden</span><span>Ratenzahlung ab 500 €</span></div>
+  </div>
+</div></section>
+
+<!-- 13 faq -->
+<section class="bk-sec bk-sec--tint"><div class="bk-wrap">
+  <div class="bk-head bk-head--center"><h2>Häufige Fragen</h2></div>
+  <div class="bk-faq">
+    <details open><summary>Verliere ich die Garantie, wenn ich nicht zum Vertragshändler gehe?</summary><p>Nein. Solange nach Herstellervorgaben gewartet wird und passende Teile verbaut werden, bleibt die Herstellergarantie erhalten. Wir dokumentieren jede Wartung im digitalen Serviceheft.</p></details>
+    <details><summary>Wie lange dauert eine Inspektion?</summary><p>Meist zwei bis vier Stunden. Wenn Sie morgens bringen, ist das Auto in der Regel am Nachmittag fertig.</p></details>
+    <details><summary>Muss ich für die HU einen eigenen Termin machen?</summary><p>Nein. Der Prüfer ist dienstags und donnerstags im Haus. Wir verbinden die HU gern mit der Inspektion, dann fahren Sie nur einmal.</p></details>
+    <details><summary>Arbeiten Sie auch an Elektro- und Hybridautos?</summary><p>Ja. Drei Mechaniker sind für Hochvolt-Systeme geschult. Wartung, Bremsen, Reifen und Klima machen wir bei allen Antrieben.</p></details>
+    <details><summary>Was kostet die Reifeneinlagerung?</summary><p>30 € pro Saison für vier Räder, inklusive Reinigung, Prüfung und Versicherung.</p></details>
+  </div>
+</div></section>
+</main>
+
+<!-- 14 pre-footer + footer -->
+<div class="bk-prefoot" style="background:var(--bk-action);color:var(--bk-ink)"><div class="bk-wrap">
+  <b style="font:600 26px var(--bk-font-head);text-transform:uppercase">Liegen geblieben?</b>
+  <span>Abschleppdienst über unseren Partner, Mo–Sa: <a class="bk-num" style="color:var(--bk-ink)" href="tel:+493516491230">0351 649 12 30</a></span>
+  <a class="bk-btn bk-btn--dark" href="tel:+493516491230">Jetzt anrufen</a>
+</div></div>
+<footer class="bk-foot" style="background:var(--bk-brand-dark)"><div class="bk-wrap">
+  <div class="cols">
+    <div><a class="logo logo--inv" href="#"><span class="mark">KH</span><span><b>Kfz-Technik Hartmann</b><small>Meisterbetrieb seit 1988</small></span></a></div>
+    <div><b>Leistungen</b><ul><li><a href="#">Inspektion</a></li><li><a href="#">HU und AU</a></li><li><a href="#">Reifen</a></li><li><a href="#">Bremsen</a></li><li><a href="#">Klimaservice</a></li><li><a href="#">Hybrid und Elektro</a></li></ul></div>
+    <div><b>Werkstatt</b><ul><li><a href="#">Team</a></li><li><a href="#">Angebote</a></li><li><a href="#">Jobs</a></li><li><a href="#">Ausbildung</a></li></ul></div>
+    <div><b>Öffnungszeiten</b><span class="bk-num">Mo–Fr 7–18 Uhr<br>Sa 8–12 Uhr</span></div>
+    <div><b>Kontakt</b>Dresdner Straße 214<br>01705 Freital<br><a class="bk-num" href="tel:+493516491230">0351 649 12 30</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Kfz-Technik Hartmann GmbH (fiktives Beispiel, Fotos mit KI erzeugt als Platzhalter)</span><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a><a href="#">AGB Werkstatt</a></div>
+</div></footer>
+
+<script>
+document.getElementById('bookf').addEventListener('submit',function(e){e.preventDefault();if(!this.checkValidity()){this.reportValidity();return}document.getElementById('book').classList.add('sent')});
+</script>
+</body>
+</html>

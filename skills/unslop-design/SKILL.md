@@ -33,6 +33,7 @@ See `examples/before-after.jpg`, which shows four stages of the same tax advisor
   - prints the slop score
 - `scripts/audit_render.js`: the Playwright part.
 - `examples/heizung/`: a heating installer site (Krause Wärmetechnik, fictional) built step by step only from the Baukasten: hero B, quick access, service cards, splits, promises, proof, project stories, suitability check, team, image band, FAQ, contact, emergency pre-footer. The corporate design is trade-like (Barlow Semi Condensed, blue + signal orange).
+- `examples/kfz/` — Kfz-Werkstatt (fictional): task hero E with booking panel, offers, service grid, warranty block, jobs band, hours. Shows how to choose different sections per industry.
 - `examples/steuerkanzlei/`: `before.html` (draft), `after-v1.html` (tells removed, still AI), `after.html` (material first), with screenshots. `examples/research/` holds the contact sheets of the 19 compared sites.
 
 ## Workflow

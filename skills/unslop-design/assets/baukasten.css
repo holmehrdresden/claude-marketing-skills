@@ -235,3 +235,88 @@
   .bk-band{min-height:440px}
 }
 @media (prefers-reduced-motion:reduce){.bk *{transition:none!important}}
+
+/* ======================================================================
+   Additions from the trade/automotive research (pitstop, Bosch Car Service, Vergölst, Carglass, Euromaster)
+   ====================================================================== */
+
+/* ---------- 02 hero E: task hero (photo + booking panel). For businesses where visitors arrive with a task:
+   workshops, tyre services, cleaning, appointments. The panel is a real form, not decoration. ---------- */
+.bk-hero-task{position:relative;background:#111;color:#fff;overflow:hidden}
+.bk-hero-task > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.bk-hero-task .bk-wrap{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:64px}
+.bk-hero-task h1{color:#fff;max-width:13ch}
+.bk-hero-task h1{margin-bottom:22px}
+.bk-hero-task .lead{font-size:19px;color:rgba(255,255,255,.9);max-width:40ch;margin:0 0 26px}
+.bk-hero-task .facts{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;color:rgba(255,255,255,.9)}
+.bk-hero-task .facts b{color:#fff}
+.bk-book{background:#fff;color:var(--bk-ink);padding:28px;border-top:6px solid var(--bk-action)}
+.bk-book h2{font-size:26px;margin-bottom:4px}
+.bk-book .step{font-size:14px;font-weight:700;margin:18px 0 8px}
+.bk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bk-chips label{cursor:pointer}
+.bk-chips input{position:absolute;opacity:0;pointer-events:none}
+.bk-chips span{display:inline-block;border:1.5px solid var(--bk-line);padding:9px 12px;font-size:15px;font-weight:600;border-radius:var(--bk-radius)}
+.bk-chips input:checked + span{border-color:var(--bk-ink);background:var(--bk-ink);color:#fff}
+.bk-chips input:focus-visible + span{outline:3px solid var(--bk-accent);outline-offset:2px}
+.bk-book .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk-book input[type=text],.bk-book input[type=date],.bk-book input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #b9bdc4;border-radius:var(--bk-radius)}
+.bk-book .bk-btn{width:100%;margin-top:16px;text-align:center}
+.bk-book .note{font-size:13px;color:var(--bk-muted);margin:10px 0 0}
+.bk-book .ok{display:none}
+.bk-book.sent form{display:none}
+.bk-book.sent .ok{display:block}
+
+/* ---------- 03b service grid with line icons (pitstop "Buche Deinen Service", Bosch "Welche Reparatur steht an?") ---------- */
+.bk-services{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--bk-line);border-left:1px solid var(--bk-line)}
+.bk-services a{display:flex;flex-direction:column;gap:10px;padding:24px 22px;border-right:1px solid var(--bk-line);border-bottom:1px solid var(--bk-line);text-decoration:none;background:#fff}
+.bk-services a:hover{background:var(--bk-tint)}
+.bk-services svg{width:34px;height:34px;stroke:var(--bk-ink);fill:none;stroke-width:1.6}
+.bk-services b{font-size:18px}
+.bk-services span{font-size:15px;color:var(--bk-muted)}
+.bk-services .price{font-weight:700;color:var(--bk-ink)}
+
+/* ---------- 06b seasonal offers with fixed prices (Vergölst highlights, Bosch campaign) ---------- */
+.bk-deals{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bk-deal{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bk-line)}
+.bk-deal img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.bk-deal .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.bk-deal .price{display:flex;align-items:baseline;gap:8px;margin:10px 0}
+.bk-deal .price b{font:700 38px/1 var(--bk-font-head)}
+.bk-deal .price small{color:var(--bk-muted)}
+.bk-deal .until{font-size:14px;color:var(--bk-muted);margin-bottom:16px}
+.bk-deal .bk-btn{margin-top:auto;align-self:flex-start}
+.bk-deal .badge{align-self:flex-start;background:var(--bk-action);color:var(--bk-action-ink);font-weight:700;font-size:13px;padding:4px 10px;margin-bottom:8px}
+
+/* ---------- 08b figures band (pitstop Zahlen, Carglass in Zahlen) – only real figures ---------- */
+.bk-figures{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.bk-figures div{padding:8px 24px;border-left:3px solid var(--bk-action)}
+.bk-figures b{display:block;font:700 44px/1.05 var(--bk-font-head)}
+.bk-figures span{font-size:15px;opacity:.85}
+
+/* ---------- 12b location: hours + directions (Carglass "Ihr kurzer Weg zu uns") ---------- */
+.bk-location{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.bk-location img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.bk-hours{width:100%;border-collapse:collapse;font-size:16px;margin:16px 0 20px}
+.bk-hours td{padding:9px 0;border-bottom:1px solid var(--bk-line)}
+.bk-hours td:last-child{text-align:right}
+.bk-hours tr.today td{font-weight:700}
+.bk-pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bk-pay span{border:1px solid var(--bk-line);padding:6px 10px;font-size:14px;font-weight:600;background:#fff}
+
+/* ---------- 10b jobs band (Vergölst "Werden Sie Teil des Teams!") ---------- */
+.bk-jobs{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--bk-ink);color:#fff}
+.bk-jobs img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.bk-jobs .panel{padding:56px clamp(28px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
+.bk-jobs h2{color:#fff}
+.bk-jobs ul{margin:14px 0 22px;padding-left:20px}
+
+@media (max-width:980px){
+  .bk-hero-task .bk-wrap{grid-template-columns:1fr;gap:28px;padding-top:40px;padding-bottom:0}
+  .bk-hero-task .bk-book{margin:0 calc(var(--bk-gut) * -1)}
+  .bk-services{grid-template-columns:1fr 1fr}
+  .bk-deals{grid-template-columns:1fr}
+  .bk-figures{grid-template-columns:1fr 1fr;gap:24px 0}
+  .bk-location,.bk-jobs{grid-template-columns:1fr}
+  .bk-jobs img{min-height:240px;height:260px}
+}
