@@ -63,7 +63,7 @@
 /* mini funnel form inside a split panel */
 .check{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .check label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
-.check select,.check input{width:100%;font:inherit;padding:12px 12px;border:1px solid #b8c2d0;border-radius:var(--bk-radius);background:#fff}
+.check select,.check input{width:100%;font:inherit;padding:12px 12px;border:0;border-bottom:1px solid #8a8f96;border-radius:0;background:#eef0f2}
 .check .full{grid-column:1/-1}
 .check .res{display:none;grid-column:1/-1;background:#fff;border-left:4px solid var(--bk-action);padding:14px 16px}
 .check.done .res{display:block}
@@ -76,14 +76,10 @@
 <body class="bk">
 
 <!-- 01 header -->
-<div class="bk-util"><div class="bk-wrap">
-  <a class="hide" href="#kontakt">Meißner Straße 112, Radebeul</a>
-  <a class="hide" href="#kontakt">Mo–Fr 7–17 Uhr</a>
-  <a class="sos bk-num" href="tel:+493518301949">Notdienst 0351 830 19 49</a>
-</div></div>
 <header class="bk-nav"><div class="bk-wrap">
   <a class="logo" href="#"><b>KRAUSE</b><small>Wärmetechnik</small></a>
   <nav aria-label="Hauptnavigation"><a href="#leistungen">Leistungen</a><a href="#foerderung">Förderung</a><a href="#projekte">Projekte</a><a href="#team">Über uns</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="tel bk-num" href="tel:+493518301949">Notdienst 0351 830 19 49<small>Mo–Fr 7–17 Uhr</small></a>
   <a class="bk-btn" href="#kontakt">Vor-Ort-Termin</a>
 </div></header>
 

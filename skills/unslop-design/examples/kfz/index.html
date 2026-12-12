@@ -9,30 +9,27 @@
 <meta property="og:title" content="Kfz-Technik Hartmann, Freital">
 <meta property="og:description" content="Meisterwerkstatt für alle Marken. Festpreis vor jeder Reparatur.">
 <meta property="og:image" content="https://kfz-hartmann.example/img/hero.jpg">
-<link rel="preload" href="fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mona-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Built from the Baukasten + the automotive research (pitstop, Bosch Car Service, Vergölst, Carglass, Euromaster).
      Hero E "task hero": visitors arrive with a job (inspection, HU, tyres), so the booking panel IS the hero.
-     Corporate design (fictional client): Oswald + Nunito Sans, graphite #1d2024, signal yellow #ffc400 (workshop floor markings). -->
+     Corporate design (fictional client): Mona Sans only, sentence case (big brands use one house family, none set headings in caps), graphite #1d2024, signal yellow #ffc400 (workshop floor markings). -->
 <link rel="stylesheet" href="../../assets/baukasten.css">
 <style>
-@font-face{font-family:"Oswald";src:url(fonts/oswald-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Oswald";src:url(fonts/oswald-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(fonts/mona-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(fonts/mona-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(fonts/mona-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
-  --bk-font-head:"Oswald","Arial Narrow",Arial,sans-serif;
-  --bk-font-text:"Nunito Sans",Arial,sans-serif;
+  --bk-font-head:"Mona Sans",Arial,sans-serif;
+  --bk-font-text:"Mona Sans",Arial,sans-serif;
   --bk-brand:#1d2024; --bk-brand-dark:#131518;
   --bk-tint:#f3f3f1; --bk-soft:#ffe58a; --bk-warm:#f3f3f1;
   --bk-action:#ffc400; --bk-action-ink:#1d2024; --bk-accent:#e0a800;
   --bk-ink:#1d2024; --bk-muted:#555a61; --bk-line:#dadbd7;
   --bk-radius:2px;
 }
-.bk h1,.bk h2,.bk h3{font-weight:600;text-transform:uppercase;letter-spacing:.01em}
-.bk h1{font-size:clamp(40px,4.6vw,64px);line-height:1}
-.bk h2{font-size:clamp(30px,2.8vw,40px);line-height:1.05}
+.bk h1,.bk h2,.bk h3{font-weight:700;letter-spacing:-.015em}
+.bk h1{font-size:clamp(38px,4.2vw,58px);line-height:1.05}
+.bk h2{font-size:clamp(28px,2.6vw,38px);line-height:1.12}
 .bk h3{font-size:20px}
 .bk-btn{font-weight:700}
 .bk-btn--dark{background:var(--bk-ink);color:#fff}
@@ -42,18 +39,9 @@
 /* logo */
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo .mark{background:var(--bk-action);color:var(--bk-ink);font:700 22px/1 var(--bk-font-head);padding:8px 9px}
-.logo b{display:block;font:600 24px/1 var(--bk-font-head);text-transform:uppercase;letter-spacing:.02em}
-.logo small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--bk-muted);margin-top:3px}
+.logo b{display:block;font:700 21px/1.1 var(--bk-font-head);letter-spacing:-.01em}
+.logo small{display:block;font-size:13px;color:var(--bk-muted);margin-top:2px}
 .logo--inv b{color:#fff}.logo--inv small{color:#aeb2b8}
-/* utility bar dark */
-.bk-util{background:var(--bk-ink);border:0}
-.bk-util a{color:#d7d9dc}
-.bk-util .open{color:#fff}
-.bk-util .open::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ccf6e;margin-right:8px}
-/* section heads with yellow rule */
-.bk-head h2{position:relative;padding-top:14px}
-.bk-head h2::before{content:"";position:absolute;left:0;top:0;width:48px;height:5px;background:var(--bk-action)}
-.bk-head--center h2::before{left:50%;margin-left:-24px}
 /* dark band */
 .band-dark{background:var(--bk-ink);color:#fff}
 .band-dark h2{color:#fff}
@@ -65,15 +53,11 @@
 </head>
 <body class="bk">
 
-<!-- 01 header: opening status + phone, because people call workshops -->
-<div class="bk-util"><div class="bk-wrap">
-  <span class="open hide">Heute geöffnet bis 18 Uhr</span>
-  <a class="hide" href="#anfahrt">Dresdner Straße 214, Freital</a>
-  <a class="bk-num" href="tel:+493516491230">0351 649 12 30</a>
-</div></div>
+<!-- 01 header: phone and today's hours in the nav, no bar above it -->
 <header class="bk-nav"><div class="bk-wrap">
   <a class="logo" href="#"><span class="mark">KH</span><span><b>Kfz-Technik Hartmann</b><small>Meisterbetrieb seit 1988</small></span></a>
   <nav aria-label="Hauptnavigation"><a href="#leistungen">Leistungen</a><a href="#angebote">Angebote</a><a href="#garantie">Garantie</a><a href="#team">Team</a><a href="#anfahrt">Anfahrt</a></nav>
+  <a class="tel bk-num" href="tel:+493516491230">0351 649 12 30<small>Heute bis 18 Uhr geöffnet</small></a>
   <a class="bk-btn" href="#termin">Termin anfragen</a>
 </div></header>
 
@@ -234,7 +218,7 @@
 
 <!-- 14 pre-footer + footer -->
 <div class="bk-prefoot" style="background:var(--bk-action);color:var(--bk-ink)"><div class="bk-wrap">
-  <b style="font:600 26px var(--bk-font-head);text-transform:uppercase">Liegen geblieben?</b>
+  <b style="font:700 26px var(--bk-font-head)">Liegen geblieben?</b>
   <span>Abschleppdienst über unseren Partner, Mo–Sa: <a class="bk-num" style="color:var(--bk-ink)" href="tel:+493516491230">0351 649 12 30</a></span>
   <a class="bk-btn bk-btn--dark" href="tel:+493516491230">Jetzt anrufen</a>
 </div></div>

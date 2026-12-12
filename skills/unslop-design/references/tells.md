@@ -88,6 +88,11 @@ See `what-good-looks-like.md`. In short, for SMB websites the strongest slop sig
 | 52 | **No people** on a service business site | H | a service without faces reads as empty or generated | team, consultation, customers at work |
 | 53 | **Moody or film-look photos** by default | M | looked generated in review | bright, natural, corporate daylight photos |
 
+| 54 | **Announcement bar above the nav** (dark strip with "Heute geöffnet", green dot, address, phone) | H | rejected in review; no trade/workshop site in the Dec 2026 measurement had one | phone + hours in the nav row |
+| 55 | **Outlined cards and fields** (1 px grey frame around every card, chip, input, payment badge) | H | rejected in review; < 4 % of measured cards had a border | no border: background change, fill, or whitespace; inputs filled grey with bottom line |
+| 56 | **Generator display type**: Oswald/Bebas/Anton in capitals, or Inter/Space Grotesk/DM Sans/Poppins/Montserrat/Playfair | H | rejected in review; no measured brand sets headings in capitals | client CD typeface, else one characterful free family in sentence case |
+| 57 | **Accent bar above headings** (short coloured line) | M | decoration without function | nothing; the heading is enough |
+
 ## The template itself (second wave, "clean AI")
 
 Removing tells 1–40 from a generated page gives a tidy page that still reads as AI. Our first steuerkanzlei "after" scored 0 and looked generated anyway. The reason is the skeleton, not the decoration. In our live comparison of 10 Show HN sites (Dec 2026) and 9 studio/brand sites, the clearest differences were these (see `human-vs-ai.md`):

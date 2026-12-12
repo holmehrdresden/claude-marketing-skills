@@ -70,6 +70,13 @@ const { chromium } = require('playwright');
     // 6. SaaS card kit: rounded blocks with soft shadow
     const clickable = el => el.closest('a,button,label,form,summary') || el.querySelector('input,select,textarea');
     out.card_kit = [...document.querySelectorAll('body *')].filter(el => { const c = getComputedStyle(el), r = el.getBoundingClientRect(); return !clickable(el) && r.width > 150 && r.height > 100 && px(c.borderTopLeftRadius) >= 12 && c.boxShadow !== 'none'; }).length;
+    out.caps_heads = [...document.querySelectorAll('h1,h2,h3')].filter(h => getComputedStyle(h).textTransform === 'uppercase' && h.getBoundingClientRect().width > 0).length;
+    const visBorder = c => ['Top','Right','Bottom','Left'].filter(s => px(c['border'+s+'Width']) > 0 && c['border'+s+'Style'] !== 'none' && !/rgba\(.*,\s*0\)$/.test(c['border'+s+'Color'])).length;
+    out.bordered_cards = [...document.querySelectorAll('body *')].filter(el => { const c = getComputedStyle(el), r = el.getBoundingClientRect();
+      if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return r.width > 0 && visBorder(c) >= 3;
+      return r.width > 120 && r.width < 700 && r.height > 60 && r.height < 800 && visBorder(c) >= 3 && el.querySelector('img,h2,h3,h4,b,strong,svg'); }).length;
+    const topEl = [...document.querySelectorAll('body *')].find(el => { const r = el.getBoundingClientRect(); return r.top >= -1 && r.top <= 2 && r.height >= 22 && r.height <= 50 && r.width > innerWidth * .9 && el.innerText.trim() && !el.querySelector('nav') && !el.closest('header,nav'); });
+    out.top_bar = topEl ? topEl.innerText.trim().replace(/\s+/g, ' ').slice(0, 80) : null;
 
     // 7. type stack of headings and body
     const fam = el => el ? getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim() : '';

@@ -239,6 +239,16 @@ def render_audit(path):
         hit(51, "Too short / too empty", "H", f"{imgs} large images, page {height/900:.1f} screens high (website: aim for 10–14 sections and one or more photos each; use --landing for ads landing pages)")
     if data.get("card_kit", 0) >= 3:
         hit(42, "SaaS card kit (rounded blocks with soft shadow)", "H", f"{data['card_kit']} blocks with radius ≥ 12 px and a shadow")
+    gen_fonts = re.compile(r"^(oswald|bebas neue|anton|archivo black|barlow condensed|space grotesk|dm sans|plus jakarta sans|poppins|montserrat|playfair display|fraunces|instrument serif|geist)", re.I)
+    gf = [f for f in data.get("fonts", []) if gen_fonts.match(f)]
+    if gf:
+        hit(56, "Generator display type", "H", ", ".join(gf) + " (only fine if it is the client's CD typeface; say so)")
+    if data.get("caps_heads"):
+        hit(56, "Headings in capitals", "M", f"{data['caps_heads']} headings with text-transform: uppercase; no measured brand does this")
+    if data.get("bordered_cards", 0) >= 3:
+        hit(55, "Outlined cards / fields", "H", f"{data['bordered_cards']} card-like blocks or inputs with a visible border; measured brands: < 4 %")
+    if data.get("top_bar"):
+        hit(54, "Announcement bar above the nav", "H", data["top_bar"])
     default_fonts = re.compile(r"^(system-ui|-apple-system|blinkmacsystemfont|segoe ui|roboto|inter|geist|instrument (sans|serif)|source serif|space grotesk|fraunces|dm sans|dm serif|plus jakarta sans|manrope|ui-sans-serif|helvetica neue|arial)", re.I)
     fonts = data.get("fonts", [])
     if fonts and all(default_fonts.match(f) for f in fonts):

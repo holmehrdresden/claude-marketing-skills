@@ -48,7 +48,7 @@ Use `assets/baukasten.css` for the code.
 - Name nav items with nouns ("Leistungen", "Preise", "Über uns", "Kontakt"). No verbs, no "Lösungen".
 - Phone number in the utility row, clickable.
 
-**For SMB:** a utility row with address, hours, phone and portal/login if one exists. A main row with logo, 4–5 items and one CTA. Sticky main row on scroll; on mobile show phone and CTA only.
+**For SMB:** no bar above the navigation. Phone number and today's hours go into the main row, next to the one CTA (`.tel` in `.bk-nav`). A dark announcement bar with "Heute geöffnet bis …", a green dot and the address is a template pattern: it appeared on all three of our first examples and was rejected as AI. Measured Dec 2026 on 30 sites: no workshop or trade site had one. 6 had a top bar, and only big multi-brand sites used it for meta links (ADAC, dm, Barmer, DEKRA) or a promotion (Euromaster). Sticky main row on scroll; on mobile show logo and CTA only.
 
 ## 02 Hero
 **Seen (sheets 02-hero-a/b): four variants. None puts the photo in a small box next to the text.**
@@ -248,6 +248,33 @@ Use `assets/baukasten.css` for the code.
 **For SMB:** a dark footer in the brand colour with 4 columns: about with the logo, services, contact with hours, legal. Plus a pre-footer contact band.
 
 ---
+
+## Type, borders and fields (measured Dec 2026, 30 German sites)
+Measured with computed styles on pitstop, Bosch Car Service, Vergölst, Point S, Euromaster, ADAC, VW, BMW, Opel, Ford, mobile.de, Vonovia, AOK, Telekom, OTTO, IKEA, DB, HUK, Barmer, dm, DKB, DEKRA, TÜV Nord, GTÜ and others.
+
+**Typefaces**
+- Every big brand has its own typeface: Bosch Sans, ADACSans/ADACSlab, vw-head, bmwTypeNext, TeleNeo, OTTOSans, DBScreenHead, HUK Sans, dmbrand, AOK Buenos Aires.
+- 14 of 20 use **one family** for headings and text, with weight as the only difference.
+- **None set headings in capitals.** Condensed type appears only as a brand family (Bosch Sans Cond), in sentence case.
+- Chains without their own face use plain Roboto (pitstop, Vergölst, Point S) or Montserrat (Euromaster). That is unremarkable, not distinctive.
+
+**Rules for SMB**
+- Take the client's CD typeface. If there is none, pick one free family with character and use it for everything, in sentence case, 600–700 for headings.
+- Typefaces that make a page look AI-made include Oswald, Bebas Neue, Anton, Archivo Black and Barlow Condensed in capitals, as well as Inter, Space Grotesk, DM Sans, Plus Jakarta, Poppins, Montserrat, Playfair, Fraunces, Instrument Serif and Geist.
+- Free families that are seldom picked by generators: Mona Sans or Hubot Sans, Schibsted Grotesk, Hanken Grotesk, Onest, Golos Text, Overpass, Public Sans, Source Sans 3, Libre Franklin, Newsreader (serif). Check how one looks with real copy before committing.
+- No decorative bar or line above headings.
+
+**Borders**
+- Cards almost never have a border. Of about 2,800 card-like blocks measured, under 4 % had one.
+- Cards sit directly on the section background: image, heading, text. Or they get a plain fill (white on a tint, tint on white), radius 0.
+- Lists of services are icon plus text with whitespace, not boxes and not grid lines.
+- No coloured left or top border on blocks (figures, panels, quotes).
+- Payment methods and similar facts are plain text with separators, not outlined chips.
+
+**Form fields**
+- Fields are filled light grey with at most a bottom line and radius 0 (Bosch, DB, Euromaster, OTTO, IKEA).
+- Only ADAC and TÜV Nord use a light 1 px frame.
+- Option chips are filled; the selected one is dark.
 
 ## Industry modules: automotive workshop
 From ATU, pitstop, Bosch Car Service, Euromaster, Vergölst, Point S, Carglass and ADAC (Dec 2026). Code: `.bk-hero-task`, `.bk-deals`, `.bk-services`, `.bk-figures`, `.bk-jobs`, `.bk-location` in `assets/baukasten.css`. Example: `examples/kfz/`.
