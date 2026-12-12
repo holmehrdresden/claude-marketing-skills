@@ -59,6 +59,44 @@ We went through 17 reference designs together and checked every assumption with 
 - Generic copy that would fit any competitor (swap test).
 - Interchangeable stock-looking people (models in suits high-fiving). Placeholder people must look like a real small business in Germany.
 
+## Second review: the layout grammar of big German company sites
+
+The first rebuild after the review was rated **2/10**. It still used my own skeleton: a label above every heading, the hero photo sitting in a box next to the text, and "process in steps". The feedback was to stop interpreting and to take the layout from real company sites, from many of them and not just two. We then screenshotted DATEV, ETL, Ecovis, Sparkasse, TK, Telekom, Deutsche Bahn, Viessmann and Vaillant, alongside AOK and Vonovia (`examples/research/references/`).
+
+What almost all of them do:
+
+| Element | How big companies do it | What I did wrong |
+|---|---|---|
+| Hero | **The photo fills the area edge to edge.** Two variants: (a) full-bleed photo with a white card or the text on it (DATEV, Sparkasse, TK, ETL); (b) a colour block on one side and the photo bleeding to the other edge, full height (Ecovis, Vonovia, Vaillant). | Photo as a rounded box next to the text, inside the content width |
+| Hero headline | 2–5 words ("Persönlich gut beraten", "Den Ruhestand in Ruhe planen", "Jetzt ist Bestzeit."). The SEO phrase goes in the title tag and the text. | A long SEO sentence as the H1 |
+| Under the hero | A quick-link bar or panel (TK, DATEV, Vaillant "Wie können wir Ihnen helfen?") | Stats row |
+| Headings | Plain, often centred, **no label above them** | A label with a line above every heading |
+| Splits | **Full-width split blocks**: photo on one half, a solid colour panel on the other, with the image touching the edges (DATEV, Viessmann). Sides alternate. | Photo and text inside the content width |
+| Links | Link grids with a title and arrow and no images (Sparkasse "Wir sind für Sie da") | Every service as an image card |
+| Products | Product cards with photo, price, check list and button (Sparkasse, Viessmann) | A price table |
+| Image band | A full-bleed photo with text on a scrim (Viessmann "Über Viessmann", TK) | none |
+| Process | **Not shown as 01/02/03 steps** | "So fangen wir an" with 4 numbered steps |
+| Shapes | Square or nearly square corners, almost no shadows | 14 px radius everywhere |
+| Footer | Dark, 4–5 columns | ok |
+
+The tax advisor example (`after.html`) is now built from exactly these elements:
+1. A hero with a colour block on one side and the photo bleeding to the other.
+2. A quick-link bar.
+3. A link grid.
+4. A full-width split block.
+5. A target-group band with photo cards.
+6. A reversed split.
+7. Product cards.
+8. The team.
+9. A full-bleed image band.
+10. News.
+11. FAQ.
+12. A split block with the form.
+13. Contact options.
+14. A dark footer.
+
+**Rule:** before building a page, pick 3–5 real company sites in a similar line of business. Note their hero variant and section list, then build from those elements. Do not build from memory.
+
 ## How to use this file
 
 Read it before `material-first.md`. Plan the section list first (10–14 for a website), then the image list: count the photos and aim for one or more per section. Then build. A page with fewer than ~10 photos or without people needs a reason, such as a landing page or a client without people-facing service.
