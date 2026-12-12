@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lindmann Steuerberatung, Dresden-Neustadt</title>
+<meta name="description" content="Steuerberatung für Selbstständige und kleine Betriebe in Dresden-Neustadt. Buchhaltung, Umsatzsteuer, Lohn und Jahresabschluss. Königsbrücker Straße 28.">
+<link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Material first: every colour is taken from the photos.
+   door   = the oxblood front door (img/tuer.jpg)  -> actions
+   stone  = the Elbe sandstone of the facade       -> one quiet band
+   stove  = the green tiled stove in the meeting room (img/besprechung.jpg) -> contact band
+   Type: Archivo (a grotesque with a width axis), headings narrowed, one family. */
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --paper:#ffffff; --ink:#1e1c1a; --muted:#57524c; --line:#d9d3ca;
+  --door:#7b1f24; --door-dark:#5f171b;
+  --stone:#e6ddcd; --stove:#3f4a2c; --stove-ink:#f3f1ea;
+  --wrap:1240px; --gut:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 "Archivo",Arial,sans-serif;font-stretch:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-stretch:82%;font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,60px)}
+h2{font-size:clamp(28px,3.2vw,42px)}
+h3{font-size:20px;font-stretch:90%}
+p{margin:0 0 1em;max-width:62ch}
+h2+p{margin-top:16px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--door);outline-offset:3px}
+
+/* header: conventional on purpose */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;min-height:76px}
+.name{font-weight:700;font-stretch:82%;font-size:22px;text-decoration:none;line-height:1}
+.name small{display:block;font-weight:400;font-stretch:100%;font-size:14px;color:var(--muted);margin-top:4px}
+.top nav{display:flex;gap:24px;margin-left:auto;font-size:16px}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top .tel{font-weight:600;text-decoration:none;white-space:nowrap}
+.btn{display:inline-block;background:var(--door);color:#fff;font:600 17px/1 "Archivo",sans-serif;padding:17px 24px;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--door-dark)}
+.btn:active{transform:translateY(1px)}
+
+/* hero: the photo carries the first screen */
+.hero{position:relative}
+.hero img{width:100%;height:min(80vh,760px);object-fit:cover;object-position:50% 40%}
+.hero .panel{position:absolute;left:var(--gut);bottom:0;background:var(--paper);padding:36px 40px 32px;max-width:640px}
+.hero .panel p{color:var(--muted);margin:16px 0 24px}
+.hero .act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.hero .act a.tel{font-weight:600}
+
+/* prices: dense on purpose */
+.prices{padding:96px 0 88px}
+.prices .grid{display:grid;grid-template-columns:4fr 8fr;gap:48px}
+.prices .intro p{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--muted);border-bottom:2px solid var(--ink)}
+td:last-child,th:last-child{text-align:right;white-space:nowrap;padding-right:0}
+td b{display:block;font-stretch:90%}
+td span{color:var(--muted);font-size:15px}
+.fine{font-size:15px;color:var(--muted);margin-top:16px}
+
+/* month: sandstone band, photo bleeds to the left edge */
+.month{background:var(--stone);display:grid;grid-template-columns:7fr 5fr;align-items:stretch}
+.month img{width:100%;height:100%;object-fit:cover;min-height:520px}
+.month .txt{padding:72px var(--gut) 72px 56px;max-width:560px}
+.month ol{list-style:none;margin:28px 0 0;padding:0}
+.month li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(30,28,26,.25)}
+.month li b{font-stretch:85%;font-size:20px}
+.month li p{margin:0}
+
+/* office */
+.office{padding:96px 0 0}
+.office .head{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end;margin-bottom:40px}
+.office figure{margin:0}
+.office figcaption{font-size:15px;color:var(--muted);padding:12px var(--gut) 0;max-width:var(--wrap);margin:0 auto}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;padding-top:56px;padding-bottom:96px}
+.facts h3{margin-bottom:8px}
+.facts p{font-size:17px}
+.facts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:17px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+
+/* contact: stove green */
+.contact{background:var(--stove);color:var(--stove-ink);padding:88px 0}
+.contact .grid{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.contact p{color:#d9dccd}
+.contact .note{display:flex;gap:20px;align-items:center;margin-top:32px}
+.contact .note img{width:132px;height:132px;object-fit:cover}
+.contact .note p{margin:0;font-size:16px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:15px;margin-bottom:6px;color:var(--stove-ink)}
+input,select,textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1px solid #a9ae96;background:#fff;color:var(--ink);border-radius:2px}
+textarea{min-height:110px;resize:vertical}
+.full{grid-column:1/-1}
+input:user-invalid,.tried input:invalid{border-color:#e8a29a;box-shadow:0 0 0 2px #e8a29a}
+.err{display:none;font-size:15px;color:#ffd2cc;margin-top:6px}
+input:user-invalid + .err,.tried input:invalid + .err{display:block}
+form .btn{background:#fff;color:var(--ink)}
+form .btn:hover{background:var(--stone)}
+.done{display:none;grid-column:1/-1;background:#fff;color:var(--ink);padding:24px}
+form.sent>*:not(.done){display:none}
+form.sent .done{display:block}
+
+footer{padding:32px 0 48px;font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .top .btn{display:none}
+  .top .tel{margin-left:auto}
+  .hero img{height:56vh}
+  .hero .panel{position:static;padding:28px var(--gut) 8px;max-width:none}
+  .prices .grid,.office .head,.contact .grid{grid-template-columns:1fr;gap:28px}
+  .month{grid-template-columns:1fr}
+  .month img{min-height:0;aspect-ratio:3/2}
+  .month .txt{padding:48px var(--gut)}
+  .facts{grid-template-columns:1fr;gap:32px}
+  form{grid-template-columns:1fr}
+  .prices,.office{padding-top:64px}
+  td span{display:block}
+  .prices .grid>*{min-width:0}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;border-bottom:1px solid var(--line);padding:14px 0}
+  td{border:0;padding:0}
+  td:nth-child(2){grid-row:2;font-size:15px;color:var(--muted)}
+  td:last-child{grid-row:1/3;grid-column:2}
+  tbody tr:first-child{border-top:2px solid var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#">Lindmann<small>Steuerberatung</small></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#preise">Preise</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#kanzlei">Kanzlei</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="tel num" href="tel:+493518104270">0351 810 42 70</a>
+    <a class="btn" href="#kontakt">Erstgespräch</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <img src="img/tuer.jpg" width="1344" height="752" alt="Die rote Haustür der Königsbrücker Straße 28 mit dem Messingschild Lindmann Steuerberatung">
+  <div class="panel">
+    <h1>Steuerberatung für Selbst&shy;ständige und kleine Betriebe in der Neustadt</h1>
+    <p>Königsbrücker Straße 28, erste Etage links. Buchhaltung, Umsatzsteuer, Lohn und Jahresabschluss, seit 2004 im selben Haus.</p>
+    <div class="act">
+      <a class="btn" href="#kontakt">Erstgespräch vereinbaren</a>
+      <a class="tel num" href="tel:+493518104270">oder anrufen: 0351 810 42 70</a>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="preise">
+  <div class="wrap grid">
+    <div class="intro">
+      <h2>Was es kostet</h2>
+      <p>Pauschalen für die laufende Arbeit, damit Sie im Dezember keine Überraschung erleben. Was nicht hineinpasst, sagen wir vorher.</p>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>Leistung</th><th>Für wen</th><th>im Monat</th></tr></thead>
+        <tbody>
+          <tr><td><b>Buchhaltung und Umsatzsteuer</b><span>laufend, Voranmeldung bis zum 10.</span></td><td>Selbstständige ohne Angestellte, bis 60 Belege</td><td class="num">149 €</td></tr>
+          <tr><td><b>Dazu Einnahmenüberschuss&shy;rechnung</b><span>einmal im Jahr, mit Gespräch</span></td><td>wie oben</td><td class="num">+ 35 €</td></tr>
+          <tr><td><b>Betrieb</b><span>Buchhaltung, Lohn, Bilanz, Quartalsgespräch</span></td><td>bis 10 Mitarbeitende, bis 200 Belege</td><td class="num">389 €</td></tr>
+          <tr><td><b>Lohnabrechnung einzeln</b><span>pro Person</span></td><td>wenn Sie die Buchhaltung selbst machen</td><td class="num">24 €</td></tr>
+          <tr><td><b>Erstgespräch</b><span>45 Minuten, hier oder per Video</span></td><td>alle</td><td class="num">0 €</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Alle Preise zzgl. 19 % USt. Abrechnung nach Steuerberatervergütungsverordnung, die Pauschale vereinbaren wir schriftlich.</p>
+    </div>
+  </div>
+</section>
+
+<section class="month" id="ablauf">
+  <img src="img/schreibtisch.jpg" width="1024" height="688" alt="Schreibtisch am Fenster mit offenem Ordner, einem Karton voller Kassenbons und einer Rechenmaschine" loading="lazy">
+  <div class="txt">
+    <h2>Ein Monat mit uns</h2>
+    <p>Belege im Schuhkarton nehmen wir auch. Leichter wird es, wenn sie laufend kommen.</p>
+    <ol>
+      <li><b class="num">bis 5.</b><p>Sie laden die Belege des Vormonats in die App, schicken sie per Mail oder bringen sie vorbei.</p></li>
+      <li><b class="num">bis 10.</b><p>Wir buchen, prüfen und schicken die Umsatzsteuer-Voranmeldung ans Finanzamt.</p></li>
+      <li><b class="num">um den 15.</b><p>Sie bekommen eine Seite mit Umsatz, Kosten und dem, was fürs Finanzamt zurückgelegt werden sollte.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="office" id="kanzlei">
+  <div class="wrap head">
+    <h2>Die Kanzlei</h2>
+    <p>Vier Leute, zwei Räume zur Straße, ein Kachelofen. Wer anruft, spricht mit Frau Reuter oder mit mir, nicht mit einer Zentrale.</p>
+  </div>
+  <figure>
+    <img src="img/besprechung.jpg" width="1024" height="688" alt="Besprechungsraum mit langem Holztisch, Aktenregal mit Jahresordnern 2019 bis 2026 und grünem Kachelofen" loading="lazy" style="width:100%;max-height:640px;object-fit:cover;object-position:30% 50%">
+    <figcaption>Besprechungsraum, erste Etage. Die Ordner im Regal sind Muster, Ihre stehen im Archiv im Keller.</figcaption>
+  </figure>
+  <div class="wrap facts">
+    <div>
+      <h3>Wer hier arbeitet</h3>
+      <p>Anna Lindmann, Steuerberaterin<br>Jana Reuter, Bilanzbuchhalterin<br>Tom Weigel, Lohn und Gehalt<br>Mia Schubert, Auszubildende</p>
+    </div>
+    <div>
+      <h3>Für wen wir passen</h3>
+      <p>Handwerk, Gastronomie, Praxen und Freiberufler aus der Neustadt und Umgebung. Für Konzerne und internationale Steuerfragen empfehlen wir Kollegen.</p>
+    </div>
+    <div>
+      <h3>Erreichbar</h3>
+      <dl class="num">
+        <dt>Mo–Do</dt><dd>8 bis 17 Uhr</dd>
+        <dt>Fr</dt><dd>8 bis 13 Uhr</dd>
+        <dt>Bahn</dt><dd>Linie 7 und 8, Bischofsweg</dd>
+        <dt>Google</dt><dd>4,8 aus 63 Bewertungen, Stand 11/2026</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap grid">
+    <div>
+      <h2>Erstgespräch vereinbaren</h2>
+      <p>Bringen Sie den letzten Steuerbescheid mit. Nach 45 Minuten wissen Sie, was wir übernehmen und was es kostet.</p>
+      <p>Telefon <a class="num" href="tel:+493518104270">0351 810 42 70</a><br>E-Mail <a href="mailto:kanzlei@lindmann-steuer.example">kanzlei@lindmann-steuer.example</a></p>
+      <div class="note">
+        <img src="img/zettel.jpg" width="700" height="700" alt="Gelber Zettel auf einem Ordner: USt-VA Februar, bis 10.3." loading="lazy">
+        <p>Wir rufen am selben Werktag zurück. Was nicht sofort geht, steht danach auf so einem Zettel.</p>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div><label for="n">Name</label><input id="n" name="name" autocomplete="name" required><div class="err">Bitte Ihren Namen eintragen.</div></div>
+      <div><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel" required pattern="[0-9 +/()-]{6,}"><div class="err">Bitte eine Telefonnummer, unter der wir Sie erreichen.</div></div>
+      <div class="full"><label for="a">Worum geht es?</label>
+        <select id="a" name="anliegen"><option>Laufende Buchhaltung</option><option>Steuererklärung</option><option>Lohn</option><option>Gründung</option><option>Etwas anderes</option></select></div>
+      <div class="full"><label for="m">Nachricht (freiwillig)</label><textarea id="m" name="msg"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Rückruf anfragen</button></div>
+      <div class="done" role="status"><b>Danke, ist angekommen.</b><br>Frau Reuter ruft Sie heute oder am nächsten Werktag zurück.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lindmann Steuerberatung (fiktives Beispiel)</span>
+    <a href="#">Impressum</a><a href="#">Datenschutz</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){this.classList.add('tried');this.querySelector(':invalid').focus();return}
+  this.classList.add('sent');
+});
+</script>
+</body>
+</html>

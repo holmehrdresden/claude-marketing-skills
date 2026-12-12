@@ -1,0 +1,35 @@
+/* unslop-design · motion.css — feedback animations only (see references/motion.md).
+   Needs tokens.css (or define --t-*, --ease-*, --spring). */
+
+/* Success check: <svg class="m-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> */
+.m-check { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.m-check path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+.m-check.is-on path { animation: m-draw var(--t-slow) var(--ease-out) forwards; }
+@keyframes m-draw { to { stroke-dashoffset: 0; } }
+
+/* Error shake: add .m-shake to the field once (motion.js removes it) */
+.m-shake { animation: m-shake 320ms var(--ease-out); }
+@keyframes m-shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+
+/* Skeleton in the final layout */
+.m-skeleton { position: relative; overflow: hidden; background: var(--bg-2); border-radius: var(--r-s); color: transparent; }
+.m-skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: m-sheen 1.3s infinite; }
+@keyframes m-sheen { to { transform: translateX(100%); } }
+.m-reveal { animation: m-in var(--t-med) var(--ease-out); }
+@keyframes m-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* Text state swap on buttons: <button data-swap="Wird gesendet|Gesendet"><span>Senden</span></button> */
+[data-swap] span { display: inline-block; transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+[data-swap] span.is-out { opacity: 0; transform: translateY(-4px); }
+
+/* Toast */
+.m-toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; background: var(--brand); color: #fff; padding: 12px 18px; border-radius: var(--r-m); box-shadow: var(--shadow-2); transition: transform var(--t-med) var(--spring), opacity var(--t-med) var(--ease-out); }
+.m-toast.is-on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+
+/* Dropdown grows from its trigger: set transform-origin to the trigger side */
+.m-pop { transform-origin: top left; transform: scale(.96); opacity: 0; visibility: hidden; transition: transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out), visibility 0s linear var(--t-fast); }
+.m-pop.is-on { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* Learn-more link: arrow nudges, only on navigation links */
+.m-more .arr { display: inline-block; transition: transform var(--t-fast) var(--ease-out); }
+.m-more:hover .arr { transform: translateX(3px); }

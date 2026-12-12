@@ -19,6 +19,7 @@ Builds one finished landing page per ad group or offer: polished, in the client'
 - `references/tech-tracking.md` – performance targets, Google Ads rules, form backends, events, hosting, launch tests.
 - `references/examples-analysis.md` – what 20 live pages do, 11 patterns.
 - `references/qa.md` – acceptance checklist.
+- Related skills: **unslop-design** (material-first direction at the start, design audit before delivery) and **seo** (indexing rules for ads pages vs. organic pages, titles, Google profile; `seo_check.py` before launch).
 - `assets/lp.css`, `assets/lp.js` – the kit (layout, components, funnel logic, UTM capture, events). Brand never goes here.
 - `assets/icons.svg` – line icon sprite, injected by build.py.
 - `assets/starter/` – image-led page skeleton with every v2 section, `brand.css` token template, legal page shells.
@@ -70,6 +71,8 @@ Plan the shots first with the shot list in `design.md` (hero, one photo per tile
 python3 scripts/build.py job dist
 node scripts/shoot.js dist
 python3 scripts/qa.py dist [--kleinunternehmer]
+python3 ../unslop-design/scripts/audit.py dist/index.html --render   # score ≤ 4, no H
+python3 ../seo/scripts/seo_check.py dist/index.html --ad             # ads page: noindex, follow; drop --ad for an organic page
 ```
 Look at all four screenshots and compare them with `examples/previews/`: if your page has less imagery or less colour than the examples, it is not finished. First mobile screen: H1, subline, full-width CTA, proof or first funnel question. Fix overlaps, orphans, weak contrast, empty areas, anything that looks like a template (`design.md` checklist). Re-run until `qa.py` exits 0 and the page looks like the client made it. Then go through `references/qa.md`.
 

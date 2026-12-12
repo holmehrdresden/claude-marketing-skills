@@ -10,6 +10,14 @@ The kit hits this by default: static HTML, CSS and JS inlined by `build.py` (~35
 
 Page works in common browsers, no HTTP errors for **AdsBot**, not blocked in robots.txt, same domain as the display URL, no redirect to another domain, accepts unknown URL parameters, not a pure bridge page. Several big sites in our screenshot test blocked headless browsers via Cloudflare: if the client uses bot protection, AdsBot must be allowed through.
 
+## SEO (details in the seo skill)
+
+- **Ads-only page:** `<meta name="robots" content="noindex, follow">` (already in the starter). Never block it in robots.txt, or AdsBot can't check it and Google can't see the noindex.
+- **Page that should also rank** (the best page for a service): drop the noindex and add a self-referencing canonical, a title made of service + place + benefit, a description, OG tags and LocalBusiness JSON-LD.
+- Everything Google needs must be in the delivered HTML. `build.py` output is static, so this holds as long as no content is injected by JS.
+- Don't let bot protection (Cloudflare) block Googlebot, Bingbot, AdsBot or OAI-SearchBot.
+- Run `python3 ../seo/scripts/seo_check.py dist/index.html --ad` (or without `--ad` for an organic page) before launch.
+
 ## Build and deliver
 
 ```bash

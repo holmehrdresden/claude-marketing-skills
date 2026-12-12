@@ -11,7 +11,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)](#installation)
 [![Made by holmehr](https://img.shields.io/badge/made%20by-holmehr.-B2C246?style=flat-square)](https://holmehr.de/?utm_source=github&utm_medium=readme&utm_campaign=claude-marketing-skills)
 
-[Examples](#what-it-creates) · [Templates](#57-ready-ad-templates) · [Meta Ads](#meta-ads-skill) · [Google Ads](#google-ads-skill) · [Landing pages](#landing-page-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#57-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
+[Examples](#what-it-creates) · [Templates](#57-ready-ad-templates) · [Meta Ads](#meta-ads-skill) · [Google Ads](#google-ads-skill) · [Landing pages](#landing-page-skill) · [Unslop design](#unslop-design-skill) · [SEO](#seo-skill) · [Install](#installation) · [Usage](#usage) · [Ad formats](#57-ad-formats-inside) · [FAQ](#faq) · [Deutsch](#-auf-deutsch)
 
 </div>
 
@@ -78,6 +78,8 @@ One template for every format in the [format library](skills/ad-creative-generat
 | [`meta-ads`](skills/meta-ads) | ✅ available | Complete Meta (Facebook & Instagram) campaigns for SMBs, built for Andromeda: objective and structure from Meta's 50-results formula, a creative concept matrix (5 pillars × sender × format), copy, instant forms, Pixel + Conversions API with EU consent, German legal checks (AGG, HWG, UWG, Meta's personal-attributes policy) and a 30-day plan. Based on deep research and 5 analysed practitioner videos (Dec 2026). |
 | [`google-ads`](skills/google-ads) | ✅ available | Complete Google Ads campaigns for SMBs: keyword research and keyword map, structure, settings, responsive search ads, assets, conversion tracking incl. EU consent mode, Google Ads Editor export and a 30-day optimisation plan. Based on fresh research (Dec 2026). |
 | [`landing-page`](skills/landing-page) | ✅ available | Landing pages that continue the ad, adopt the client's corporate design and meet German/EU rules: multi-step funnels, sticky mobile CTA, self-hosted fonts, tracking events, screenshots and automatic QA. Built on deep research and 20 analysed live pages (Dec 2026). |
+| [`unslop-design`](skills/unslop-design) | ✅ available | Makes AI-generated pages look made by people. Starts from real material (place, work, facts) instead of the generator's skeleton, audits 50 AI-design tells (first wave: glow, pills, icon cards; second wave: SaaS card kit, cream + terracotta, default fonts, no photos on the first screen) and fixes the craft. Built on a live comparison of 19 sites (Dec 2026). |
+| [`seo`](skills/seo) | ✅ available | SEO for small-business sites in 2026: launch checks for vibe-coded sites (empty JS shell, noindex, canonicals), Google Business Profile and reviews under German law, city pages without doorway risk, noindex rules for ads landing pages, AI search facts and myths (llms.txt), a page checker and a monthly 30-minute Search Console routine. |
 | `website` | 🔜 next | Small-business websites that rank and convert. |
 | `copywriting` | 🔜 planned | Sales copy for pages, ads and emails, without the AI sound. |
 
@@ -144,6 +146,33 @@ An ad is only as good as the page it lands on. `landing-page` builds that page: 
 
 ```text
 Build the landing page for my Google Ads ad group "Rohrbruch Notdienst Dresden". Our site is example.com.
+```
+
+## Unslop design skill
+
+Most AI-built pages now avoid purple gradients, and they still look generated. We loaded 10 current Show HN sites and 9 studio and brand sites side by side and measured them. The difference was **material**. The human sites put real photos, products and places on the first screen (median 23 large images vs 0.5) and take their colours from them. The AI sites put a headline, a subline and a rounded mockup card there.
+
+<img src="skills/unslop-design/examples/before-after.jpg" alt="The same tax advisor page in three stages: AI draft, AI tells removed but still generic, rebuilt material-first" width="100%">
+
+<sub>The same fictional tax advisor in three stages. 1: the AI draft (slop score 52). 2: every classic tell removed. It still reads as AI, so the audit now flags it. 3: rebuilt material-first, with the house door, the desk and the meeting room carrying the page and the colours taken from them.</sub>
+
+- **50 tells with fixes**, including the second wave: the SaaS card kit, cream + terracotta, near-black + acid green, broadsheet chrome, default type stacks and slogan headlines.
+- **Material first.** Collect the place, the work, the facts and one hand-made detail, then derive the first screen, 2–3 colours, the type and the density from them. Keep navigation conventional.
+- **Measured audit.** `audit.py --render` checks the photo share of the first screen, card kits, fonts, palettes, contrast, concentric radii and tabular numbers, and prints a slop score.
+- **Research included.** Contact sheets of the 19 compared sites and what transfers to small businesses.
+
+## SEO skill
+
+In 2026, visibility for small businesses comes from indexability, a maintained Google profile and content only the business can supply, not from AI tactics. `seo` checks and fixes exactly that.
+
+- **Catches the vibe-coding trap.** `seo_check.py` finds empty JS shells, noindex, missing canonicals, links without href, robots.txt blocks and FAQ/review markup that no longer pays off.
+- **Ads pages vs ranking pages.** `--ad` checks campaign pages for `noindex, follow`. They are never blocked in robots.txt, so AdsBot can check them.
+- **Local SEO done right.** Google profile name and category rules, citations for Germany, a review routine that complies with § 5b and § 7 UWG, and city pages only with real local substance.
+- **AI search without myths.** AI Overviews run on normal ranking. Allow OAI-SearchBot for ChatGPT search. llms.txt and "exactly one H1" are not levers.
+- **Monthly routine.** 30 minutes in Search Console, ending with a short note to the client.
+
+```text
+Prüf vor dem Livegang die SEO unserer neuen Website im Ordner dist/ und erklär mir die drei wichtigsten Punkte.
 ```
 
 ### How the skills work together
@@ -306,7 +335,7 @@ Yes, MIT-licensed. You only pay for your Claude plan and Higgsfield credits (abo
 ## 🇩🇪 Auf Deutsch
 
 **Marketing Skills für Claude: Instagram-Werbung und Facebook-Anzeigen mit KI erstellen.**
-Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus 57 bewährten Formaten mit fertigen Vorlagen (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung: mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Mit `meta-ads` baut Claude die passende Meta-Kampagne für Facebook und Instagram: Struktur nach Metas eigener 50-Ergebnisse-Regel, eine Konzept-Matrix für Andromeda (Problem, Ergebnis, Einwand, Angebot, Beweis, jeweils mit anderem Absender und Format), Anzeigentexte, Sofort-Formulare mit Qualifizierungsfragen, ein Setup-Dokument in Klick-Reihenfolge des Werbeanzeigenmanagers zum Kopieren und Einfügen, Pixel und Conversions API nach Einwilligung und eine Prüfung auf AGG, HWG, UWG und Metas Regeln zu persönlichen Merkmalen. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Neu ist der Skill `landing-page`: Landingpages, die die Anzeige weitererzählen, das Corporate Design des Kunden übernehmen, ohne KI-Look auskommen und deutsche Regeln einhalten (Impressum, Cookie-Einwilligung, selbst gehostete Schriften, Bewertungshinweise nach UWG, Sterne mit Anzahl und Zeitraum). Mit Mehrschritt-Formular, mobiler Aktionsleiste, Screenshots und automatischer Prüfung. Grundlage ist eine ausführliche Recherche mit 20 analysierten Live-Seiten. Als Nächstes kommen Skills für Websites und Werbetexte.
+Der Skill `ad-creative-generator` macht aus Claude ein Anzeigenstudio. Er erkennt Branche und Marke, fragt, wofür die Anzeigen sind, und baut aus 57 bewährten Formaten mit fertigen Vorlagen (Warnung, Chat, Mythos/Fakt, Vergleich, Kassenbon, „Nicht kaufen, wenn …“) fertige Meta-Ads für Aufmerksamkeit, Überlegung und Entscheidung: mit Bildern aus Higgsfield und exakt gesetztem Text, auch mit Umlauten. Eingebaut ist ein Textcheck, der typische KI-Floskeln und KI-Satzmuster entfernt, damit die Anzeigen nach Mensch klingen. Kostenlos und Open Source. Mit `meta-ads` baut Claude die passende Meta-Kampagne für Facebook und Instagram: Struktur nach Metas eigener 50-Ergebnisse-Regel, eine Konzept-Matrix für Andromeda (Problem, Ergebnis, Einwand, Angebot, Beweis, jeweils mit anderem Absender und Format), Anzeigentexte, Sofort-Formulare mit Qualifizierungsfragen, ein Setup-Dokument in Klick-Reihenfolge des Werbeanzeigenmanagers zum Kopieren und Einfügen, Pixel und Conversions API nach Einwilligung und eine Prüfung auf AGG, HWG, UWG und Metas Regeln zu persönlichen Merkmalen. Dazu kommt der Skill `google-ads`: Google-Ads-Kampagnen für KMU mit Keyword-Recherche, Keyword-Map, Einstellungen für maximale Conversions, Anzeigentexten, Conversion-Tracking mit Consent Mode v2 und Export für den Google Ads Editor. Neu ist der Skill `landing-page`: Landingpages, die die Anzeige weitererzählen, das Corporate Design des Kunden übernehmen, ohne KI-Look auskommen und deutsche Regeln einhalten (Impressum, Cookie-Einwilligung, selbst gehostete Schriften, Bewertungshinweise nach UWG, Sterne mit Anzahl und Zeitraum). Mit Mehrschritt-Formular, mobiler Aktionsleiste, Screenshots und automatischer Prüfung. Grundlage ist eine ausführliche Recherche mit 20 analysierten Live-Seiten. Mit `unslop-design` sehen Seiten nicht mehr nach KI aus: Der Skill baut vom echten Material aus (Ort, Arbeit, Fakten, Fotos), prüft 50 KI-Merkmale wie Karten-Baukasten, Creme mit Terrakotta und Standardschriften und misst, wie viel echtes Foto im ersten Bildschirm steht. Der Skill `seo` prüft Websites vor dem Livegang auf leere JavaScript-Hüllen und noindex, erklärt Google-Unternehmensprofil, Bewertungen nach UWG, Stadtseiten ohne Doorway-Risiko und KI-Suche ohne Mythen und bringt eine monatliche 30-Minuten-Routine für die Search Console mit. Als Nächstes kommen Skills für Websites und Werbetexte.
 
 Ideal für Agenturen, Selbstständige und Betriebe, die Werbeanzeigen mit KI erstellen wollen, ohne dass sie nach KI aussehen.
 

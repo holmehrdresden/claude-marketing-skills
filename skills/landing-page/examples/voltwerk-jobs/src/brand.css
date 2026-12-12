@@ -18,7 +18,7 @@ h2{line-height:.98}
 .logo{font-family:"Barlow Semi Condensed";font-weight:800;text-transform:none;font-size:1.55rem}
 .logo svg{width:24px;height:24px}
 .jobbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.jobbar span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem;backdrop-filter:blur(6px)}
+.jobbar span{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem;}
 .pay{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:26px}
 .pay b{font-family:"Barlow Semi Condensed";font-weight:800;font-size:clamp(2.2rem,4vw,3.2rem);color:var(--accent);letter-spacing:-.01em}
 .pay span{color:rgba(255,255,255,.85);font-size:1rem}

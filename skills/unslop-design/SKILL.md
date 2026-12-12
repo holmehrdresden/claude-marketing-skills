@@ -1,0 +1,84 @@
+---
+name: unslop-design
+description: Turns AI-generated web design into pages that look made by people. Builds from real material (place, work, products, facts) instead of the generator's skeleton, then audits and fixes 50 AI-design tells. First wave covers glow, pills, icon cards, purple and scroll fades. Second wave covers the SaaS card kit, cream + terracotta, default fonts, slogan headlines and no photos on the first screen. Then finishes the craft (radii, numbers, contrast, states). Use for "unslop", "make this look less AI", "looks generic", "looks like a template", "make it high-end", a design review, or before delivering any page built with Claude.
+---
+
+# Unslop design
+
+This skill makes pages that look designed by people, not generated. It works on anything that renders in a browser: a landing page from the landing-page skill, a site from another tool or a pasted HTML file. For a screenshot alone it produces a review only. The output is the fixed page plus a short report: material used, slop score before and after, and what the client still has to supply.
+
+**Core idea, from our live comparison of 10 Show HN sites and 9 studio and brand sites (`references/human-vs-ai.md`):** the difference is not decoration but **material**. On human sites, real photos, products, places and facts carry the first screen, and the colours come from them. On AI sites, a headline, a subline, a button and a rounded mockup card carry the first screen, and the colour is a preset. Removing tells from a generated page gives "clean AI". You get there by starting from the material.
+
+See `examples/before-after.jpg`, which shows three stages of the same tax advisor page:
+
+1. The generated draft (score 52).
+2. The tells removed (old score 0, still clearly AI, now flagged by #41).
+3. Material first (score 0, looks like a real practice).
+
+## Files
+
+- `references/human-vs-ai.md`: what the 19 live sites showed, measured and visual, and what transfers to small businesses. Read first.
+- `references/material-first.md`: the method. It covers collecting material, deriving colours, type and density from it, a conventional skeleton, and the swap and source tests.
+- `references/tells.md`: 50 tells with severity and fixes. 1–40 are the first wave; 41–50 are the template itself ("clean AI"). Includes the scoring.
+- `references/craft.md`: craft rules with values: hierarchy, type, colour, concentric radii, icons, optical alignment, tokens, states and imagery.
+- `references/motion.md`: the micro-interactions worth having on websites, and which are app toys.
+- `references/signature.md`: one brand signature per page, and hero ideas with cost and fit.
+- `assets/tokens.css`, `assets/motion.css`, `assets/motion.js`: a small token system and dependency-free feedback animations.
+- `scripts/audit.py`: static audit plus `--render` for measured checks in Chromium:
+  - nested radii, contrast, tabular numbers, accent buttons
+  - **photo share of the first screen, SaaS card kit, default type stack, cream/terracotta and black/acid-green palettes**
+  - prints the slop score
+- `scripts/audit_render.js`: the Playwright part.
+- `examples/steuerkanzlei/`: `before.html` (draft), `after-v1.html` (tells removed, still AI), `after.html` (material first), with screenshots. `examples/research/` holds the contact sheets of the 19 compared sites.
+
+## Workflow
+
+### 1. Capture
+Get the page as files or a URL. Screenshot desktop at 1440×900 (first screen and full page) and mobile at 390×844.
+
+### 2. Collect material (do not skip)
+Follow `references/material-first.md` §1. List the place, work and products, people, facts and one hand-made thing that exist for this business. Ask the user once for what's missing: photos, address details, names, prices, hours, review count with date.
+- Generated photos (Higgsfield) are allowed **only for places and objects**, as marked placeholders.
+- Never generate people or fake results. Never invent facts.
+
+**Without material or facts, deliver a review and a request list, not a "finished" page.**
+
+### 3. Audit
+1. Run `python3 scripts/audit.py page.html --render`. It needs Node and Playwright; set `NODE_PATH` if `require('playwright')` fails.
+2. Look at the screenshots with `tells.md` open and add what the script can't see: the swap test, uniform rhythm, slogan H1, colour without a source, missing specifics.
+3. Write the findings as tell, where, severity and fix, and show the score.
+
+### 4. Decide the direction (four lines, from the material)
+- **First screen:** which photo or object carries it (40–100 % of the first screen).
+- **Colours:** 2–3 taken from the material, each with its source.
+- **Type:** one family for the brand, not the default stack.
+- **Density:** which section is dense on purpose, which is loose.
+
+For ads landing pages, the material is the real photo of the job and the specific offer. Use no gimmick heroes.
+
+### 5. Build or fix in this order
+1. **Material and skeleton:**
+   - Put the photo in place of mockup cards.
+   - Keep a conventional header, footer and one primary action.
+   - Vary the sections from the material (full-bleed photo, dense table, bleeding photo, captioned photo, facts).
+   - No card frames around content.
+2. **Remove** first-wave tells: badges, eyebrows, decorative icons, glow, glass, fake stats, vibe words, scroll reveals.
+3. **Type:** scale, `text-wrap: balance`, ≤ 65ch, a headline that names what and where, no random italics.
+4. **Colour and contrast:** the material colours, AA everywhere.
+5. **Shape and details:** radius by role (small or none for content), concentric nesting, one border treatment, `tabular-nums`, optical alignment.
+6. **States and motion:** hover, focus-visible, active, loading, error and success. Use the feedback animations from `assets/motion.*` and nothing on scroll.
+7. **Copy:** specifics, and captions with facts. Run the human-copy guide of the landing-page or ad skill. Never invent numbers.
+
+### 6. Verify and report
+- Run the audit again: **score ≤ 4 and no H**. Then the swap test and the source test (`material-first.md` §4). A low score alone is not enough.
+- Screenshot desktop and mobile and compare them with the before.
+- Report: score before → after, the material used, the 5 biggest changes, anything left on purpose, and what the client must still supply (real photos to replace placeholders, facts to confirm).
+
+## Rules
+- **Material before layout.** A page made of type and boxes looks generated, however clean it is.
+- **Decisions with a source.** Every colour, font and image must have a reason in this brand. Swapping cream for green is still a preset.
+- **Convention in wayfinding, character in content.** Navigation, buttons and forms work like everywhere else; photos, words and colour make the page specific.
+- **Tells are signals, not laws.** If the brand owns one (a bookshop in cream and serif), keep it consistently and say so.
+- **Never invent proof or people.** Remove a fake number; don't replace it with another guess.
+- **Accessibility and speed are part of craft:** contrast, focus, reduced motion, alt texts, 44 px tap targets, zoom allowed, mobile LCP ≤ 2.5 s.
+- With the landing-page skill: use this skill's material step at the start (direction) and its audit at the end (before delivery).

@@ -16,6 +16,8 @@
 - one radius for everything · no real people, abstract 3D shapes instead of product
 - emojis in headings or nav · arrows and sparkles as decoration · two hero buttons "Get started / Learn more"
 - a headline that would fit any competitor (swap test)
+- an eyebrow over every section: keep a small label only when it carries information (place, date, step), never when it repeats the heading
+- "clean AI": no tells left but no material either – headline + rounded mockup card, a preset accent colour. Fix it with the material-first method of the **unslop-design** skill (`references/material-first.md`) and run its audit (`audit.py --render`) as the last design pass.
 
 The kit (`assets/lp.css`) avoids these by default: left-aligned heroes on real photos, rows with real images instead of icon grids, steps with times, proof with sources, two radii plus button radius from tokens, no gradients except a photo scrim.
 

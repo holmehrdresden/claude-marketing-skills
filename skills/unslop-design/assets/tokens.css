@@ -1,0 +1,77 @@
+/* unslop-design · tokens.css
+   A small design system that prevents drift. Override the brand block, keep the rest.
+   Load before page styles. Every value on the page should come from here. */
+
+:root {
+  /* ── Brand (override) ───────────────────────────────── */
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-track: -0.025em;
+  --brand: #10222F;            /* dark brand colour: text on light, surfaces */
+  --accent: #FF7A21;           /* ONE accent: primary actions, key numbers */
+  --accent-ink: #1A0D02;       /* text on accent (check contrast) */
+  --accent-hover: #E86A14;
+
+  /* ── Neutrals tinted toward the brand hue ───────────── */
+  --bg: #FBFBFA;
+  --bg-2: #F2F3F4;             /* alternate section */
+  --surface: #FFFFFF;
+  --ink: #14212B;              /* body text: ≥ 4.5:1 on --bg */
+  --ink-2: #4A5866;            /* secondary text: still ≥ 4.5:1 */
+  --line: #DFE3E7;
+
+  /* ── Type scale (ratio ~1.25, fluid) ────────────────── */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;         /* 17 px body */
+  --step-1: 1.375rem;          /* H3 */
+  --step-2: clamp(1.9rem, 3.6vw, 2.75rem);   /* H2 */
+  --step-3: clamp(2.6rem, 6vw, 4.75rem);     /* H1 */
+  --measure: 65ch;
+
+  /* ── Spacing (4/8 base) ─────────────────────────────── */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* ── Radius (by role) + concentric helper ───────────── */
+  --r-s: 6px;                  /* inputs, chips, small images */
+  --r-m: 12px;                 /* buttons, inner cards */
+  --r-l: 24px;                 /* outer cards, media */
+  --r-full: 999px;
+  /* inner radius = outer radius − padding:
+     .outer{--r:var(--r-l);--pad:var(--s-2);border-radius:var(--r);padding:var(--pad)}
+     .outer > .inner{border-radius:max(var(--r-s), calc(var(--r) - var(--pad)))} */
+
+  /* ── Elevation: one shadow style, two strengths ─────── */
+  --shadow-1: 0 1px 2px rgba(16, 34, 47, .06), 0 2px 8px rgba(16, 34, 47, .06);
+  --shadow-2: 0 4px 12px rgba(16, 34, 47, .08), 0 16px 40px rgba(16, 34, 47, .10);
+
+  /* ── Motion ─────────────────────────────────────────── */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --t-fast: 140ms; --t-med: 220ms; --t-slow: 380ms;
+}
+
+/* ── Base craft defaults ──────────────────────────────── */
+html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+body { font: 400 var(--step-0)/1.6 var(--font-body); color: var(--ink); background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track); line-height: 1.08; text-wrap: balance; margin: 0; }
+h1 { font-size: var(--step-3); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.01em; }
+p { text-wrap: pretty; max-width: var(--measure); }
+.num, .price, .stat, table td, [data-count] { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-s); }
+img { max-width: 100%; height: auto; display: block; }
+
+/* one primary action per view */
+.btn { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-5); border-radius: var(--r-m); font-weight: 650; text-decoration: none; border: 0; cursor: pointer; transition: background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent-hover); }
+.link-more { font-weight: 650; color: var(--brand); text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
