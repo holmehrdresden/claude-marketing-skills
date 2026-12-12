@@ -18,6 +18,7 @@ See `examples/before-after.jpg`, which shows four stages of the same tax advisor
 
 ## Files
 
+- `references/baukasten.md`: **read first when building a page.** A section kit from 40 top German websites: header, hero variants A–D, quick access, teaser cards, splits, offers, image band, proof, promises, stories, news, CTA/contact, FAQ and footer. Each comes with rules, copy rules and SMB adaptation, plus page plans and measured page stats. Code: `assets/baukasten.css`. Contact sheets: `examples/research/baukasten/`.
 - `references/what-good-looks-like.md`: **read first.** Rules confirmed in a yes/no review of 17 reference sites with holmehr: what counts as slop for SMB sites (empty, short, cool, no people), what is fine (real stats, labels, numbered steps), section count, image style, people as placeholders, typography from the client's corporate design.
 - `references/human-vs-ai.md`: what the 19 live sites showed, measured and visual, and what transfers to small businesses. 
 - `references/material-first.md`: the method. It covers collecting material, deriving colours, type and density from it, a conventional skeleton, and the swap and source tests.
@@ -59,7 +60,10 @@ Follow `references/material-first.md` §1. List the place, work and products, pe
 
 For ads landing pages, the material is the real photo of the job and the specific offer. Use no gimmick heroes.
 
-### 5. Build or fix in this order
+### 5. Build from the Baukasten
+Pick the page plan in `references/baukasten.md` and build only from its section types with `assets/baukasten.css`. Set the client's brand block (fonts, colours, radius). Don't invent new section layouts.
+
+### 5b. Fix in this order (existing pages)
 1. **Material and skeleton:**
    - Put the photo in place of mockup cards.
    - Keep a conventional header, footer and one primary action.
