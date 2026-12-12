@@ -3,264 +3,436 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lindmann Steuerberatung, Dresden-Neustadt</title>
-<meta name="description" content="Steuerberatung für Selbstständige und kleine Betriebe in Dresden-Neustadt. Buchhaltung, Umsatzsteuer, Lohn und Jahresabschluss. Königsbrücker Straße 28.">
-<link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>Steuerberatung in Dresden für Selbstständige und Betriebe | Lindmann</title>
+<meta name="description" content="Lindmann Steuerberatung in Dresden-Neustadt: Buchhaltung, Lohn, Jahresabschluss und Steuererklärung für Handwerk, Gastronomie, Praxen und Freiberufler. Erstgespräch kostenlos.">
+<link rel="canonical" href="https://lindmann-steuer.example/">
+<meta property="og:title" content="Lindmann Steuerberatung, Dresden-Neustadt">
+<meta property="og:description" content="Buchhaltung, Lohn, Jahresabschluss und Steuererklärung für Selbstständige und Betriebe.">
+<meta property="og:image" content="https://lindmann-steuer.example/img/v3/hero.jpg">
+<link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Material first: every colour is taken from the photos.
-   door   = the oxblood front door (img/tuer.jpg)  -> actions
-   stone  = the Elbe sandstone of the facade       -> one quiet band
-   stove  = the green tiled stove in the meeting room (img/besprechung.jpg) -> contact band
-   Type: Archivo (a grotesque with a width axis), headings narrowed, one family. */
-@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* Lindmann corporate design (fictional client):
+   type: Newsreader for headlines, Figtree for text
+   colour: Lindmann petrol #134a45 (primary, large areas), brass #b8893d (from the door plate, small accents), mist #edf3f1 (light sections)
+   shape: images 14px radius, cards 14px, buttons 8px, applied everywhere */
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{
-  --paper:#ffffff; --ink:#1e1c1a; --muted:#57524c; --line:#d9d3ca;
-  --door:#7b1f24; --door-dark:#5f171b;
-  --stone:#e6ddcd; --stove:#3f4a2c; --stove-ink:#f3f1ea;
-  --wrap:1240px; --gut:clamp(20px,4vw,48px);
+  --petrol:#134a45; --petrol-2:#0d3632; --petrol-soft:#d6e6e2; --mist:#edf3f1;
+  --brass:#b8893d; --brass-ink:#7a5718;
+  --ink:#182523; --muted:#4f5f5c; --line:#d5dfdc; --paper:#ffffff;
+  --r:14px; --wrap:1220px; --gut:clamp(20px,4vw,40px);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 "Archivo",Arial,sans-serif;font-stretch:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 "Figtree",Arial,sans-serif}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-h1,h2,h3{font-stretch:82%;font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,4.6vw,60px)}
-h2{font-size:clamp(28px,3.2vw,42px)}
-h3{font-size:20px;font-stretch:90%}
-p{margin:0 0 1em;max-width:62ch}
-h2+p{margin-top:16px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(38px,4.4vw,58px)}
+h2{font-size:clamp(30px,3vw,42px)}
+h3{font-size:22px}
+p{margin:0 0 1em}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
 .num{font-variant-numeric:tabular-nums}
-:focus-visible{outline:3px solid var(--door);outline-offset:3px}
+.label{display:inline-block;font-size:14px;font-weight:600;color:var(--petrol);margin-bottom:12px}
+.label::before{content:"";display:inline-block;width:18px;height:2px;background:var(--brass);vertical-align:middle;margin-right:10px}
+.on-dark .label{color:#cfe3de}
+.lead{font-size:19px;color:var(--muted);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--petrol);color:#fff;font:600 16px/1 "Figtree",sans-serif;padding:16px 22px;border-radius:8px;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--petrol-2)}
+.btn--light{background:#fff;color:var(--petrol)}
+.btn--light:hover{background:var(--mist)}
+.btn--ghost{background:transparent;color:var(--petrol);box-shadow:inset 0 0 0 1.5px var(--petrol)}
+.link{font-weight:600;color:var(--petrol);text-decoration:none;border-bottom:1.5px solid var(--brass);padding-bottom:2px}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px}
+.head p{margin:12px 0 0}
 
-/* header: conventional on purpose */
-.top{border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:32px;min-height:76px}
-.name{font-weight:700;font-stretch:82%;font-size:22px;text-decoration:none;line-height:1}
-.name small{display:block;font-weight:400;font-stretch:100%;font-size:14px;color:var(--muted);margin-top:4px}
-.top nav{display:flex;gap:24px;margin-left:auto;font-size:16px}
+/* utility bar + header */
+.util{background:var(--petrol-2);color:#d9e7e4;font-size:14px}
+.util .wrap{display:flex;gap:28px;min-height:40px;align-items:center}
+.util a{text-decoration:none}
+.util .right{margin-left:auto}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:36px;min-height:78px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .mark{width:40px;height:40px;border-radius:10px;background:var(--petrol);color:#fff;display:grid;place-items:center;font:600 22px "Newsreader",serif}
+.logo b{display:block;font:600 21px/1 "Newsreader",serif}
+.logo small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.top nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:16px}
 .top nav a{text-decoration:none}
-.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.top .tel{font-weight:600;text-decoration:none;white-space:nowrap}
-.btn{display:inline-block;background:var(--door);color:#fff;font:600 17px/1 "Archivo",sans-serif;padding:17px 24px;border:0;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--door-dark)}
-.btn:active{transform:translateY(1px)}
+.top nav a:hover{color:var(--petrol)}
 
-/* hero: the photo carries the first screen */
-.hero{position:relative}
-.hero img{width:100%;height:min(80vh,760px);object-fit:cover;object-position:50% 40%}
-.hero .panel{position:absolute;left:var(--gut);bottom:0;background:var(--paper);padding:36px 40px 32px;max-width:640px}
-.hero .panel p{color:var(--muted);margin:16px 0 24px}
-.hero .act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-.hero .act a.tel{font-weight:600}
+/* hero */
+.hero{padding:56px 0 88px;background:var(--mist)}
+.hero .grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.hero .copy{padding:0}
+.hero h1{margin:6px 0 20px}
+.hero .act{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.hero .pic{position:relative}
+.hero .pic img{border-radius:var(--r);width:100%;aspect-ratio:16/11;object-fit:cover}
+.badge{position:absolute;background:#fff;border-radius:var(--r);padding:16px 18px;box-shadow:0 12px 30px -12px rgba(13,54,50,.35);font-size:15px;line-height:1.4}
+.badge b{display:block;font-size:24px;font-family:"Newsreader",serif;font-weight:600;color:var(--petrol)}
+.badge--rating{left:-36px;bottom:40px}
+.badge--call{right:24px;top:-22px;background:var(--brass);color:#fff}
+.badge--call b{color:#fff;font-family:"Figtree";font-size:16px}
+.stars{color:var(--brass);letter-spacing:2px}
 
-/* prices: dense on purpose */
-.prices{padding:96px 0 88px}
-.prices .grid{display:grid;grid-template-columns:4fr 8fr;gap:48px}
-.prices .intro p{color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:17px}
-th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;font-size:14px;color:var(--muted);border-bottom:2px solid var(--ink)}
-td:last-child,th:last-child{text-align:right;white-space:nowrap;padding-right:0}
-td b{display:block;font-stretch:90%}
+/* figures */
+.figs{padding:56px 0 24px}
+.figs .row{display:grid;grid-template-columns:repeat(4,1fr)}
+.figs .row div{padding:0 24px 0 20px;border-left:2px solid var(--brass)}
+.figs b{display:block;font:500 44px/1 "Newsreader",serif;color:var(--petrol)}
+.figs span{color:var(--muted);font-size:15px}
+
+/* services teaser grid */
+.svc{background:#fff;padding-top:72px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{text-decoration:none;display:flex;flex-direction:column}
+.card img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .3s}
+.card:hover img{transform:scale(1.015)}
+.card h3{margin:18px 0 8px}
+.card p{color:var(--muted);font-size:16px;margin:0 0 12px}
+.card .link{align-self:flex-start;margin-top:auto}
+.card .price{font-size:14px;color:var(--brass-ink);font-weight:600;margin-bottom:6px}
+
+/* target groups band */
+.who{background:var(--petrol);color:#fff}
+.who .lead{color:#cfe3de}
+.who h2{color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden}
+.tile img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.tile div{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(8,30,28,.85));color:#fff}
+.tile b{display:block;font:500 22px "Newsreader",serif}
+.tile span{font-size:14px;color:#d9e7e4}
+
+/* process */
+.proc .grid{display:grid;grid-template-columns:6fr 6fr;gap:64px;align-items:center}
+.proc img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.steps{list-style:none;margin:28px 0 0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font:500 30px/1 "Newsreader",serif;color:var(--brass)}
+.steps h3{font-size:20px;margin-bottom:4px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+.proc .note{position:relative}
+.proc .note .badge{left:24px;bottom:24px}
+
+/* prices */
+.prices{background:var(--mist)}
+.prices .grid{display:grid;grid-template-columns:8fr 4fr;gap:32px;align-items:start}
+.ptable{background:#fff;border-radius:var(--r);padding:8px 28px}
+table{width:100%;border-collapse:collapse}
+td{padding:18px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td b{display:block;font-weight:600}
 td span{color:var(--muted);font-size:15px}
-.fine{font-size:15px;color:var(--muted);margin-top:16px}
+td.p{text-align:right;white-space:nowrap;font:500 24px "Newsreader",serif;color:var(--petrol);padding-left:24px}
+td.p small{display:block;font:400 13px "Figtree";color:var(--muted)}
+.side{background:var(--petrol);color:#fff;border-radius:var(--r);overflow:hidden}
+.side img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.side div{padding:24px}
+.side h3{color:#fff;margin-bottom:8px}
+.side p{color:#cfe3de;font-size:16px}
+.fine{font-size:14px;color:var(--muted);margin-top:16px}
 
-/* month: sandstone band, photo bleeds to the left edge */
-.month{background:var(--stone);display:grid;grid-template-columns:7fr 5fr;align-items:stretch}
-.month img{width:100%;height:100%;object-fit:cover;min-height:520px}
-.month .txt{padding:72px var(--gut) 72px 56px;max-width:560px}
-.month ol{list-style:none;margin:28px 0 0;padding:0}
-.month li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(30,28,26,.25)}
-.month li b{font-stretch:85%;font-size:20px}
-.month li p{margin:0}
+/* team */
+.team .people{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.person img{border-radius:var(--r);aspect-ratio:3/4;object-fit:cover;width:100%}
+.person b{display:block;font:500 21px "Newsreader",serif;margin-top:14px}
+.person span{color:var(--muted);font-size:15px}
+.person p{font-size:15px;margin:8px 0 0}
 
-/* office */
-.office{padding:96px 0 0}
-.office .head{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end;margin-bottom:40px}
-.office figure{margin:0}
-.office figcaption{font-size:15px;color:var(--muted);padding:12px var(--gut) 0;max-width:var(--wrap);margin:0 auto}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;padding-top:56px;padding-bottom:96px}
-.facts h3{margin-bottom:8px}
-.facts p{font-size:17px}
-.facts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:17px}
-.facts dt{color:var(--muted)}
-.facts dd{margin:0}
+/* about */
+.about{background:var(--mist)}
+.about .grid{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+.collage{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:560px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.collage img:first-child{grid-row:1/3}
+.sig{font:italic 500 28px "Newsreader",serif;color:var(--petrol);margin-top:8px}
 
-/* contact: stove green */
-.contact{background:var(--stove);color:var(--stove-ink);padding:88px 0}
-.contact .grid{display:grid;grid-template-columns:5fr 7fr;gap:64px}
-.contact p{color:#d9dccd}
-.contact .note{display:flex;gap:20px;align-items:center;margin-top:32px}
-.contact .note img{width:132px;height:132px;object-fit:cover}
-.contact .note p{margin:0;font-size:16px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:block;font-size:15px;margin-bottom:6px;color:var(--stove-ink)}
-input,select,textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1px solid #a9ae96;background:#fff;color:var(--ink);border-radius:2px}
-textarea{min-height:110px;resize:vertical}
+/* reviews */
+.reviews .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.quote{border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.quote blockquote{margin:12px 0 20px;font:500 20px/1.45 "Newsreader",serif}
+.quote footer{margin-top:auto;font-size:15px;color:var(--muted)}
+.quote footer b{color:var(--ink)}
+.rhead{display:flex;align-items:center;gap:20px}
+.rhead .score{font:500 56px/1 "Newsreader",serif;color:var(--petrol)}
+
+/* guides */
+.guides{background:#fff;padding-top:0}
+.guides .cards .meta{font-size:14px;color:var(--muted);margin-top:14px}
+.guides .card h3{margin-top:6px}
+
+/* faq */
+.faq{background:var(--mist)}
+.faq .grid{display:grid;grid-template-columns:4fr 8fr;gap:64px}
+details{background:#fff;border-radius:var(--r);margin-bottom:12px;padding:0 24px}
+summary{cursor:pointer;list-style:none;font-weight:600;padding:20px 0;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--brass)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:0 0 20px}
+
+/* contact */
+.contact{background:var(--petrol);color:#fff}
+.contact .grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.contact h2{color:#fff}
+.contact .lead{color:#cfe3de}
+.contact .who-calls{display:flex;gap:16px;align-items:center;margin-top:28px;background:rgba(255,255,255,.08);border-radius:var(--r);padding:16px}
+.contact .who-calls img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.contact .who-calls p{margin:0;font-size:15px;color:#e3eeec}
+form{background:#fff;color:var(--ink);border-radius:var(--r);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #b9c8c4;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
 .full{grid-column:1/-1}
-input:user-invalid,.tried input:invalid{border-color:#e8a29a;box-shadow:0 0 0 2px #e8a29a}
-.err{display:none;font-size:15px;color:#ffd2cc;margin-top:6px}
-input:user-invalid + .err,.tried input:invalid + .err{display:block}
-form .btn{background:#fff;color:var(--ink)}
-form .btn:hover{background:var(--stone)}
-.done{display:none;grid-column:1/-1;background:#fff;color:var(--ink);padding:24px}
+.tried input:invalid{border-color:#c0392b;box-shadow:0 0 0 2px #f3c7c1}
+.err{display:none;font-size:14px;color:#a3281b;margin-top:6px}
+.tried input:invalid + .err{display:block}
+.privacy{font-size:13px;color:var(--muted);margin:0}
+.done{display:none;grid-column:1/-1;padding:8px 0}
 form.sent>*:not(.done){display:none}
 form.sent .done{display:block}
 
-footer{padding:32px 0 48px;font-size:15px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px}
+/* footer */
+.foot{background:var(--petrol-2);color:#cddcd9;padding:64px 0 32px;font-size:15px}
+.foot .grid{display:grid;grid-template-columns:4fr 3fr 3fr 2fr;gap:40px}
+.foot b{color:#fff;display:block;margin-bottom:10px}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot ul{list-style:none;margin:0;padding:0;line-height:2}
+.foot .bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:48px;padding-top:20px;display:flex;flex-wrap:wrap;gap:12px 28px}
 
-@media (max-width:900px){
+@media (max-width:960px){
+  section{padding:64px 0}
+  .util .hide{display:none}
   .top nav{display:none}
   .top .btn{display:none}
-  .top .tel{margin-left:auto}
-  .hero img{height:56vh}
-  .hero .panel{position:static;padding:28px var(--gut) 8px;max-width:none}
-  .prices .grid,.office .head,.contact .grid{grid-template-columns:1fr;gap:28px}
-  .month{grid-template-columns:1fr}
-  .month img{min-height:0;aspect-ratio:3/2}
-  .month .txt{padding:48px var(--gut)}
-  .facts{grid-template-columns:1fr;gap:32px}
-  form{grid-template-columns:1fr}
-  .prices,.office{padding-top:64px}
-  td span{display:block}
-  .prices .grid>*{min-width:0}
-  thead{display:none}
-  tr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;border-bottom:1px solid var(--line);padding:14px 0}
-  td{border:0;padding:0}
-  td:nth-child(2){grid-row:2;font-size:15px;color:var(--muted)}
-  td:last-child{grid-row:1/3;grid-column:2}
-  tbody tr:first-child{border-top:2px solid var(--ink)}
+  .hero{background:var(--mist)}
+  .hero .grid,.proc .grid,.prices .grid,.about .grid,.faq .grid,.contact .grid{grid-template-columns:1fr;gap:36px}
+  .hero .copy{padding:8px 0 0}
+  .badge--rating{left:12px;bottom:12px}
+  .badge--call{right:12px;top:-16px}
+  .figs{padding:48px 0}
+  .figs .row{grid-template-columns:1fr 1fr}
+  .cards,.reviews .quotes{grid-template-columns:1fr}
+  .tiles,.team .people{grid-template-columns:1fr 1fr}
+  .collage{height:420px}
+  .head{display:block}
+  form{grid-template-columns:1fr;padding:24px}
+  .foot .grid{grid-template-columns:1fr 1fr}
+  td.p{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","name":"Lindmann Steuerberatung","address":{"@type":"PostalAddress","streetAddress":"Königsbrücker Straße 28","postalCode":"01099","addressLocality":"Dresden"},"telephone":"+49 351 8104270","openingHours":["Mo-Th 08:00-17:00","Fr 08:00-13:00"],"url":"https://lindmann-steuer.example/"}</script>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="name" href="#">Lindmann<small>Steuerberatung</small></a>
-    <nav aria-label="Hauptnavigation">
-      <a href="#preise">Preise</a>
-      <a href="#ablauf">Ablauf</a>
-      <a href="#kanzlei">Kanzlei</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-    <a class="tel num" href="tel:+493518104270">0351 810 42 70</a>
-    <a class="btn" href="#kontakt">Erstgespräch</a>
-  </div>
-</header>
+<div class="util"><div class="wrap">
+  <span class="hide">Königsbrücker Straße 28, 01099 Dresden</span>
+  <span class="hide">Mo–Do 8–17 Uhr, Fr 8–13 Uhr</span>
+  <a class="right num" href="tel:+493518104270">0351 810 42 70</a>
+  <a class="hide" href="mailto:kanzlei@lindmann-steuer.example">kanzlei@lindmann-steuer.example</a>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><span class="mark">L</span><span><b>Lindmann</b><small>Steuerberatung · Dresden</small></span></a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="#team">Team</a><a href="#ratgeber">Ratgeber</a><a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="btn" href="#kontakt">Erstgespräch vereinbaren</a>
+</div></header>
 
 <main>
-<section class="hero">
-  <img src="img/tuer.jpg" width="1344" height="752" alt="Die rote Haustür der Königsbrücker Straße 28 mit dem Messingschild Lindmann Steuerberatung">
-  <div class="panel">
-    <h1>Steuerberatung für Selbst&shy;ständige und kleine Betriebe in der Neustadt</h1>
-    <p>Königsbrücker Straße 28, erste Etage links. Buchhaltung, Umsatzsteuer, Lohn und Jahresabschluss, seit 2004 im selben Haus.</p>
+<section class="hero"><div class="wrap grid">
+  <div class="copy">
+    <span class="label">Steuerkanzlei in Dresden-Neustadt seit 2004</span>
+    <h1>Steuerberatung für Selbstständige und Betriebe in Dresden</h1>
+    <p class="lead">Wir übernehmen Buchhaltung, Lohn, Jahresabschluss und Steuererklärung für Handwerk, Gastronomie, Praxen und Freiberufler. Sie haben eine feste Ansprechpartnerin und wissen vorher, was es kostet.</p>
     <div class="act">
-      <a class="btn" href="#kontakt">Erstgespräch vereinbaren</a>
-      <a class="tel num" href="tel:+493518104270">oder anrufen: 0351 810 42 70</a>
+      <a class="btn" href="#kontakt">Kostenloses Erstgespräch</a>
+      <a class="btn btn--ghost num" href="tel:+493518104270">0351 810 42 70</a>
     </div>
   </div>
-</section>
-
-<section class="prices" id="preise">
-  <div class="wrap grid">
-    <div class="intro">
-      <h2>Was es kostet</h2>
-      <p>Pauschalen für die laufende Arbeit, damit Sie im Dezember keine Überraschung erleben. Was nicht hineinpasst, sagen wir vorher.</p>
-    </div>
-    <div>
-      <table>
-        <thead><tr><th>Leistung</th><th>Für wen</th><th>im Monat</th></tr></thead>
-        <tbody>
-          <tr><td><b>Buchhaltung und Umsatzsteuer</b><span>laufend, Voranmeldung bis zum 10.</span></td><td>Selbstständige ohne Angestellte, bis 60 Belege</td><td class="num">149 €</td></tr>
-          <tr><td><b>Dazu Einnahmenüberschuss&shy;rechnung</b><span>einmal im Jahr, mit Gespräch</span></td><td>wie oben</td><td class="num">+ 35 €</td></tr>
-          <tr><td><b>Betrieb</b><span>Buchhaltung, Lohn, Bilanz, Quartalsgespräch</span></td><td>bis 10 Mitarbeitende, bis 200 Belege</td><td class="num">389 €</td></tr>
-          <tr><td><b>Lohnabrechnung einzeln</b><span>pro Person</span></td><td>wenn Sie die Buchhaltung selbst machen</td><td class="num">24 €</td></tr>
-          <tr><td><b>Erstgespräch</b><span>45 Minuten, hier oder per Video</span></td><td>alle</td><td class="num">0 €</td></tr>
-        </tbody>
-      </table>
-      <p class="fine">Alle Preise zzgl. 19 % USt. Abrechnung nach Steuerberatervergütungsverordnung, die Pauschale vereinbaren wir schriftlich.</p>
-    </div>
+  <div class="pic">
+    <img src="img/v3/hero.jpg" width="1340" height="750" alt="Steuerberaterin Anna Lindmann bespricht mit einem Handwerksmeister seine Unterlagen am Besprechungstisch">
+    <div class="badge badge--call"><b>Rückruf am selben Werktag</b></div>
+    <div class="badge badge--rating"><span class="stars" aria-hidden="true">★★★★★</span><b class="num">4,8 von 5</b>63 Google-Bewertungen, Stand 11/2026</div>
   </div>
-</section>
+</div></section>
 
-<section class="month" id="ablauf">
-  <img src="img/schreibtisch.jpg" width="1024" height="688" alt="Schreibtisch am Fenster mit offenem Ordner, einem Karton voller Kassenbons und einer Rechenmaschine" loading="lazy">
-  <div class="txt">
-    <h2>Ein Monat mit uns</h2>
-    <p>Belege im Schuhkarton nehmen wir auch. Leichter wird es, wenn sie laufend kommen.</p>
-    <ol>
-      <li><b class="num">bis 5.</b><p>Sie laden die Belege des Vormonats in die App, schicken sie per Mail oder bringen sie vorbei.</p></li>
-      <li><b class="num">bis 10.</b><p>Wir buchen, prüfen und schicken die Umsatzsteuer-Voranmeldung ans Finanzamt.</p></li>
-      <li><b class="num">um den 15.</b><p>Sie bekommen eine Seite mit Umsatz, Kosten und dem, was fürs Finanzamt zurückgelegt werden sollte.</p></li>
+<div class="figs"><div class="wrap row">
+  <div><b class="num">2004</b><span>gegründet, seitdem im selben Haus</span></div>
+  <div><b class="num">ca. 180</b><span>Mandanten aus Dresden und Umgebung</span></div>
+  <div><b class="num">4</b><span>Menschen, die Ihre Unterlagen kennen</span></div>
+  <div><b class="num">1 Werktag</b><span>bis zur Antwort auf Ihre Frage</span></div>
+</div></div>
+
+<section class="svc" id="leistungen"><div class="wrap">
+  <div class="head">
+    <div><span class="label">Leistungen</span><h2>Was wir für Sie übernehmen</h2></div>
+    <p class="lead">Einzeln oder als Paket. Die laufenden Arbeiten rechnen wir als feste Monatspauschale ab.</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="#preise"><img src="img/v3/l-buchhaltung.jpg" width="800" height="603" alt="Bilanzbuchhalterin Jana Reuter verbucht Belege am Schreibtisch" loading="lazy"><h3>Laufende Buchhaltung</h3><p>Belege per App, Mail oder im Briefkasten. Wir buchen monatlich und melden die Umsatzsteuer.</p><span class="price num">ab 149 € im Monat</span><span class="link">Mehr erfahren</span></a>
+    <a class="card" href="#preise"><img src="img/v3/l-lohn.jpg" width="800" height="603" alt="Lohnbuchhalter Tom Weigel telefoniert mit einem Mandanten" loading="lazy"><h3>Lohn und Gehalt</h3><p>Abrechnungen, Meldungen an Krankenkassen und Finanzamt, Bescheinigungen für Ihr Team.</p><span class="price num">ab 24 € pro Person</span><span class="link">Mehr erfahren</span></a>
+    <a class="card" href="#preise"><img src="img/v3/l-abschluss.jpg" width="800" height="603" alt="Bäckermeister und seine Frau besprechen mit der Steuerberaterin den Jahresabschluss" loading="lazy"><h3>Jahresabschluss</h3><p>Bilanz oder Einnahmenüberschussrechnung, mit einem Gespräch darüber, was das Jahr gebracht hat.</p><span class="price num">nach Umfang, Angebot vorab</span><span class="link">Mehr erfahren</span></a>
+    <a class="card" href="#preise"><img src="img/v3/l-steuer.jpg" width="800" height="603" alt="Paar sitzt am Küchentisch mit einem Brief vom Finanzamt und einem Laptop" loading="lazy"><h3>Einkommensteuer</h3><p>Für Selbstständige und Angestellte mit Nebeneinkünften, Vermietung oder Photovoltaik.</p><span class="price num">ab 290 € pro Jahr</span><span class="link">Mehr erfahren</span></a>
+    <a class="card" href="#kontakt"><img src="img/v3/l-gruendung.jpg" width="800" height="603" alt="Gründerin hinter dem Tresen ihres neuen Cafés mit der Steuerberaterin und einem Tablet" loading="lazy"><h3>Gründung</h3><p>Rechtsform, Fragebogen zur steuerlichen Erfassung, Kleinunternehmer ja oder nein.</p><span class="price num">Erstgespräch kostenlos</span><span class="link">Mehr erfahren</span></a>
+    <a class="card" href="#kontakt"><img src="img/v3/l-nachfolge.jpg" width="800" height="603" alt="Tischlermeister und seine Tochter sprechen in der Werkstatt mit der Steuerberaterin über die Übergabe" loading="lazy"><h3>Nachfolge und Übergabe</h3><p>Wenn der Betrieb an Kinder oder Mitarbeitende geht: Planung über mehrere Jahre.</p><span class="price num">nach Umfang</span><span class="link">Mehr erfahren</span></a>
+  </div>
+</div></section>
+
+<section class="who on-dark"><div class="wrap">
+  <div class="head">
+    <div><span class="label">Für wen wir arbeiten</span><h2>Betriebe, die wir kennen</h2></div>
+    <p class="lead">Wir kennen die Abläufe in diesen Branchen: Baustellen und Material, Trinkgeld und Kasse, Kassenabrechnung und Praxisbedarf.</p>
+  </div>
+  <div class="tiles">
+    <div class="tile"><img src="img/v3/b-handwerk.jpg" width="800" height="800" alt="Elektriker montiert einen Sicherungskasten" loading="lazy"><div><b>Handwerk</b><span>Elektro, Tischlerei, Bäckerei, Sanitär</span></div></div>
+    <div class="tile"><img src="img/v3/b-gastro.jpg" width="800" height="800" alt="Restaurantinhaber am Küchenpass" loading="lazy"><div><b>Gastronomie</b><span>Restaurants, Cafés, Bars</span></div></div>
+    <div class="tile"><img src="img/v3/b-praxis.jpg" width="800" height="800" alt="Physiotherapeutin behandelt die Schulter eines Patienten" loading="lazy"><div><b>Praxen</b><span>Physio, Logopädie, Heilpraxis</span></div></div>
+    <div class="tile"><img src="img/v3/b-frei.jpg" width="800" height="800" alt="Grafikdesigner arbeitet in einem Atelier" loading="lazy"><div><b>Freiberufler</b><span>Design, IT, Beratung</span></div></div>
+  </div>
+</div></section>
+
+<section class="proc"><div class="wrap grid">
+  <div class="note">
+    <img src="img/besprechung.jpg" width="1024" height="688" alt="Besprechungsraum der Kanzlei mit Holztisch und grünem Kachelofen" loading="lazy">
+    <div class="badge"><b>45 Minuten</b>Erstgespräch, hier oder per Video</div>
+  </div>
+  <div>
+    <span class="label">So fangen wir an</span>
+    <h2>Vom ersten Anruf bis zur ersten Monatsübersicht</h2>
+    <ol class="steps">
+      <li><div><h3>Erstgespräch</h3><p>Sie bringen den letzten Steuerbescheid mit. Wir sagen, was wir übernehmen und was es kostet.</p></div></li>
+      <li><div><h3>Angebot und Vollmacht</h3><p>Sie bekommen die Pauschale schriftlich. Mit Ihrer Vollmacht holen wir die Unterlagen beim bisherigen Berater.</p></div></li>
+      <li><div><h3>Einrichtung</h3><p>Zugang zur Beleg-App, Kontoauszüge automatisch, ein fester Termin im Monat.</p></div></li>
+      <li><div><h3>Laufende Betreuung</h3><p>Bis zum 10. die Umsatzsteuer, um den 15. Ihre Monatsübersicht. Fragen beantworten wir am nächsten Werktag.</p></div></li>
     </ol>
   </div>
-</section>
+</div></section>
 
-<section class="office" id="kanzlei">
-  <div class="wrap head">
-    <h2>Die Kanzlei</h2>
-    <p>Vier Leute, zwei Räume zur Straße, ein Kachelofen. Wer anruft, spricht mit Frau Reuter oder mit mir, nicht mit einer Zentrale.</p>
+<section class="prices" id="preise"><div class="wrap">
+  <div class="head">
+    <div><span class="label">Preise</span><h2>Was es kostet</h2></div>
+    <p class="lead">Richtwerte für die häufigsten Fälle. Ihren Preis nennen wir nach dem Erstgespräch schriftlich.</p>
   </div>
-  <figure>
-    <img src="img/besprechung.jpg" width="1024" height="688" alt="Besprechungsraum mit langem Holztisch, Aktenregal mit Jahresordnern 2019 bis 2026 und grünem Kachelofen" loading="lazy" style="width:100%;max-height:640px;object-fit:cover;object-position:30% 50%">
-    <figcaption>Besprechungsraum, erste Etage. Die Ordner im Regal sind Muster, Ihre stehen im Archiv im Keller.</figcaption>
-  </figure>
-  <div class="wrap facts">
+  <div class="grid">
     <div>
-      <h3>Wer hier arbeitet</h3>
-      <p>Anna Lindmann, Steuerberaterin<br>Jana Reuter, Bilanzbuchhalterin<br>Tom Weigel, Lohn und Gehalt<br>Mia Schubert, Auszubildende</p>
+      <div class="ptable"><table>
+        <tr><td><b>Start</b><span>Selbstständige ohne Angestellte, bis 60 Belege im Monat. Buchhaltung, Umsatzsteuer-Voranmeldung</span></td><td class="p num">149 €<small>im Monat</small></td></tr>
+        <tr><td><b>Start mit Jahresabschluss</b><span>dazu Einnahmenüberschussrechnung und Jahresgespräch</span></td><td class="p num">184 €<small>im Monat</small></td></tr>
+        <tr><td><b>Betrieb</b><span>bis 10 Mitarbeitende, bis 200 Belege. Buchhaltung, Lohn, Bilanz, Quartalsgespräch</span></td><td class="p num">389 €<small>im Monat</small></td></tr>
+        <tr><td><b>Lohnabrechnung einzeln</b><span>wenn Sie die Buchhaltung selbst machen</span></td><td class="p num">24 €<small>pro Person</small></td></tr>
+        <tr><td><b>Einkommensteuererklärung</b><span>Angestellte mit Vermietung oder Nebeneinkünften</span></td><td class="p num">ab 290 €<small>pro Jahr</small></td></tr>
+      </table></div>
+      <p class="fine">Alle Preise zzgl. 19 % USt. Abrechnung nach Steuerberatervergütungsverordnung (StBVV), Pauschalen schriftlich vereinbart.</p>
     </div>
-    <div>
-      <h3>Für wen wir passen</h3>
-      <p>Handwerk, Gastronomie, Praxen und Freiberufler aus der Neustadt und Umgebung. Für Konzerne und internationale Steuerfragen empfehlen wir Kollegen.</p>
-    </div>
-    <div>
-      <h3>Erreichbar</h3>
-      <dl class="num">
-        <dt>Mo–Do</dt><dd>8 bis 17 Uhr</dd>
-        <dt>Fr</dt><dd>8 bis 13 Uhr</dd>
-        <dt>Bahn</dt><dd>Linie 7 und 8, Bischofsweg</dd>
-        <dt>Google</dt><dd>4,8 aus 63 Bewertungen, Stand 11/2026</dd>
-      </dl>
-    </div>
+    <aside class="side">
+      <img src="img/schreibtisch.jpg" width="1024" height="688" alt="Ordner, Kassenbons und Rechenmaschine auf einem Schreibtisch" loading="lazy">
+      <div><h3>Belege im Schuhkarton?</h3><p>Nehmen wir auch. Für das erste Jahr räumen wir auf, danach geht es laufend über die App.</p><a class="btn btn--light" href="#kontakt">Erstgespräch vereinbaren</a></div>
+    </aside>
   </div>
-</section>
+</div></section>
 
-<section class="contact" id="kontakt">
-  <div class="wrap grid">
-    <div>
-      <h2>Erstgespräch vereinbaren</h2>
-      <p>Bringen Sie den letzten Steuerbescheid mit. Nach 45 Minuten wissen Sie, was wir übernehmen und was es kostet.</p>
-      <p>Telefon <a class="num" href="tel:+493518104270">0351 810 42 70</a><br>E-Mail <a href="mailto:kanzlei@lindmann-steuer.example">kanzlei@lindmann-steuer.example</a></p>
-      <div class="note">
-        <img src="img/zettel.jpg" width="700" height="700" alt="Gelber Zettel auf einem Ordner: USt-VA Februar, bis 10.3." loading="lazy">
-        <p>Wir rufen am selben Werktag zurück. Was nicht sofort geht, steht danach auf so einem Zettel.</p>
-      </div>
-    </div>
-    <form id="f" novalidate>
-      <div><label for="n">Name</label><input id="n" name="name" autocomplete="name" required><div class="err">Bitte Ihren Namen eintragen.</div></div>
-      <div><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel" required pattern="[0-9 +/()-]{6,}"><div class="err">Bitte eine Telefonnummer, unter der wir Sie erreichen.</div></div>
-      <div class="full"><label for="a">Worum geht es?</label>
-        <select id="a" name="anliegen"><option>Laufende Buchhaltung</option><option>Steuererklärung</option><option>Lohn</option><option>Gründung</option><option>Etwas anderes</option></select></div>
-      <div class="full"><label for="m">Nachricht (freiwillig)</label><textarea id="m" name="msg"></textarea></div>
-      <div class="full"><button class="btn" type="submit">Rückruf anfragen</button></div>
-      <div class="done" role="status"><b>Danke, ist angekommen.</b><br>Frau Reuter ruft Sie heute oder am nächsten Werktag zurück.</div>
-    </form>
+<section class="team" id="team"><div class="wrap">
+  <div class="head">
+    <div><span class="label">Team</span><h2>Wer Ihre Unterlagen bearbeitet</h2></div>
+    <p class="lead">Kein Callcenter, keine wechselnden Sachbearbeiter. Sie wissen, wer an Ihrem Abschluss sitzt.</p>
   </div>
-</section>
+  <div class="people">
+    <div class="person"><img src="img/v3/team-lindmann.jpg" width="600" height="796" alt="Anna Lindmann" loading="lazy"><b>Anna Lindmann</b><span>Steuerberaterin, Inhaberin</span><p>Jahresabschlüsse, Gründung, Nachfolge</p></div>
+    <div class="person"><img src="img/v3/team-reuter.jpg" width="600" height="796" alt="Jana Reuter" loading="lazy"><b>Jana Reuter</b><span>Bilanzbuchhalterin</span><p>Laufende Buchhaltung, erste Anlaufstelle am Telefon</p></div>
+    <div class="person"><img src="img/v3/team-weigel.jpg" width="600" height="796" alt="Tom Weigel" loading="lazy"><b>Tom Weigel</b><span>Lohn und Gehalt</span><p>Lohnabrechnung für rund 300 Beschäftigte</p></div>
+    <div class="person"><img src="img/v3/team-schubert.jpg" width="600" height="796" alt="Mia Schubert" loading="lazy"><b>Mia Schubert</b><span>Auszubildende, 2. Jahr</span><p>Belegerfassung und Post</p></div>
+  </div>
+</div></section>
+
+<section class="about"><div class="wrap grid">
+  <div class="collage">
+    <img src="img/tuer.jpg" width="1344" height="752" alt="Rote Haustür mit Messingschild der Kanzlei" loading="lazy">
+    <img src="img/zettel.jpg" width="700" height="700" alt="Gelber Zettel mit einer Frist auf einem Ordner" loading="lazy">
+    <img src="img/v3/team-reuter.jpg" width="600" height="796" alt="" aria-hidden="true" loading="lazy" style="object-position:50% 20%">
+  </div>
+  <div>
+    <span class="label">Über die Kanzlei</span>
+    <h2>Zwanzig Jahre in der Neustadt</h2>
+    <p>Ich habe die Kanzlei 2004 mit einem Schreibtisch und drei Mandanten aus der Nachbarschaft gegründet: einer Bäckerei, einem Elektriker und einer Physiotherapeutin. Alle drei sind heute noch dabei.</p>
+    <p>Wir sind bewusst klein geblieben. Bei uns ruft niemand eine Zentrale an, und Fristen stehen auf einem Zettel, bevor sie drücken.</p>
+    <p class="sig">Anna Lindmann</p>
+  </div>
+</div></section>
+
+<section class="reviews"><div class="wrap">
+  <div class="head">
+    <div><span class="label">Bewertungen</span><h2>Was Mandanten auf Google schreiben</h2></div>
+    <div class="rhead"><span class="score num">4,8</span><span><span class="stars" aria-hidden="true">★★★★★</span><br>63 Bewertungen, Stand 11/2026</span></div>
+  </div>
+  <div class="quotes">
+    <figure class="quote"><span class="stars" aria-hidden="true">★★★★★</span><blockquote>Seit drei Jahren keine Nachzahlung mehr, die uns überrascht hat. Frau Reuter meldet sich, bevor etwas fällig wird.</blockquote><footer><b>Marco K.</b>, Elektrobetrieb, Oktober 2026</footer></figure>
+    <figure class="quote"><span class="stars" aria-hidden="true">★★★★★</span><blockquote>Ich kam mit einem Karton Belegen aus zwei Jahren. Nach sechs Wochen war alles nachgeholt, und der Preis stand vorher fest.</blockquote><footer><b>Sophie L.</b>, Café, August 2026</footer></figure>
+    <figure class="quote"><span class="stars" aria-hidden="true">★★★★☆</span><blockquote>Fachlich sehr gut und gut erreichbar. Die App für Belege musste ich mir erst erklären lassen, jetzt läuft es.</blockquote><footer><b>Dr. Henrik B.</b>, Praxis, Juni 2026</footer></figure>
+  </div>
+  <p class="fine">Die Bewertungen stammen aus unserem Google-Unternehmensprofil. Wir prüfen nicht, ob die Verfasser tatsächlich Mandanten sind (§ 5b Abs. 3 UWG). Namen auf Wunsch gekürzt. Fiktive Beispielbewertungen.</p>
+</div></section>
+
+<section class="guides" id="ratgeber"><div class="wrap">
+  <div class="head">
+    <div><span class="label">Ratgeber</span><h2>Aktuelles aus der Kanzlei</h2></div>
+    <a class="link" href="#">Alle Beiträge</a>
+  </div>
+  <div class="cards">
+    <a class="card" href="#"><img src="img/zettel.jpg" width="700" height="700" alt="Zettel mit einer Umsatzsteuer-Frist" loading="lazy" style="aspect-ratio:4/3"><p class="meta">Fristen · 3. Dezember 2026</p><h3>Umsatzsteuer 2027: Welche Termine Sie eintragen sollten</h3><span class="link">Weiterlesen</span></a>
+    <a class="card" href="#"><img src="img/v3/b-handwerk.jpg" width="800" height="800" alt="Elektriker bei der Arbeit" loading="lazy" style="aspect-ratio:4/3"><p class="meta">Handwerk · 18. November 2026</p><h3>E-Rechnung im Handwerk: Was ab 2027 für kleine Betriebe gilt</h3><span class="link">Weiterlesen</span></a>
+    <a class="card" href="#"><img src="img/v3/l-gruendung.jpg" width="800" height="603" alt="Gründerin in ihrem Café" loading="lazy"><p class="meta">Gründung · 29. Oktober 2026</p><h3>Kleinunternehmer oder nicht? Eine Rechnung mit echten Zahlen</h3><span class="link">Weiterlesen</span></a>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap grid">
+  <div><span class="label">Fragen</span><h2>Häufige Fragen</h2><p class="lead" style="margin-top:12px">Ihre Frage ist nicht dabei? Rufen Sie an, Frau Reuter hilft weiter.</p></div>
+  <div>
+    <details open><summary>Kann ich mitten im Jahr wechseln?</summary><p>Ja. Mit Ihrer Vollmacht fordern wir die Unterlagen beim bisherigen Berater an. Der Wechsel dauert meist zwei bis vier Wochen.</p></details>
+    <details><summary>Muss ich zu Ihnen in die Kanzlei kommen?</summary><p>Nein. Das Erstgespräch geht auch per Video, Belege kommen über die App. Viele Mandanten sehen wir einmal im Jahr zum Abschlussgespräch.</p></details>
+    <details><summary>Was passiert, wenn mehr Belege anfallen als vereinbart?</summary><p>Wir sprechen Sie an, bevor wir etwas berechnen. Liegen Sie dauerhaft darüber, passen wir die Pauschale schriftlich an.</p></details>
+    <details><summary>Betreuen Sie auch Mandanten außerhalb Dresdens?</summary><p>Ja, aus ganz Sachsen. Die meisten kommen aus Dresden, Radebeul und dem Umland.</p></details>
+  </div>
+</div></section>
+
+<section class="contact on-dark" id="kontakt"><div class="wrap grid">
+  <div>
+    <span class="label">Kontakt</span>
+    <h2>Erstgespräch vereinbaren</h2>
+    <p class="lead">45 Minuten, kostenlos, hier in der Neustadt oder per Video. Danach wissen Sie, was wir übernehmen und was es kostet.</p>
+    <p style="margin-top:20px">Telefon <a class="num" href="tel:+493518104270">0351 810 42 70</a><br>E-Mail <a href="mailto:kanzlei@lindmann-steuer.example">kanzlei@lindmann-steuer.example</a><br>Königsbrücker Straße 28, 01099 Dresden</p>
+    <div class="who-calls"><img src="img/v3/team-reuter.jpg" width="600" height="796" alt="Jana Reuter" loading="lazy"><p><b>Jana Reuter</b> ruft Sie zurück, heute oder am nächsten Werktag.</p></div>
+  </div>
+  <form id="f" novalidate>
+    <div><label for="n">Name</label><input id="n" name="name" autocomplete="name" required><div class="err">Bitte Ihren Namen eintragen.</div></div>
+    <div><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel" required pattern="[0-9 +/()-]{6,}"><div class="err">Bitte eine Nummer, unter der wir Sie erreichen.</div></div>
+    <div class="full"><label for="a">Worum geht es?</label><select id="a" name="anliegen"><option>Laufende Buchhaltung</option><option>Lohn</option><option>Jahresabschluss</option><option>Einkommensteuer</option><option>Gründung</option><option>Etwas anderes</option></select></div>
+    <div class="full"><label for="m">Nachricht (freiwillig)</label><textarea id="m" name="msg"></textarea></div>
+    <div class="full"><button class="btn" type="submit">Rückruf anfragen</button></div>
+    <p class="privacy full">Wir verwenden Ihre Angaben nur für den Rückruf. Mehr in der <a href="#">Datenschutzerklärung</a>.</p>
+    <div class="done" role="status"><h3>Danke, ist angekommen.</h3><p>Jana Reuter ruft Sie heute oder am nächsten Werktag zurück.</p></div>
+  </form>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Lindmann Steuerberatung (fiktives Beispiel)</span>
-    <a href="#">Impressum</a><a href="#">Datenschutz</a>
+<footer class="foot"><div class="wrap">
+  <div class="grid">
+    <div><a class="logo" href="#" style="color:#fff"><span class="mark" style="background:#fff;color:var(--petrol)">L</span><span><b style="margin:0">Lindmann</b><small style="color:#cddcd9">Steuerberatung · Dresden</small></span></a><p style="margin-top:16px">Steuerberatung für Selbstständige und Betriebe in Dresden-Neustadt, seit 2004.</p></div>
+    <div><b>Kontakt</b>Königsbrücker Straße 28<br>01099 Dresden<br><a class="num" href="tel:+493518104270">0351 810 42 70</a><br><a href="mailto:kanzlei@lindmann-steuer.example">kanzlei@lindmann-steuer.example</a></div>
+    <div><b>Öffnungszeiten</b><span class="num">Mo–Do 8–17 Uhr<br>Fr 8–13 Uhr</span><br>Straßenbahn 7 und 8, Haltestelle Bischofsweg</div>
+    <div><b>Kanzlei</b><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#preise">Preise</a></li><li><a href="#team">Team</a></li><li><a href="#ratgeber">Ratgeber</a></li></ul></div>
   </div>
-</footer>
+  <div class="bottom"><span>© 2026 Lindmann Steuerberatung (fiktives Beispiel, Fotos mit KI erzeugt als Platzhalter)</span><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Berufsrechtliche Angaben</a></div>
+</div></footer>
 
 <script>
 document.getElementById('f').addEventListener('submit',function(e){

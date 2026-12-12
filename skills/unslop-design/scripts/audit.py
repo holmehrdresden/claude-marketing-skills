@@ -102,6 +102,9 @@ def static_audit(path):
 
     # 1 everything in a card
     cards = len(re.findall(r"(?<![\w-])card(?![\w-])|(?<![\w-])card--", classes))
+    # clickable teaser cards (<a class="card">) are fine (confirmed in review); count only static ones
+    linked = len(re.findall(r'<a\b[^>]*class="[^"]*(?<![\w-])card(?![\w-])', src))
+    cards -= linked
     if cards >= 9:
         hit(1, "Everything in a card", "H", f"{cards} card elements")
     # 2 three icon cards in a row
@@ -202,7 +205,7 @@ def static_audit(path):
        (re.search(r"IntersectionObserver", src) and re.search(r"classList\.add\(['\"](in|visible|show|is-visible|revealed|animate)['\"]", src)):
         hit(38, "Sections fade in on scroll", "M", "scroll reveal")
     # 14 two-word sentences
-    short = [s for s in re.split(r"(?<=[.!?])\s+", body_text) if 0 < len(s.split()) <= 2 and s.strip().endswith(".") and not re.search(r"\d", s)]
+    short = [s for s in re.split(r"(?<=[.!?])\s+", body_text) if 0 < len(s.split()) <= 2 and s.strip().endswith(".") and not re.search(r"\d", s) and not re.search(r"(^|\s)\w{1,3}\.$", s.strip())]
     if len(short) >= 4:
         hit(14, "Two-word sentences", "M", f"{len(short)}: " + " ".join(short[:4]))
     # craft: text-wrap balance, tabular nums
@@ -226,10 +229,14 @@ def render_audit(path):
     if data.get("tabular"):
         HITS.append({"tell": "craft", "name": "Numbers without tabular-nums", "sev": "L", "detail": f"{len(data['tabular'])}, e.g. {data['tabular'][0]}"})
     share = data.get("photo_share")
-    if share is not None and share < 0.25:
-        hit(41, "No material on the first screen", "H", f"real photos cover {share:.0%} of the first screen (human sites: usually 40–100 %); {data.get('big_images', 0)} large images on the page")
+    if share is not None and share < 0.15:
+        hit(41, "No material on the first screen", "H", f"real photos cover {share:.0%} of the first screen (reference sites: usually 20–100 %); {data.get('big_images', 0)} large images on the page")
     elif share is not None:
         HITS.append({"tell": "info", "name": "Material", "sev": "L", "detail": f"photos cover {share:.0%} of the first screen, {data.get('big_images', 0)} large images on the page"})
+    imgs, height = data.get("big_images", 0), data.get("page_height", 0)
+    landing = "--landing" in sys.argv
+    if imgs < (4 if landing else 8) or (not landing and height < 4500):
+        hit(51, "Too short / too empty", "H", f"{imgs} large images, page {height/900:.1f} screens high (website: aim for 10–14 sections and one or more photos each; use --landing for ads landing pages)")
     if data.get("card_kit", 0) >= 3:
         hit(42, "SaaS card kit (rounded blocks with soft shadow)", "H", f"{data['card_kit']} blocks with radius ≥ 12 px and a shadow")
     default_fonts = re.compile(r"^(system-ui|-apple-system|blinkmacsystemfont|segoe ui|roboto|inter|geist|instrument (sans|serif)|source serif|space grotesk|fraunces|dm sans|dm serif|plus jakarta sans|manrope|ui-sans-serif|helvetica neue|arial)", re.I)

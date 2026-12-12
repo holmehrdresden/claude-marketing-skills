@@ -64,6 +64,7 @@ const { chromium } = require('playwright');
       photo += w * h;
     });
     out.photo_share = Math.min(1, photo / (vw * vh));
+    out.page_height = document.documentElement.scrollHeight;
     out.big_images = [...document.images].filter(i => i.getBoundingClientRect().width > 300 && !/\.svg/.test(i.currentSrc || i.src)).length;
 
     // 6. SaaS card kit: rounded blocks with soft shadow

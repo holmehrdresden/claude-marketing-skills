@@ -154,12 +154,13 @@ Most AI-built pages now avoid purple gradients, and they still look generated. W
 
 <img src="skills/unslop-design/examples/before-after.jpg" alt="The same tax advisor page in three stages: AI draft, AI tells removed but still generic, rebuilt material-first" width="100%">
 
-<sub>The same fictional tax advisor in three stages. 1: the AI draft (slop score 52). 2: every classic tell removed. It still reads as AI, so the audit now flags it. 3: rebuilt material-first, with the house door, the desk and the meeting room carrying the page and the colours taken from them.</sub>
+<sub>The same fictional tax advisor in four stages. 1: the AI draft. 2: every classic tell removed, still empty. 3: material first, but rejected in review as too short and without people. 4: rebuilt after a yes/no review of 17 human-made reference sites: 13 sections, team and customers in the photos, one consistent corporate design.</sub>
 
 - **50 tells with fixes**, including the second wave: the SaaS card kit, cream + terracotta, near-black + acid green, broadsheet chrome, default type stacks and slogan headlines.
 - **Material first.** Collect the place, the work, the facts and one hand-made detail, then derive the first screen, 2–3 colours, the type and the density from them. Keep navigation conventional.
 - **Measured audit.** `audit.py --render` checks the photo share of the first screen, card kits, fonts, palettes, contrast, concentric radii and tabular numbers, and prints a slop score.
-- **Research included.** Contact sheets of the 19 compared sites and what transfers to small businesses.
+- **Trained on real taste.** We reviewed 17 reference sites (Vonovia, AOK, local Dresden businesses, Pinterest picks) with yes/no questions. The confirmed rules: rich and long beats empty and clean, people in the photos, real numbers only, typography from the client's corporate design.
+- **Research included.** Contact sheets of the compared and reference sites, and what transfers to small businesses.
 
 ## SEO skill
 

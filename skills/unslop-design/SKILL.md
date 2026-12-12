@@ -9,15 +9,17 @@ This skill makes pages that look designed by people, not generated. It works on 
 
 **Core idea, from our live comparison of 10 Show HN sites and 9 studio and brand sites (`references/human-vs-ai.md`):** the difference is not decoration but **material**. On human sites, real photos, products, places and facts carry the first screen, and the colours come from them. On AI sites, a headline, a subline, a button and a rounded mockup card carry the first screen, and the colour is a preset. Removing tells from a generated page gives "clean AI". You get there by starting from the material.
 
-See `examples/before-after.jpg`, which shows three stages of the same tax advisor page:
+See `examples/before-after.jpg`, which shows four stages of the same tax advisor page:
 
 1. The generated draft (score 52).
 2. The tells removed (old score 0, still clearly AI, now flagged by #41).
-3. Material first (score 0, looks like a real practice).
+3. Material first: real place, colours from the photos. **Rejected in review**: too short, too empty, photos looked generated, no people.
+4. After the review: 13 sections, bright photos with people (placeholders), a consistent corporate design and teaser grids in the style of Vonovia and AOK.
 
 ## Files
 
-- `references/human-vs-ai.md`: what the 19 live sites showed, measured and visual, and what transfers to small businesses. Read first.
+- `references/what-good-looks-like.md`: **read first.** Rules confirmed in a yes/no review of 17 reference sites with holmehr: what counts as slop for SMB sites (empty, short, cool, no people), what is fine (real stats, labels, numbered steps), section count, image style, people as placeholders, typography from the client's corporate design.
+- `references/human-vs-ai.md`: what the 19 live sites showed, measured and visual, and what transfers to small businesses. 
 - `references/material-first.md`: the method. It covers collecting material, deriving colours, type and density from it, a conventional skeleton, and the swap and source tests.
 - `references/tells.md`: 50 tells with severity and fixes. 1–40 are the first wave; 41–50 are the template itself ("clean AI"). Includes the scoring.
 - `references/craft.md`: craft rules with values: hierarchy, type, colour, concentric radii, icons, optical alignment, tokens, states and imagery.
@@ -38,8 +40,7 @@ Get the page as files or a URL. Screenshot desktop at 1440×900 (first screen an
 
 ### 2. Collect material (do not skip)
 Follow `references/material-first.md` §1. List the place, work and products, people, facts and one hand-made thing that exist for this business. Ask the user once for what's missing: photos, address details, names, prices, hours, review count with date.
-- Generated photos (Higgsfield) are allowed **only for places and objects**, as marked placeholders.
-- Never generate people or fake results. Never invent facts.
+- Generated photos (Higgsfield) are allowed as marked placeholders, **including people** (team, consultation, at work): bright, natural, corporate style. Never present them as real customers, never fake results, never invent facts.
 
 **Without material or facts, deliver a review and a request list, not a "finished" page.**
 
@@ -48,10 +49,12 @@ Follow `references/material-first.md` §1. List the place, work and products, pe
 2. Look at the screenshots with `tells.md` open and add what the script can't see: the swap test, uniform rhythm, slogan H1, colour without a source, missing specifics.
 3. Write the findings as tell, where, severity and fix, and show the score.
 
-### 4. Decide the direction (four lines, from the material)
+### 4. Decide the direction (from the material and `what-good-looks-like.md`)
+- **Sections:** list them first. A website for a service business usually has 10–14 (utility bar and header, hero, real key figures, services as photo teasers, target groups, process, prices, team, about, reviews, guides, FAQ, contact band, large footer). A landing page has fewer.
+- **Images:** list them next. Aim for one or more per section, with people in most of them.
 - **First screen:** which photo or object carries it (40–100 % of the first screen).
 - **Colours:** 2–3 taken from the material, each with its source.
-- **Type:** one family for the brand, not the default stack.
+- **Type:** from the client's corporate design. If there is none, choose per industry and record it as the client's design system.
 - **Density:** which section is dense on purpose, which is loose.
 
 For ads landing pages, the material is the real photo of the job and the specific offer. Use no gimmick heroes.
@@ -79,6 +82,7 @@ For ads landing pages, the material is the real photo of the job and the specifi
 - **Decisions with a source.** Every colour, font and image must have a reason in this brand. Swapping cream for green is still a preset.
 - **Convention in wayfinding, character in content.** Navigation, buttons and forms work like everywhere else; photos, words and colour make the page specific.
 - **Tells are signals, not laws.** If the brand owns one (a bookshop in cream and serif), keep it consistently and say so.
-- **Never invent proof or people.** Remove a fake number; don't replace it with another guess.
+- **Never invent proof.** Remove a fake number; don't replace it with another guess. Stats rows, labels and 01/02/03 steps are fine **with real numbers and real steps**.
+- **Rich, not empty.** For SMB sites, an empty, short, cool page reads as slop even without classic tells. Fill pages with real content and photos instead of white space.
 - **Accessibility and speed are part of craft:** contrast, focus, reduced motion, alt texts, 44 px tap targets, zoom allowed, mobile LCP ≤ 2.5 s.
 - With the landing-page skill: use this skill's material step at the start (direction) and its audit at the end (before delivery).

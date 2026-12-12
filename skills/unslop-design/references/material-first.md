@@ -10,7 +10,7 @@ Ask for it, or find it on the existing site, Google Business Profile or Instagra
 |---|---|---|
 | **Place** | facade, door, sign, shop window, workshop, practice room, van | Generate with Higgsfield **only places and objects**, as a placeholder marked for replacement |
 | **Work and products** | finished bathroom, the coffee, the menu, a before/after, the tool | Generate object or scene photos, never fake results presented as real |
-| **People** | owner, team, at work | Never generate. Use names and roles in text, and ask for a shoot (phone and daylight is enough) |
+| **People** | owner, team, at work, consultations | Generate as marked placeholders (bright, natural, corporate) and ask for a real shoot (phone and daylight is enough) |
 | **Facts** | street, floor, year founded, names, prices, hours, deadlines, transport, parking, review count with date | Ask. Never invent. A page without facts stays generic whatever the design |
 | **One hand-made thing** | handwriting, a signature, a drawn map, a stamp, a dated note, the menu of the day | A photo of a real note or object is enough |
 
@@ -52,4 +52,5 @@ Keep wayfinding boring, because people rate prototypical layouts as more beautif
 
 - No WebGL, intro loaders or hidden navigation. That is award-site craft and doesn't transfer to small-business pages (speed, findability).
 - It doesn't mean "add photos to the template". The photo replaces the mockup card and sets the colours; it is not decoration next to an unchanged layout.
-- It doesn't mean fake documentary. Generated photos are placeholders for places and objects, labelled internally and replaced by real photos when the client has them.
+- It doesn't mean fake documentary or moody film looks. Generated photos are placeholders (places, objects and people), labelled in the delivery note and replaced by real photos when the client has them.
+- It doesn't mean short. See `what-good-looks-like.md`: a website needs enough sections and images to feel complete.

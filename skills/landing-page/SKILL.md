@@ -71,7 +71,7 @@ Plan the shots first with the shot list in `design.md` (hero, one photo per tile
 python3 scripts/build.py job dist
 node scripts/shoot.js dist
 python3 scripts/qa.py dist [--kleinunternehmer]
-python3 ../unslop-design/scripts/audit.py dist/index.html --render   # score ≤ 4, no H
+python3 ../unslop-design/scripts/audit.py dist/index.html --render --landing   # score ≤ 4, no H
 python3 ../seo/scripts/seo_check.py dist/index.html --ad             # ads page: noindex, follow; drop --ad for an organic page
 ```
 Look at all four screenshots and compare them with `examples/previews/`: if your page has less imagery or less colour than the examples, it is not finished. First mobile screen: H1, subline, full-width CTA, proof or first funnel question. Fix overlaps, orphans, weak contrast, empty areas, anything that looks like a template (`design.md` checklist). Re-run until `qa.py` exits 0 and the page looks like the client made it. Then go through `references/qa.md`.

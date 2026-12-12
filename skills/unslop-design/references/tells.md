@@ -14,9 +14,9 @@ Severity: **H** = fix always · **M** = fix unless the brand clearly wants it ·
 |---|---|---|---|---|
 | 1 ⚙ | **Everything in a card** | H | boxes replace hierarchy; no decision about what matters | group with spacing; cards only for things that are clickable or truly separate items |
 | 2 ⚙ | **Three icon cards in a row** (icon in circle, title, 2 lines) | H | the default "features" block of every generator | rows with real images, one big feature + two small, a comparison, a list with numbers |
-| 3 ⚙ | **Pill above the headline** ("✨ New · v2.4") | M | filler badge, often fake news | delete it; if there is real news, put it in the headline or a dated strip |
-| 4 ⚙ | **Eyebrows on every section** (tiny uppercase label over each H2) | M | labels repeat what the heading says | delete redundant labels; keep one only if it adds info (place, date, step) |
-| 5 ⚙ | **Numbered sections** (01, 02, 03 as decoration) | L | fake structure | number only real sequences (steps a customer goes through) |
+| 3 ⚙ | **Pill above the headline** ("✨ New · v2.4") with no real information | M | filler badge, often fake news | delete it; if there is real news, put it in the headline or a dated strip |
+| 4 ⚙ | **Eyebrows that repeat the heading** | L | labels that say nothing | a small section label in the brand style is fine (confirmed in review); it must not repeat the heading word for word |
+| 5 ⚙ | **Numbered sections** (01, 02, 03 as decoration) | L | fake structure | numbered steps are fine for real sequences (process steps); not for unordered lists |
 | 6 | **Centered hero, two buttons "Get started / Learn more"** | M | generic; competes with itself | one primary action, left-aligned copy, the second path as a text link |
 | 7 | **Bento grid** for content that isn't a set of equal things | M | trend shape without content logic | layout from content: biggest thing biggest |
 | 8 | **Uniform rhythm**: every section same height, same padding, same structure | M | nothing feels prioritised | vary section structure and density; one section breaks the grid |
@@ -58,7 +58,7 @@ Severity: **H** = fix always · **M** = fix unless the brand clearly wants it ·
 | 29 | **Filler badges** ("New", "Popular", "AI-powered", "Beta") | H | delete unless they're true and decision-relevant |
 | 30 | **One radius for everything; nested radii that don't match** | M | two or three radii from tokens; **inner radius = outer radius − padding** (concentric corners) |
 | 31 | **Embellishments**: divider ornaments, double borders, shadow + border + gradient on one element | M | one treatment per element |
-| 32 | **Abstract 3D shapes / stock people instead of the product** | H | show the actual product, the work, the place, the team |
+| 32 | **Abstract 3D shapes / interchangeable stock models instead of the business** | H | show the team, customers at work, the place and the work. Generated people are fine as marked placeholders if they look like a real small business in Germany |
 | 33 | **Main feature the same size as minor ones** | M | enlarge the one thing that sells; shrink the rest |
 
 ## Copy and proof
@@ -77,6 +77,16 @@ Severity: **H** = fix always · **M** = fix unless the brand clearly wants it ·
 | 38 ⚙ | **Every section fades/slides up on scroll** | M | no scroll reveals; content is there when you arrive; motion only as feedback (see `motion.md`) |
 | 39 | **Hover lift on every card** | L | hover feedback only on clickable things |
 | 40 | **No states**: no focus, loading, error, success | H | design all states of every interactive element |
+
+## Corrections from the review with holmehr
+
+See `what-good-looks-like.md`. In short, for SMB websites the strongest slop signals are emptiness, shortness, no people and a cool, uniform look. Stats rows, section labels and numbered steps are fine when they are real. Brand-colour bands and overlapping badges depend on the industry.
+
+| # | Tell | Sev | Why | Instead |
+|---|---|---|---|---|
+| 51 | **Too short / too empty**: a website with fewer than ~8 sections or fewer than ~8 photos | H | rejected in review as "0815" and "zu kurz" | plan 10–14 sections and one or more photos per section (landing pages excepted) |
+| 52 | **No people** on a service business site | H | a service without faces reads as empty or generated | team, consultation, customers at work |
+| 53 | **Moody or film-look photos** by default | M | looked generated in review | bright, natural, corporate daylight photos |
 
 ## The template itself (second wave, "clean AI")
 
