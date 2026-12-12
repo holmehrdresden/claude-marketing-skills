@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wärmepumpe im Altbau: Heizungsbauer in Radebeul und Dresden | Krause Wärmetechnik</title>
+<meta name="description" content="Krause Wärmetechnik, Meisterbetrieb in Radebeul seit 1994: Wärmepumpen für Altbau und Bestand, Heizungstausch, Wartung und Notdienst in Dresden und Umgebung.">
+<link rel="canonical" href="https://krause-waermetechnik.example/">
+<meta property="og:title" content="Krause Wärmetechnik: Wärmepumpe im Altbau">
+<meta property="og:description" content="Meisterbetrieb in Radebeul. Wärmepumpen für Häuser, bei denen andere abwinken.">
+<meta property="og:image" content="https://krause-waermetechnik.example/img/hero.jpg">
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Built from the Baukasten (references/baukasten.md, assets/baukasten.css), page plan "service business".
+     Corporate design (fictional client): Barlow Semi Condensed + Barlow, Krause blue #0B3A7E, signal orange #F05A1A,
+     white and light grey, 4 px radius on controls, photos edge to edge. -->
+<link rel="stylesheet" href="../../assets/baukasten.css">
+<style>
+@font-face{font-family:"Barlow Semi Condensed";src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Semi Condensed";src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+/* Krause brand block */
+:root{
+  --bk-font-head:"Barlow Semi Condensed",Arial Narrow,Arial,sans-serif;
+  --bk-font-text:"Barlow",Arial,sans-serif;
+  --bk-brand:#0b3a7e; --bk-brand-dark:#082a5b;
+  --bk-tint:#f2f4f7; --bk-soft:#e3e9f2; --bk-warm:#f2f4f7;
+  --bk-action:#f05a1a; --bk-action-ink:#fff; --bk-accent:#f05a1a;
+  --bk-ink:#16202e; --bk-muted:#4a5566; --bk-line:#d9dee6;
+  --bk-radius:4px;
+}
+.bk h1,.bk h2,.bk h3{font-weight:700;letter-spacing:0}
+.bk h1{font-size:clamp(38px,4vw,58px);line-height:1.02}
+.bk h2{font-size:clamp(30px,2.8vw,42px);line-height:1.05}
+.bk-card h3{color:var(--bk-ink)}
+.bk-more{color:var(--bk-brand)}
+.bk-stars{color:#f5a623}
+/* logo: wordmark */
+.logo{display:block;text-decoration:none;line-height:1}
+.logo b{display:block;font:700 30px/0.9 var(--bk-font-head);letter-spacing:.02em;color:var(--bk-brand)}
+.logo small{display:block;font:600 13px/1 var(--bk-font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--bk-action);margin-top:4px}
+.logo--inv b{color:#fff}
+/* utility bar in brand blue, with emergency number */
+.bk-util{background:var(--bk-brand);border:0}
+.bk-util a{color:#dfe7f3}
+.bk-util .sos{color:#fff;font-weight:600}
+.bk-util .sos::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bk-action);margin-right:8px;vertical-align:1px}
+/* hero B: full-bleed photo + white card */
+.bk-hero-ab{min-height:680px;padding:48px 0}
+.bk-hero-ab .card{max-width:580px}
+.bk-hero-ab > img{object-position:70% 50%}
+.bk-hero-ab .card{border-top:6px solid var(--bk-action);box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
+.bk-hero-ab .card .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--bk-line);font-size:15px;color:var(--bk-muted)}
+.bk-hero-ab .card .meta b{color:var(--bk-ink)}
+.bk-hero-ab .actions{display:flex;gap:12px;flex-wrap:wrap}
+.bk-btn--blue{background:var(--bk-brand)}
+/* quick access in light blue-grey */
+.bk-quick{background:var(--bk-soft)}
+/* split brand panel */
+.bk-split--brand .bk-btn--light{color:var(--bk-brand)}
+/* mini funnel form inside a split panel */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.check label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.check select,.check input{width:100%;font:inherit;padding:12px 12px;border:1px solid #b8c2d0;border-radius:var(--bk-radius);background:#fff}
+.check .full{grid-column:1/-1}
+.check .res{display:none;grid-column:1/-1;background:#fff;border-left:4px solid var(--bk-action);padding:14px 16px}
+.check.done .res{display:block}
+/* project stories */
+.story .place{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bk-action)}
+.story .result{font:700 22px/1.15 var(--bk-font-head);color:var(--bk-brand);margin:6px 0 8px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HVACBusiness","name":"Krause Wärmetechnik","address":{"@type":"PostalAddress","streetAddress":"Meißner Straße 112","postalCode":"01445","addressLocality":"Radebeul"},"telephone":"+49 351 8301940","openingHours":["Mo-Fr 07:00-17:00"],"areaServed":"Dresden, Radebeul, Meißen, Moritzburg","url":"https://krause-waermetechnik.example/"}</script>
+</head>
+<body class="bk">
+
+<!-- 01 header -->
+<div class="bk-util"><div class="bk-wrap">
+  <a class="hide" href="#kontakt">Meißner Straße 112, Radebeul</a>
+  <a class="hide" href="#kontakt">Mo–Fr 7–17 Uhr</a>
+  <a class="sos bk-num" href="tel:+493518301949">Notdienst 0351 830 19 49</a>
+</div></div>
+<header class="bk-nav"><div class="bk-wrap">
+  <a class="logo" href="#"><b>KRAUSE</b><small>Wärmetechnik</small></a>
+  <nav aria-label="Hauptnavigation"><a href="#leistungen">Leistungen</a><a href="#foerderung">Förderung</a><a href="#projekte">Projekte</a><a href="#team">Über uns</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="bk-btn" href="#kontakt">Vor-Ort-Termin</a>
+</div></header>
+
+<main>
+<!-- 02 hero, variant B -->
+<section class="bk-hero-ab">
+  <img src="img/hero.jpg" width="1340" height="750" alt="Heizungsbauermeister erklärt einem Ehepaar die neue Wärmepumpe vor ihrem Haus">
+  <div class="bk-wrap">
+    <div class="card">
+      <h1>Wärmepumpe? Auch in Ihrem Altbau.</h1>
+      <p>Wir planen und bauen Wärmepumpen für Häuser, bei denen andere abwinken. Meisterbetrieb aus Radebeul, seit 1994.</p>
+      <div class="actions"><a class="bk-btn" href="#kontakt">Vor-Ort-Termin vereinbaren</a><a class="bk-btn bk-btn--out" style="color:var(--bk-brand)" href="#check">Passt das bei mir?</a></div>
+      <div class="meta"><span><span class="bk-stars" aria-hidden="true">★★★★★</span> <b class="bk-num">4,9</b> aus 128 Google-Bewertungen</span><span><b>Innungsbetrieb</b> SHK Dresden</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 quick access -->
+<nav class="bk-quick" aria-label="Schnellzugriff"><div class="bk-wrap">
+  <a href="#kontakt"><span>Vor-Ort-Termin<small>kostenlos, in 5 Werktagen</small></span></a>
+  <a class="bk-num" href="tel:+493518301949"><span>Heizung ausgefallen?<small>Notdienst rund um die Uhr</small></span></a>
+  <a href="#foerderung"><span>Förderung<small>wir stellen den Antrag</small></span></a>
+  <a href="#leistungen"><span>Wartung buchen<small>für alle Marken</small></span></a>
+</div></nav>
+
+<!-- 04 teaser cards: services -->
+<section class="bk-sec" id="leistungen"><div class="bk-wrap">
+  <div class="bk-head"><h2>Leistungen</h2><p>Von der ersten Berechnung bis zur Wartung nach zehn Jahren. Alles aus einer Werkstatt in Radebeul, ohne Subunternehmer.</p></div>
+  <div class="bk-cards">
+    <a class="bk-card" href="#"><img src="img/s-waermepumpe.jpg" width="800" height="603" alt="Monteur schließt eine Wärmepumpe im Heizungskeller an" loading="lazy"><div class="body"><h3>Wärmepumpe im Bestand</h3><p>Heizlastberechnung, Planung und Einbau. Auch mit vorhandenen Heizkörpern.</p><span class="bk-more">Mehr erfahren</span></div></a>
+    <a class="bk-card" href="#"><img src="img/s-tausch.jpg" width="800" height="603" alt="Zwei Monteure bauen einen alten Ölkessel aus" loading="lazy"><div class="body"><h3>Heizungstausch</h3><p>Alte Öl- oder Gasheizung raus, neue rein. Meist in zwei bis drei Tagen.</p><span class="bk-more">Mehr erfahren</span></div></a>
+    <a class="bk-card" href="#"><img src="img/s-wartung.jpg" width="800" height="603" alt="Kundendiensttechniker wartet eine Gastherme in einer Küche" loading="lazy"><div class="body"><h3>Wartung und Kundendienst</h3><p>Jährliche Wartung für Wärmepumpen und Gasthermen aller Hersteller.</p><span class="bk-more">Mehr erfahren</span></div></a>
+  </div>
+</div></section>
+
+<!-- 05 split: main promise -->
+<section class="bk-split bk-split--brand">
+  <img src="img/p-villa.jpg" width="800" height="603" alt="Sanierte Altbauvilla in Radebeul mit Wärmepumpe im Garten" loading="lazy">
+  <div class="panel">
+    <h2>Altbau ist kein Ausschlussgrund</h2>
+    <p style="margin-top:16px">Ob eine Wärmepumpe passt, entscheidet nicht das Baujahr, sondern die Heizlast. Wir messen nach, bevor wir etwas verkaufen. Wenn es nicht passt, sagen wir das.</p>
+    <ul class="bk-checks"><li>Heizlast raumweise berechnet</li><li>Vorlauftemperatur im Winter getestet</li><li>Heizkörper nur tauschen, wo nötig</li></ul>
+    <div class="actions"><a class="bk-btn" href="#kontakt">Vor-Ort-Termin vereinbaren</a></div>
+  </div>
+</section>
+
+<!-- 09 promises -->
+<section class="bk-sec"><div class="bk-wrap">
+  <div class="bk-promises">
+    <div class="bk-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><b>Festpreis-Angebot</b><p>Nach dem Vor-Ort-Termin, schriftlich und ohne Nachträge.</p></div>
+    <div class="bk-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Notdienst rund um die Uhr</b><p>Für Bestandskunden auch am Wochenende und an Feiertagen.</p></div>
+    <div class="bk-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11"/></svg><b>Eigene Monteure</b><p>14 Leute, alle bei uns angestellt. Keine Subunternehmer.</p></div>
+    <div class="bk-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><b>Förderantrag inklusive</b><p>Wir stellen den Antrag und kümmern uns um die Nachweise.</p></div>
+  </div>
+</div></section>
+
+<!-- 08 proof -->
+<section class="bk-sec bk-sec--tint"><div class="bk-wrap">
+  <div class="bk-head"><h2>Was Kunden sagen</h2></div>
+  <div class="bk-proof">
+    <div class="bk-score"><b class="bk-num">4,9</b><span class="bk-stars" aria-hidden="true">★★★★★</span><p class="src">128 Bewertungen auf Google, Stand 11/2026</p><a class="bk-more" href="#">Alle Bewertungen auf Google</a></div>
+    <div class="bk-reviews">
+      <figure class="bk-review" style="margin:0"><span class="bk-stars" aria-hidden="true">★★★★★</span><p>Zwei Firmen haben uns gesagt, das Haus sei zu alt. Krause hat gerechnet, drei Heizkörper getauscht, und es läuft seit dem ersten Winter ohne Probleme.</p><footer>Familie W., Radebeul, Okt. 2026</footer></figure>
+      <figure class="bk-review" style="margin:0"><span class="bk-stars" aria-hidden="true">★★★★★</span><p>Angebot genau wie besprochen, keine Nachforderung. Die Monteure haben den Keller sauberer hinterlassen als vorher.</p><footer>Thomas R., Dresden-Klotzsche, Sep. 2026</footer></figure>
+      <figure class="bk-review" style="margin:0"><span class="bk-stars" aria-hidden="true">★★★★☆</span><p>Termin hat zwei Wochen länger gedauert als gedacht, dafür war die Beratung ehrlich und gründlich.</p><footer>Ines M., Coswig, Aug. 2026</footer></figure>
+    </div>
+  </div>
+  <div class="bk-seals"><span><b>Meisterbetrieb</b>Handwerkskammer Dresden</span><span><b>Innungsbetrieb</b>SHK-Innung Dresden</span><span><b>Ausbildungsbetrieb</b>3 Azubis im Jahr</span><span><b>Fachbetrieb Wärmepumpe</b>zertifizierte Monteure</span></div>
+  <p class="bk-fine" style="text-align:left">Die Bewertungen stammen aus unserem Google-Unternehmensprofil. Wir prüfen nicht, ob die Verfasser tatsächlich Kunden sind (§ 5b Abs. 3 UWG). Fiktive Beispielbewertungen.</p>
+</div></section>
+
+<!-- 10 stories / projects -->
+<section class="bk-sec" id="projekte"><div class="bk-wrap">
+  <div class="bk-head"><h2>Projekte aus der Region</h2><p>Drei Häuser, drei Baujahre, eine Frage: Geht das mit Wärmepumpe? Hier die Antworten.</p></div>
+  <div class="bk-cards">
+    <a class="bk-card story" href="#"><img src="img/p-villa.jpg" width="800" height="603" alt="Altbauvilla von 1912 in Radebeul" loading="lazy"><div class="body"><span class="place">Radebeul-Ost · Baujahr 1912</span><p class="result">Ölheizung raus, Wärmepumpe rein, 5 Heizkörper getauscht</p><p>Vorlauf 50 °C reicht bis −10 °C. Stromkosten im ersten Winter: rund 1.900 €.</p><span class="bk-more">Zum Projekt</span></div></a>
+    <a class="bk-card story" href="#"><img src="img/p-stadtvilla.jpg" width="800" height="603" alt="Stadtvilla in Dresden-Blasewitz" loading="lazy"><div class="body"><span class="place">Dresden-Blasewitz · Baujahr 1928</span><p class="result">Hybrid aus Wärmepumpe und vorhandener Gastherme</p><p>Die Therme springt nur an den kältesten Tagen an, im ersten Jahr an 11 Tagen.</p><span class="bk-more">Zum Projekt</span></div></a>
+    <a class="bk-card story" href="#"><img src="img/p-reihenhaus.jpg" width="800" height="603" alt="Reihenhaus aus den Siebzigern in Coswig" loading="lazy"><div class="body"><span class="place">Coswig · Baujahr 1976</span><p class="result">Wärmepumpe ohne Heizkörpertausch, in 3 Tagen</p><p>Heizlast nur 7 kW. Die alten Heizkörper waren groß genug.</p><span class="bk-more">Zum Projekt</span></div></a>
+  </div>
+</div></section>
+
+<!-- 05 split rev + 06 form variant: suitability check -->
+<section class="bk-split bk-split--rev" id="foerderung">
+  <div class="panel" id="check">
+    <h2>Passt eine Wärmepumpe zu Ihrem Haus?</h2>
+    <p style="margin-top:14px">Drei Angaben, eine erste Einschätzung. Die Förderung über die KfW beantragen wir für Sie, Ihren Anspruch prüfen wir beim Termin.</p>
+    <form class="check" id="c">
+      <div><label for="bj">Baujahr</label><select id="bj"><option>vor 1950</option><option>1950–1977</option><option>1978–1994</option><option>nach 1994</option></select></div>
+      <div><label for="wf">Wohnfläche</label><select id="wf"><option>bis 120 m²</option><option>120–180 m²</option><option>über 180 m²</option></select></div>
+      <div class="full"><label for="hz">Heute heizen Sie mit</label><select id="hz"><option>Öl</option><option>Gas</option><option>Nachtspeicher</option><option>etwas anderem</option></select></div>
+      <div class="full"><button class="bk-btn" type="submit">Einschätzung anzeigen</button></div>
+      <div class="res" role="status"><b>Gute Chancen.</b> In Häusern wie Ihrem bauen wir regelmäßig Wärmepumpen ein. Ob Heizkörper getauscht werden müssen, klären wir beim kostenlosen Vor-Ort-Termin. <a class="bk-more" href="#kontakt">Termin vereinbaren</a></div>
+    </form>
+  </div>
+  <img src="img/s-foerderung.jpg" width="800" height="603" alt="Berater erklärt einem älteren Ehepaar am Küchentisch den Förderantrag" loading="lazy">
+</section>
+
+<!-- 10 people -->
+<section class="bk-sec" id="team"><div class="bk-wrap">
+  <div class="bk-head"><h2>Über uns</h2><p>Familienbetrieb in zweiter Generation. 14 Mitarbeitende, davon 3 Meister und 3 Azubis, alle aus Radebeul und Umgebung.</p></div>
+  <div class="bk-people">
+    <div class="bk-person"><img src="img/t-krause.jpg" width="600" height="796" alt="Steffen Krause" loading="lazy"><b>Steffen Krause</b><span>Geschäftsführer, Installateur- und Heizungsbauermeister</span></div>
+    <div class="bk-person"><img src="img/t-wolf.jpg" width="600" height="796" alt="Sandra Wolf" loading="lazy"><b>Sandra Wolf</b><span>Büro und Termine</span></div>
+    <div class="bk-person"><img src="img/t-berger.jpg" width="600" height="796" alt="Marco Berger" loading="lazy"><b>Marco Berger</b><span>Meister, Wärmepumpen</span></div>
+    <div class="bk-person"><img src="img/t-lehmann.jpg" width="600" height="796" alt="Paul Lehmann" loading="lazy"><b>Paul Lehmann</b><span>Kundendienst</span></div>
+  </div>
+</div></section>
+
+<!-- 07 image band -->
+<section class="bk-band">
+  <img src="img/werkstatt.jpg" width="1340" height="750" alt="Servicewagen vor der Werkstatt in Radebeul am frühen Morgen" loading="lazy">
+  <div class="bk-wrap">
+    <h2>Ein Lager, kurze Wege</h2>
+    <p>Von der Meißner Straße sind wir in 20 Minuten in Dresden, Meißen oder Moritzburg. Die wichtigsten Ersatzteile haben wir im Lager.</p>
+    <a class="bk-btn" href="#kontakt">Vor-Ort-Termin vereinbaren</a>
+  </div>
+</section>
+
+<!-- 13 faq -->
+<section class="bk-sec"><div class="bk-wrap">
+  <div class="bk-head bk-head--center"><h2>Häufige Fragen</h2></div>
+  <div class="bk-faq">
+    <details open><summary>Funktioniert eine Wärmepumpe mit meinen alten Heizkörpern?</summary><p>Oft ja. Entscheidend ist, welche Vorlauftemperatur Ihr Haus an kalten Tagen braucht. Das messen wir beim Vor-Ort-Termin. Meist reicht es, einzelne Heizkörper zu tauschen.</p></details>
+    <details><summary>Wie lange dauert der Einbau?</summary><p>In der Regel zwei bis drei Arbeitstage. Am ersten Tag bleibt die alte Heizung meist noch in Betrieb.</p></details>
+    <details><summary>Wie laut ist das Außengerät?</summary><p>Moderne Geräte sind im Garten etwa so laut wie ein Kühlschrank. Den Aufstellort planen wir so, dass die Grenzwerte zum Nachbarn sicher eingehalten werden.</p></details>
+    <details><summary>Was kostet der Vor-Ort-Termin?</summary><p>Nichts. Sie bekommen danach ein schriftliches Festpreis-Angebot und entscheiden in Ruhe.</p></details>
+    <details><summary>In welchem Gebiet arbeiten Sie?</summary><p>Radebeul, Dresden, Coswig, Meißen, Moritzburg und Umgebung, etwa 30 Kilometer um unsere Werkstatt.</p></details>
+  </div>
+</div></section>
+
+<!-- 12 contact -->
+<section class="bk-sec bk-sec--tint" id="kontakt"><div class="bk-wrap bk-contact">
+  <div>
+    <h2>Vor-Ort-Termin vereinbaren</h2>
+    <p style="margin-top:14px;color:var(--bk-muted)">Kostenlos und unverbindlich. Wir schauen uns Haus und Heizung an und schicken Ihnen danach ein Festpreis-Angebot.</p>
+    <div class="bk-contact-opts">
+      <div><b>Anrufen</b><p class="bk-num">0351 830 19 40<br>Mo–Fr 7–17 Uhr</p><a class="bk-more" href="tel:+493518301940">Jetzt anrufen</a></div>
+      <div><b>Notdienst</b><p class="bk-num">0351 830 19 49<br>rund um die Uhr</p><a class="bk-more" href="tel:+493518301949">Notdienst anrufen</a></div>
+      <div><b>Vorbeikommen</b><p>Meißner Straße 112<br>01445 Radebeul</p><a class="bk-more" href="#">Route planen</a></div>
+      <div><b>Schreiben</b><p>info@krause-waermetechnik.example</p><a class="bk-more" href="mailto:info@krause-waermetechnik.example">E-Mail senden</a></div>
+    </div>
+  </div>
+  <form class="bk-form" id="f" novalidate>
+    <div><label for="n">Name</label><input id="n" name="name" autocomplete="name" required><div class="err">Bitte Ihren Namen eintragen.</div></div>
+    <div><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel" required pattern="[0-9 +/()-]{6,}"><div class="err">Bitte eine Nummer, unter der wir Sie erreichen.</div></div>
+    <div><label for="o">Ort</label><input id="o" name="ort" autocomplete="address-level2" required><div class="err">Bitte Ihren Ort eintragen.</div></div>
+    <div><label for="a">Worum geht es?</label><select id="a" name="anliegen"><option>Wärmepumpe</option><option>Heizungstausch</option><option>Wartung</option><option>Etwas anderes</option></select></div>
+    <div class="full"><label for="m">Nachricht (freiwillig)</label><textarea id="m" name="msg" rows="3" placeholder="z. B. Baujahr, aktuelle Heizung, Wunschtermin"></textarea></div>
+    <div class="full"><button class="bk-btn" type="submit">Termin anfragen</button></div>
+    <p class="privacy full">Wir nutzen Ihre Angaben nur, um Sie wegen des Termins zu kontaktieren. <a href="#">Datenschutz</a></p>
+    <div class="done" role="status"><h3>Danke, ist angekommen.</h3><p>Sandra Wolf meldet sich am nächsten Werktag mit zwei Terminvorschlägen.</p></div>
+  </form>
+</div></section>
+</main>
+
+<!-- 14 pre-footer + footer -->
+<div class="bk-prefoot"><div class="bk-wrap">
+  <b style="font:700 26px var(--bk-font-head)">Heizung ausgefallen?</b>
+  <span>Notdienst rund um die Uhr: <a class="bk-num" href="tel:+493518301949">0351 830 19 49</a></span>
+  <a class="bk-btn" href="tel:+493518301949">Notdienst anrufen</a>
+</div></div>
+<footer class="bk-foot"><div class="bk-wrap">
+  <div class="cols">
+    <div><a class="logo logo--inv" href="#"><b>KRAUSE</b><small>Wärmetechnik</small></a><p style="margin-top:16px">Meisterbetrieb für Heizung und Wärmepumpen in Radebeul, seit 1994.</p></div>
+    <div><b>Leistungen</b><ul><li><a href="#">Wärmepumpe</a></li><li><a href="#">Heizungstausch</a></li><li><a href="#">Wartung</a></li><li><a href="#">Notdienst</a></li><li><a href="#">Förderung</a></li></ul></div>
+    <div><b>Betrieb</b><ul><li><a href="#">Über uns</a></li><li><a href="#">Projekte</a></li><li><a href="#">Karriere</a></li><li><a href="#">Ausbildung</a></li></ul></div>
+    <div><b>Einsatzgebiet</b><ul><li>Radebeul</li><li>Dresden</li><li>Coswig</li><li>Meißen</li><li>Moritzburg</li></ul></div>
+    <div><b>Kontakt</b>Meißner Straße 112<br>01445 Radebeul<br><a class="bk-num" href="tel:+493518301940">0351 830 19 40</a><br>Mo–Fr 7–17 Uhr</div>
+  </div>
+  <div class="legal"><span>© 2026 Krause Wärmetechnik GmbH (fiktives Beispiel, Fotos mit KI erzeugt als Platzhalter)</span><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a></div>
+</div></footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){this.classList.add('tried');this.querySelector(':invalid').focus();return}
+  this.classList.add('sent');
+});
+document.getElementById('c').addEventListener('submit',function(e){e.preventDefault();this.classList.add('done')});
+</script>
+</body>
+</html>

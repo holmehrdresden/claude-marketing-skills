@@ -32,6 +32,7 @@ See `examples/before-after.jpg`, which shows four stages of the same tax advisor
   - **photo share of the first screen, SaaS card kit, default type stack, cream/terracotta and black/acid-green palettes**
   - prints the slop score
 - `scripts/audit_render.js`: the Playwright part.
+- `examples/heizung/`: a heating installer site (Krause Wärmetechnik, fictional) built step by step only from the Baukasten: hero B, quick access, service cards, splits, promises, proof, project stories, suitability check, team, image band, FAQ, contact, emergency pre-footer. The corporate design is trade-like (Barlow Semi Condensed, blue + signal orange).
 - `examples/steuerkanzlei/`: `before.html` (draft), `after-v1.html` (tells removed, still AI), `after.html` (material first), with screenshots. `examples/research/` holds the contact sheets of the 19 compared sites.
 
 ## Workflow

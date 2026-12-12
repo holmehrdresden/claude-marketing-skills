@@ -215,7 +215,10 @@
   .bk-hero-c{grid-template-columns:1fr;min-height:0}
   .bk-hero-c > img{order:-1;height:300px}
   .bk-hero-c .copy{padding:36px var(--bk-gut) 40px}
-  .bk-hero-ab{min-height:480px}
+  .bk-hero-ab{display:block;min-height:0;padding:0!important}
+  .bk-hero-ab > img{position:static;height:300px}
+  .bk-hero-ab .bk-wrap{padding:0}
+  .bk-hero-ab .card{max-width:none!important;box-shadow:none!important;padding:28px var(--bk-gut)}
   .bk-quick .bk-wrap{grid-template-columns:1fr 1fr}
   .bk-quick a{border:0;margin:0;padding:16px 8px 16px 0}
   .bk-tiles,.bk-cards,.bk-offers,.bk-reviews{grid-template-columns:1fr}
